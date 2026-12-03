@@ -51,22 +51,30 @@ var colorTokens = {
       "500": { value: "#F5B100", variable: "--fds-color-yellow-500" }
     }
   },
+  /**
+   * 의미 기반 토큰. value는 라이트 모드, dark는 다크 모드(.dark) 값이다.
+   * styles/globals.css의 CSS 변수는 이 정의에서 자동 생성된다 (npm run tokens).
+   */
   semantic: {
-    primary: { value: "var(--fds-color-blue-500)", variable: "--fds-color-primary", description: "\uC8FC\uC694 \uC778\uD130\uB799\uC158, CTA \uBC84\uD2BC" },
-    primaryHover: { value: "var(--fds-color-blue-600)", variable: "--fds-color-primary-hover", description: "\uBC84\uD2BC \uD638\uBC84 \uC0C1\uD0DC" },
-    secondary: { value: "var(--fds-color-gray-100)", variable: "--fds-color-secondary", description: "\uBCF4\uC870 \uBC84\uD2BC, \uBC30\uACBD \uAC15\uC870" },
-    textPrimary: { value: "var(--fds-color-gray-900)", variable: "--fds-color-text-primary", description: "\uBCF8\uBB38, \uC81C\uBAA9 \uD14D\uC2A4\uD2B8" },
-    textSecondary: { value: "var(--fds-color-gray-700)", variable: "--fds-color-text-secondary", description: "\uBD80\uAC00 \uC124\uBA85, \uB808\uC774\uBE14" },
-    textTertiary: { value: "var(--fds-color-gray-600)", variable: "--fds-color-text-tertiary", description: "\uD78C\uD2B8, \uCEA1\uC158, placeholder \uD14D\uC2A4\uD2B8" },
-    textInverse: { value: "#FFFFFF", variable: "--fds-color-text-inverse", description: "\uC5B4\uB450\uC6B4 \uBC30\uACBD \uC704 \uD14D\uC2A4\uD2B8" },
-    bgBase: { value: "#FFFFFF", variable: "--fds-color-bg-base", description: "\uAE30\uBCF8 \uBC30\uACBD" },
-    bgElevated: { value: "var(--fds-color-gray-50)", variable: "--fds-color-bg-elevated", description: "\uCE74\uB4DC, \uC2DC\uD2B8 \uBC30\uACBD" },
-    bgOverlay: { value: "var(--fds-color-gray-100)", variable: "--fds-color-bg-overlay", description: "\uC624\uBC84\uB808\uC774, \uBAA8\uB2EC \uBC30\uACBD" },
-    border: { value: "var(--fds-color-gray-200)", variable: "--fds-color-border", description: "\uAE30\uBCF8 \uD14C\uB450\uB9AC" },
-    borderStrong: { value: "var(--fds-color-gray-300)", variable: "--fds-color-border-strong", description: "\uAC15\uC870 \uD14C\uB450\uB9AC" },
-    danger: { value: "var(--fds-color-red-500)", variable: "--fds-color-danger", description: "\uC624\uB958, \uACBD\uACE0" },
-    success: { value: "var(--fds-color-green-500)", variable: "--fds-color-success", description: "\uC131\uACF5, \uC644\uB8CC" },
-    warning: { value: "var(--fds-color-yellow-500)", variable: "--fds-color-warning", description: "\uC8FC\uC758, \uC54C\uB9BC" }
+    primary: { value: "var(--fds-color-blue-500)", dark: "var(--fds-color-blue-400)", variable: "--fds-color-primary", description: "\uC8FC\uC694 \uC778\uD130\uB799\uC158, CTA \uBC84\uD2BC" },
+    primaryHover: { value: "var(--fds-color-blue-600)", dark: "var(--fds-color-blue-300)", variable: "--fds-color-primary-hover", description: "\uBC84\uD2BC \uD638\uBC84 \uC0C1\uD0DC" },
+    primarySubtle: { value: "var(--fds-color-blue-50)", dark: "rgba(49, 130, 246, 0.15)", variable: "--fds-color-primary-subtle", description: "\uC120\uD0DD \uC0C1\uD0DC, \uAC15\uC870 \uBC30\uACBD" },
+    textPrimary: { value: "var(--fds-color-gray-900)", dark: "var(--fds-color-gray-100)", variable: "--fds-color-text-primary", description: "\uBCF8\uBB38, \uC81C\uBAA9 \uD14D\uC2A4\uD2B8" },
+    textSecondary: { value: "var(--fds-color-gray-700)", dark: "var(--fds-color-gray-400)", variable: "--fds-color-text-secondary", description: "\uBD80\uAC00 \uC124\uBA85, \uB808\uC774\uBE14 (\uB300\uBE44 7.1:1 / \uB2E4\uD06C 8.3:1)" },
+    textTertiary: { value: "var(--fds-color-gray-600)", dark: "var(--fds-color-gray-500)", variable: "--fds-color-text-tertiary", description: "\uD78C\uD2B8, \uCEA1\uC158, placeholder (\uB300\uBE44 5.0:1 / \uB2E4\uD06C 5.5:1)" },
+    textInverse: { value: "#FFFFFF", dark: "var(--fds-color-gray-900)", variable: "--fds-color-text-inverse", description: "\uBC18\uC804 \uBC30\uACBD \uC704 \uD14D\uC2A4\uD2B8" },
+    textPrimaryBlue: { value: "var(--fds-color-blue-500)", dark: "var(--fds-color-blue-400)", variable: "--fds-color-text-primary-blue", description: "\uAC15\uC870 \uD14D\uC2A4\uD2B8" },
+    bgBase: { value: "#FFFFFF", dark: "var(--fds-color-gray-900)", variable: "--fds-color-bg-base", description: "\uAE30\uBCF8 \uBC30\uACBD" },
+    bgElevated: { value: "var(--fds-color-gray-50)", dark: "#1E2634", variable: "--fds-color-bg-elevated", description: "\uCE74\uB4DC, \uC2DC\uD2B8 \uBC30\uACBD" },
+    bgOverlay: { value: "rgba(0, 0, 0, 0.5)", dark: "rgba(0, 0, 0, 0.7)", variable: "--fds-color-bg-overlay", description: "\uBAA8\uB2EC \uB4A4 \uB524 \uBC30\uACBD" },
+    border: { value: "var(--fds-color-gray-200)", dark: "#2C3547", variable: "--fds-color-border", description: "\uAE30\uBCF8 \uD14C\uB450\uB9AC" },
+    borderStrong: { value: "var(--fds-color-gray-300)", dark: "#3D4A5C", variable: "--fds-color-border-strong", description: "\uAC15\uC870 \uD14C\uB450\uB9AC" },
+    danger: { value: "var(--fds-color-red-500)", dark: "var(--fds-color-red-500)", variable: "--fds-color-danger", description: "\uC624\uB958, \uACBD\uACE0" },
+    dangerSubtle: { value: "var(--fds-color-red-50)", dark: "rgba(240, 68, 82, 0.15)", variable: "--fds-color-danger-subtle", description: "\uC624\uB958 \uBC30\uACBD" },
+    success: { value: "var(--fds-color-green-500)", dark: "var(--fds-color-green-500)", variable: "--fds-color-success", description: "\uC131\uACF5, \uC644\uB8CC" },
+    successSubtle: { value: "var(--fds-color-green-50)", dark: "rgba(0, 196, 113, 0.15)", variable: "--fds-color-success-subtle", description: "\uC131\uACF5 \uBC30\uACBD" },
+    warning: { value: "var(--fds-color-yellow-500)", dark: "var(--fds-color-yellow-500)", variable: "--fds-color-warning", description: "\uC8FC\uC758, \uC54C\uB9BC" },
+    warningSubtle: { value: "var(--fds-color-yellow-50)", dark: "rgba(245, 177, 0, 0.15)", variable: "--fds-color-warning-subtle", description: "\uC8FC\uC758 \uBC30\uACBD" }
   }
 };
 var spacingTokens = {
@@ -113,10 +121,10 @@ var radiusTokens = {
   full: { value: "9999px", variable: "--fds-radius-full" }
 };
 var shadowTokens = {
-  sm: { value: "0 1px 2px rgba(0,0,0,0.06)", variable: "--fds-shadow-sm" },
-  md: { value: "0 4px 16px rgba(0,0,0,0.08)", variable: "--fds-shadow-md" },
-  lg: { value: "0 8px 32px rgba(0,0,0,0.12)", variable: "--fds-shadow-lg" },
-  xl: { value: "0 16px 48px rgba(0,0,0,0.16)", variable: "--fds-shadow-xl" }
+  sm: { value: "0 1px 2px rgba(0,0,0,0.06)", dark: "0 1px 2px rgba(0,0,0,0.3)", variable: "--fds-shadow-sm" },
+  md: { value: "0 4px 16px rgba(0,0,0,0.08)", dark: "0 4px 16px rgba(0,0,0,0.4)", variable: "--fds-shadow-md" },
+  lg: { value: "0 8px 32px rgba(0,0,0,0.12)", dark: "0 8px 32px rgba(0,0,0,0.5)", variable: "--fds-shadow-lg" },
+  xl: { value: "0 16px 48px rgba(0,0,0,0.16)", dark: "0 16px 48px rgba(0,0,0,0.6)", variable: "--fds-shadow-xl" }
 };
 var motionTokens = {
   duration: {

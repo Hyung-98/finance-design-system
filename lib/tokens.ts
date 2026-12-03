@@ -43,22 +43,30 @@ export const colorTokens = {
       '500': { value: '#F5B100', variable: '--fds-color-yellow-500' },
     },
   },
+  /**
+   * 의미 기반 토큰. value는 라이트 모드, dark는 다크 모드(.dark) 값이다.
+   * styles/globals.css의 CSS 변수는 이 정의에서 자동 생성된다 (npm run tokens).
+   */
   semantic: {
-    primary: { value: 'var(--fds-color-blue-500)', variable: '--fds-color-primary', description: '주요 인터랙션, CTA 버튼' },
-    primaryHover: { value: 'var(--fds-color-blue-600)', variable: '--fds-color-primary-hover', description: '버튼 호버 상태' },
-    secondary: { value: 'var(--fds-color-gray-100)', variable: '--fds-color-secondary', description: '보조 버튼, 배경 강조' },
-    textPrimary: { value: 'var(--fds-color-gray-900)', variable: '--fds-color-text-primary', description: '본문, 제목 텍스트' },
-    textSecondary: { value: 'var(--fds-color-gray-700)', variable: '--fds-color-text-secondary', description: '부가 설명, 레이블' },
-    textTertiary: { value: 'var(--fds-color-gray-600)', variable: '--fds-color-text-tertiary', description: '힌트, 캡션, placeholder 텍스트' },
-    textInverse: { value: '#FFFFFF', variable: '--fds-color-text-inverse', description: '어두운 배경 위 텍스트' },
-    bgBase: { value: '#FFFFFF', variable: '--fds-color-bg-base', description: '기본 배경' },
-    bgElevated: { value: 'var(--fds-color-gray-50)', variable: '--fds-color-bg-elevated', description: '카드, 시트 배경' },
-    bgOverlay: { value: 'var(--fds-color-gray-100)', variable: '--fds-color-bg-overlay', description: '오버레이, 모달 배경' },
-    border: { value: 'var(--fds-color-gray-200)', variable: '--fds-color-border', description: '기본 테두리' },
-    borderStrong: { value: 'var(--fds-color-gray-300)', variable: '--fds-color-border-strong', description: '강조 테두리' },
-    danger: { value: 'var(--fds-color-red-500)', variable: '--fds-color-danger', description: '오류, 경고' },
-    success: { value: 'var(--fds-color-green-500)', variable: '--fds-color-success', description: '성공, 완료' },
-    warning: { value: 'var(--fds-color-yellow-500)', variable: '--fds-color-warning', description: '주의, 알림' },
+    primary: { value: 'var(--fds-color-blue-500)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-primary', description: '주요 인터랙션, CTA 버튼' },
+    primaryHover: { value: 'var(--fds-color-blue-600)', dark: 'var(--fds-color-blue-300)', variable: '--fds-color-primary-hover', description: '버튼 호버 상태' },
+    primarySubtle: { value: 'var(--fds-color-blue-50)', dark: 'rgba(49, 130, 246, 0.15)', variable: '--fds-color-primary-subtle', description: '선택 상태, 강조 배경' },
+    textPrimary: { value: 'var(--fds-color-gray-900)', dark: 'var(--fds-color-gray-100)', variable: '--fds-color-text-primary', description: '본문, 제목 텍스트' },
+    textSecondary: { value: 'var(--fds-color-gray-700)', dark: 'var(--fds-color-gray-400)', variable: '--fds-color-text-secondary', description: '부가 설명, 레이블 (대비 7.1:1 / 다크 8.3:1)' },
+    textTertiary: { value: 'var(--fds-color-gray-600)', dark: 'var(--fds-color-gray-500)', variable: '--fds-color-text-tertiary', description: '힌트, 캡션, placeholder (대비 5.0:1 / 다크 5.5:1)' },
+    textInverse: { value: '#FFFFFF', dark: 'var(--fds-color-gray-900)', variable: '--fds-color-text-inverse', description: '반전 배경 위 텍스트' },
+    textPrimaryBlue: { value: 'var(--fds-color-blue-500)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-text-primary-blue', description: '강조 텍스트' },
+    bgBase: { value: '#FFFFFF', dark: 'var(--fds-color-gray-900)', variable: '--fds-color-bg-base', description: '기본 배경' },
+    bgElevated: { value: 'var(--fds-color-gray-50)', dark: '#1E2634', variable: '--fds-color-bg-elevated', description: '카드, 시트 배경' },
+    bgOverlay: { value: 'rgba(0, 0, 0, 0.5)', dark: 'rgba(0, 0, 0, 0.7)', variable: '--fds-color-bg-overlay', description: '모달 뒤 딤 배경' },
+    border: { value: 'var(--fds-color-gray-200)', dark: '#2C3547', variable: '--fds-color-border', description: '기본 테두리' },
+    borderStrong: { value: 'var(--fds-color-gray-300)', dark: '#3D4A5C', variable: '--fds-color-border-strong', description: '강조 테두리' },
+    danger: { value: 'var(--fds-color-red-500)', dark: 'var(--fds-color-red-500)', variable: '--fds-color-danger', description: '오류, 경고' },
+    dangerSubtle: { value: 'var(--fds-color-red-50)', dark: 'rgba(240, 68, 82, 0.15)', variable: '--fds-color-danger-subtle', description: '오류 배경' },
+    success: { value: 'var(--fds-color-green-500)', dark: 'var(--fds-color-green-500)', variable: '--fds-color-success', description: '성공, 완료' },
+    successSubtle: { value: 'var(--fds-color-green-50)', dark: 'rgba(0, 196, 113, 0.15)', variable: '--fds-color-success-subtle', description: '성공 배경' },
+    warning: { value: 'var(--fds-color-yellow-500)', dark: 'var(--fds-color-yellow-500)', variable: '--fds-color-warning', description: '주의, 알림' },
+    warningSubtle: { value: 'var(--fds-color-yellow-50)', dark: 'rgba(245, 177, 0, 0.15)', variable: '--fds-color-warning-subtle', description: '주의 배경' },
   },
 }
 
@@ -109,10 +117,10 @@ export const radiusTokens = {
 }
 
 export const shadowTokens = {
-  sm: { value: '0 1px 2px rgba(0,0,0,0.06)', variable: '--fds-shadow-sm' },
-  md: { value: '0 4px 16px rgba(0,0,0,0.08)', variable: '--fds-shadow-md' },
-  lg: { value: '0 8px 32px rgba(0,0,0,0.12)', variable: '--fds-shadow-lg' },
-  xl: { value: '0 16px 48px rgba(0,0,0,0.16)', variable: '--fds-shadow-xl' },
+  sm: { value: '0 1px 2px rgba(0,0,0,0.06)', dark: '0 1px 2px rgba(0,0,0,0.3)', variable: '--fds-shadow-sm' },
+  md: { value: '0 4px 16px rgba(0,0,0,0.08)', dark: '0 4px 16px rgba(0,0,0,0.4)', variable: '--fds-shadow-md' },
+  lg: { value: '0 8px 32px rgba(0,0,0,0.12)', dark: '0 8px 32px rgba(0,0,0,0.5)', variable: '--fds-shadow-lg' },
+  xl: { value: '0 16px 48px rgba(0,0,0,0.16)', dark: '0 16px 48px rgba(0,0,0,0.6)', variable: '--fds-shadow-xl' },
 }
 
 export const motionTokens = {

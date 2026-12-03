@@ -90,7 +90,8 @@ export default function ColorPage() {
                     <td className="px-4 py-3">
                       <div
                         className="w-8 h-8 rounded-[var(--fds-radius-md)] border border-[var(--fds-color-border)]"
-                        style={{ background: token.value }}
+                        // 현재 테마(라이트/다크)에 맞는 값이 보이도록 CSS 변수를 그대로 참조한다.
+                        style={{ background: `var(${token.variable})` }}
                       />
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-[var(--fds-color-primary)]">

@@ -27,6 +27,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Design tokens in sync
+        run: npm run tokens:check
+
       - name: Type check
         run: npm run type-check
 

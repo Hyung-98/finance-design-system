@@ -28,7 +28,6 @@ Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 | 언어 | TypeScript |
 | 스타일링 | Tailwind CSS + CSS Variables |
 | 다크모드 | next-themes |
-| 코드 하이라이팅 | Shiki |
 | 애니메이션 | tailwindcss-animate |
 | 유틸리티 | clsx + tailwind-merge |
 | 라이브러리 빌드 | tsup |
@@ -155,17 +154,32 @@ npm run build:lib   # dist/ 생성 (CJS + ESM + 타입 선언)
 
 ## 디자인 토큰 시스템
 
-CSS 변수 기반의 2레이어 토큰 구조를 사용합니다.
+CSS 변수 기반의 2레이어 토큰 구조를 사용하며, **`lib/tokens.ts`가 유일한 기준(single source of truth)**입니다.
 
 ```css
 /* Primitive 토큰 — 원시 값 */
 --fds-color-blue-500: #3182F6;
 
-/* Semantic 토큰 — 의미 기반 */
---fds-color-primary: var(--fds-color-blue-500);
---fds-color-bg-base: #FFFFFF;        /* 라이트 */
---fds-color-bg-base: #111111;        /* 다크 */
+/* Semantic 토큰 — 의미 기반, 라이트/다크 값을 각각 가짐 */
+--fds-color-primary: var(--fds-color-blue-500);   /* :root  */
+--fds-color-primary: var(--fds-color-blue-400);   /* .dark  */
 ```
+
+| 파일 | 역할 |
+|------|------|
+| `lib/tokens.ts` | 토큰 정의(값, 다크 값, 설명). 여기만 수정합니다 |
+| `styles/globals.css` | `@tokens:start` ~ `@tokens:end` 구간이 `tokens.ts`에서 자동 생성됨 |
+| `tailwind.config.ts` | `tokens.ts`를 import해 `finance-blue` / `finance-gray` 색상 스케일 생성 |
+
+### 토큰 수정 방법
+
+```bash
+# 1. lib/tokens.ts 수정
+# 2. CSS 변수 재생성
+npm run tokens
+```
+
+CI는 `npm run tokens:check`로 `globals.css`가 `tokens.ts`와 일치하는지 검사합니다.
 
 ---
 

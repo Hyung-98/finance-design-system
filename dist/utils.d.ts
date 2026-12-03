@@ -143,79 +143,122 @@ declare const colorTokens: {
             };
         };
     };
+    /**
+     * 의미 기반 토큰. value는 라이트 모드, dark는 다크 모드(.dark) 값이다.
+     * styles/globals.css의 CSS 변수는 이 정의에서 자동 생성된다 (npm run tokens).
+     */
     semantic: {
         primary: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         primaryHover: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
-        secondary: {
+        primarySubtle: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         textPrimary: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         textSecondary: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         textTertiary: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         textInverse: {
             value: string;
+            dark: string;
+            variable: string;
+            description: string;
+        };
+        textPrimaryBlue: {
+            value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         bgBase: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         bgElevated: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         bgOverlay: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         border: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         borderStrong: {
             value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         danger: {
             value: string;
+            dark: string;
+            variable: string;
+            description: string;
+        };
+        dangerSubtle: {
+            value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         success: {
             value: string;
+            dark: string;
+            variable: string;
+            description: string;
+        };
+        successSubtle: {
+            value: string;
+            dark: string;
             variable: string;
             description: string;
         };
         warning: {
             value: string;
+            dark: string;
+            variable: string;
+            description: string;
+        };
+        warningSubtle: {
+            value: string;
+            dark: string;
             variable: string;
             description: string;
         };
@@ -375,18 +418,22 @@ declare const radiusTokens: {
 declare const shadowTokens: {
     sm: {
         value: string;
+        dark: string;
         variable: string;
     };
     md: {
         value: string;
+        dark: string;
         variable: string;
     };
     lg: {
         value: string;
+        dark: string;
         variable: string;
     };
     xl: {
         value: string;
+        dark: string;
         variable: string;
     };
 };
