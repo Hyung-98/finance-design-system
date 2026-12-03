@@ -1,9 +1,16 @@
-import {
-  cn
-} from "./chunk-7BOVFQBS.mjs";
+'use client'
 
 // components/fds/Accordion.tsx
 import { useState, useId, useRef } from "react";
+
+// lib/cn.ts
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+function cn(...inputs) {
+  return twMerge(clsx(inputs));
+}
+
+// components/fds/Accordion.tsx
 function Accordion({ items, type = "single", defaultValue, className }) {
   const uid = useId();
   const containerRef = useRef(null);

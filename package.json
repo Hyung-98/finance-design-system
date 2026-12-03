@@ -27,7 +27,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:lib": "tsup",
+    "build:lib": "rm -rf dist && tsup",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit"
