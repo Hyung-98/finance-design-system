@@ -31,6 +31,7 @@ Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 | 애니메이션 | tailwindcss-animate |
 | 유틸리티 | clsx + tailwind-merge |
 | 라이브러리 빌드 | tsup |
+| 테스트 | Vitest + Testing Library + axe-core |
 
 ---
 
@@ -63,6 +64,18 @@ npm run dev
 npm run build
 npm start
 ```
+
+### 테스트
+
+```bash
+npm test             # 전체 테스트 1회 실행
+npm run test:watch   # 변경 감지 모드
+```
+
+| 대상 | 검증 내용 |
+|------|-----------|
+| 컴포넌트 (`tests/*.test.tsx`) | 키보드 탐색, 포커스 관리, ARIA 연결, axe 접근성 검사 |
+| 토큰 (`tests/tokens.test.ts`) | `globals.css` 동기화, 다크 값 누락, 텍스트 색 대비 4.5:1 (라이트·다크) |
 
 ---
 

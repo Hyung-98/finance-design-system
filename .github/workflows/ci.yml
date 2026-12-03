@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Lint, Type Check & Build
+    name: Lint, Test & Build
     runs-on: ubuntu-latest
 
     steps:
@@ -32,6 +32,9 @@ jobs:
 
       - name: Type check
         run: npm run type-check
+
+      - name: Test
+        run: npm test
 
       - name: Build docs site
         run: npm run build
