@@ -8,6 +8,11 @@ export interface ToastProps {
   variant?: 'default' | 'success' | 'danger' | 'warning'
   action?: { label: string; onClick: () => void }
   onClose?: () => void
+  /**
+   * 자체 라이브 리전(role="status") 사용 여부. Toaster처럼 바깥에
+   * 라이브 리전이 이미 있으면 중복 안내를 막기 위해 false로 둔다.
+   */
+  live?: boolean
 }
 
 const variantStyles = {
@@ -44,11 +49,11 @@ const Icon = ({ variant }: { variant: ToastProps['variant'] }) => {
   return null
 }
 
-export function Toast({ message, description, variant = 'default', action, onClose }: ToastProps) {
+export function Toast({ message, description, variant = 'default', action, onClose, live = true }: ToastProps) {
   return (
     <div
-      role="status"
-      aria-live="polite"
+      role={live ? 'status' : undefined}
+      aria-live={live ? 'polite' : undefined}
       className={cn(
         'flex items-start gap-3 px-4 py-3 rounded-[var(--fds-radius-xl)] shadow-[var(--fds-shadow-lg)]',
         'max-w-sm w-full',

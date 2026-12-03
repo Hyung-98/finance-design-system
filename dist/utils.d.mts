@@ -123,6 +123,10 @@ declare const colorTokens: {
                 value: string;
                 variable: string;
             };
+            '700': {
+                value: string;
+                variable: string;
+            };
         };
         yellow: {
             '50': {

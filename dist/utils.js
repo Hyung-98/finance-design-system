@@ -61,7 +61,7 @@ var colorTokens = {
       "300": { value: "#D1D6DB", variable: "--fds-color-gray-300" },
       "400": { value: "#B0B8C1", variable: "--fds-color-gray-400" },
       "500": { value: "#8B95A1", variable: "--fds-color-gray-500" },
-      "600": { value: "#6B7684", variable: "--fds-color-gray-600" },
+      "600": { value: "#66717F", variable: "--fds-color-gray-600" },
       "700": { value: "#4E5968", variable: "--fds-color-gray-700" },
       "800": { value: "#333D4B", variable: "--fds-color-gray-800" },
       "900": { value: "#191F28", variable: "--fds-color-gray-900" }
@@ -76,7 +76,8 @@ var colorTokens = {
       "50": { value: "#EDFBF2", variable: "--fds-color-green-50" },
       "100": { value: "#C7F2D8", variable: "--fds-color-green-100" },
       "500": { value: "#00C471", variable: "--fds-color-green-500" },
-      "600": { value: "#009E5E", variable: "--fds-color-green-600" }
+      "600": { value: "#009E5E", variable: "--fds-color-green-600" },
+      "700": { value: "#007A48", variable: "--fds-color-green-700" }
     },
     yellow: {
       "50": { value: "#FFFBEC", variable: "--fds-color-yellow-50" },
@@ -89,8 +90,8 @@ var colorTokens = {
     primaryHover: { value: "var(--fds-color-blue-600)", variable: "--fds-color-primary-hover", description: "\uBC84\uD2BC \uD638\uBC84 \uC0C1\uD0DC" },
     secondary: { value: "var(--fds-color-gray-100)", variable: "--fds-color-secondary", description: "\uBCF4\uC870 \uBC84\uD2BC, \uBC30\uACBD \uAC15\uC870" },
     textPrimary: { value: "var(--fds-color-gray-900)", variable: "--fds-color-text-primary", description: "\uBCF8\uBB38, \uC81C\uBAA9 \uD14D\uC2A4\uD2B8" },
-    textSecondary: { value: "var(--fds-color-gray-600)", variable: "--fds-color-text-secondary", description: "\uBD80\uAC00 \uC124\uBA85, \uB808\uC774\uBE14" },
-    textTertiary: { value: "var(--fds-color-gray-400)", variable: "--fds-color-text-tertiary", description: "\uBE44\uD65C\uC131, \uD78C\uD2B8 \uD14D\uC2A4\uD2B8" },
+    textSecondary: { value: "var(--fds-color-gray-700)", variable: "--fds-color-text-secondary", description: "\uBD80\uAC00 \uC124\uBA85, \uB808\uC774\uBE14" },
+    textTertiary: { value: "var(--fds-color-gray-600)", variable: "--fds-color-text-tertiary", description: "\uD78C\uD2B8, \uCEA1\uC158, placeholder \uD14D\uC2A4\uD2B8" },
     textInverse: { value: "#FFFFFF", variable: "--fds-color-text-inverse", description: "\uC5B4\uB450\uC6B4 \uBC30\uACBD \uC704 \uD14D\uC2A4\uD2B8" },
     bgBase: { value: "#FFFFFF", variable: "--fds-color-bg-base", description: "\uAE30\uBCF8 \uBC30\uACBD" },
     bgElevated: { value: "var(--fds-color-gray-50)", variable: "--fds-color-bg-elevated", description: "\uCE74\uB4DC, \uC2DC\uD2B8 \uBC30\uACBD" },

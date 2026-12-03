@@ -55,6 +55,9 @@ export type { TextareaProps } from './Textarea'
 export { Toast } from './Toast'
 export type { ToastProps } from './Toast'
 
+export { Toaster, toast, useToasts } from './Toaster'
+export type { ToasterProps, ToastOptions, ToastItem } from './Toaster'
+
 export { Toggle } from './Toggle'
 export type { ToggleProps } from './Toggle'
 

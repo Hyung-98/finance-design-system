@@ -255,8 +255,55 @@ interface ToastProps {
         onClick: () => void;
     };
     onClose?: () => void;
+    /**
+     * 자체 라이브 리전(role="status") 사용 여부. Toaster처럼 바깥에
+     * 라이브 리전이 이미 있으면 중복 안내를 막기 위해 false로 둔다.
+     */
+    live?: boolean;
 }
-declare function Toast({ message, description, variant, action, onClose }: ToastProps): react.JSX.Element;
+declare function Toast({ message, description, variant, action, onClose, live }: ToastProps): react.JSX.Element;
+
+type ToastVariant = NonNullable<ToastProps['variant']>;
+interface ToastOptions {
+    description?: string;
+    action?: ToastProps['action'];
+    /** 자동으로 사라지기까지의 시간(ms). 0이면 직접 닫을 때까지 유지 */
+    duration?: number;
+    /** 같은 id로 다시 호출하면 기존 토스트를 교체한다 */
+    id?: string;
+}
+interface ToastItem extends ToastOptions {
+    id: string;
+    message: string;
+    variant: ToastVariant;
+}
+declare function dismiss(id?: string): void;
+/**
+ * 토스트를 띄운다. `<Toaster />`가 화면에 한 번 렌더되어 있어야 표시된다.
+ *
+ * @example
+ * toast('메시지가 삭제되었습니다.', { action: { label: '실행취소', onClick: undo } })
+ * toast.success('송금이 완료되었습니다.')
+ * toast.error('저장에 실패했습니다.', { description: '잠시 후 다시 시도해주세요.' })
+ */
+declare const toast: ((message: string, options?: ToastOptions) => string) & {
+    success: (message: string, options?: ToastOptions) => string;
+    error: (message: string, options?: ToastOptions) => string;
+    warning: (message: string, options?: ToastOptions) => string;
+    dismiss: typeof dismiss;
+};
+/** 현재 떠 있는 토스트 목록을 구독한다. */
+declare function useToasts(): ToastItem[];
+interface ToasterProps {
+    /** 동시에 보여줄 최대 개수. 넘치면 가장 오래된 토스트부터 닫는다 */
+    max?: number;
+    className?: string;
+}
+/**
+ * 토스트가 표시될 영역. 앱 루트(예: app/layout.tsx)에 한 번만 렌더한다.
+ * 라이브 리전이 처음부터 DOM에 있어야 스크린리더가 새 토스트를 안정적으로 읽는다.
+ */
+declare function Toaster({ max, className }: ToasterProps): react.JSX.Element;
 
 interface ToggleProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
     label?: string;
@@ -267,6 +314,7 @@ declare const Toggle: react.ForwardRefExoticComponent<ToggleProps & react.RefAtt
 
 interface TooltipProps {
     content: ReactNode;
+    /** 툴팁을 붙일 요소. 단일 요소를 넘기면 aria-describedby로 툴팁과 연결된다. */
     children: ReactNode;
     placement?: 'top' | 'bottom' | 'left' | 'right';
     delay?: number;
@@ -313,4 +361,4 @@ declare function MailIcon(props: IconProps): react.JSX.Element;
 declare function PhoneIcon(props: IconProps): react.JSX.Element;
 declare const iconComponents: Record<string, React.ComponentType<IconProps>>;
 
-export { Accordion, type AccordionItem, type AccordionProps, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, Badge, type BadgeProps, BellIcon, BottomSheet, type BottomSheetProps, Button, type ButtonProps, CalendarIcon, Card, CardDescription, CardFooter, CardHeader, type CardProps, CardTitle, CheckIcon, Checkbox, type CheckboxProps, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, Chip, ChipGroup, type ChipGroupProps, type ChipProps, ClockIcon, CloseIcon, CopyIcon, Divider, type DividerProps, DownloadIcon, EditIcon, ErrorIcon, EyeIcon, EyeOffIcon, HeartIcon, HomeIcon, type IconProps, InfoIcon, Input, type InputProps, LinkIcon, LockIcon, MailIcon, MinusIcon, Modal, type ModalProps, PhoneIcon, PlusIcon, Progress, type ProgressProps, Radio, RadioGroup, type RadioGroupProps, type RadioProps, SearchIcon, Select, type SelectOption, type SelectProps, SettingsIcon, ShareIcon, Skeleton, SkeletonCard, type SkeletonProps, SkeletonText, Spinner, type SpinnerProps, StepProgress, type StepProgressProps, type TabItem, Tabs, type TabsProps, Textarea, type TextareaProps, Toast, type ToastProps, Toggle, type ToggleProps, Tooltip, type TooltipProps, TrashIcon, UnlockIcon, UploadIcon, UserIcon, WarningIcon, iconComponents };
+export { Accordion, type AccordionItem, type AccordionProps, Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps, Badge, type BadgeProps, BellIcon, BottomSheet, type BottomSheetProps, Button, type ButtonProps, CalendarIcon, Card, CardDescription, CardFooter, CardHeader, type CardProps, CardTitle, CheckIcon, Checkbox, type CheckboxProps, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, Chip, ChipGroup, type ChipGroupProps, type ChipProps, ClockIcon, CloseIcon, CopyIcon, Divider, type DividerProps, DownloadIcon, EditIcon, ErrorIcon, EyeIcon, EyeOffIcon, HeartIcon, HomeIcon, type IconProps, InfoIcon, Input, type InputProps, LinkIcon, LockIcon, MailIcon, MinusIcon, Modal, type ModalProps, PhoneIcon, PlusIcon, Progress, type ProgressProps, Radio, RadioGroup, type RadioGroupProps, type RadioProps, SearchIcon, Select, type SelectOption, type SelectProps, SettingsIcon, ShareIcon, Skeleton, SkeletonCard, type SkeletonProps, SkeletonText, Spinner, type SpinnerProps, StepProgress, type StepProgressProps, type TabItem, Tabs, type TabsProps, Textarea, type TextareaProps, Toast, type ToastItem, type ToastOptions, type ToastProps, Toaster, type ToasterProps, Toggle, type ToggleProps, Tooltip, type TooltipProps, TrashIcon, UnlockIcon, UploadIcon, UserIcon, WarningIcon, iconComponents, toast, useToasts };

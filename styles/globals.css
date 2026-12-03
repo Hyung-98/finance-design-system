@@ -22,7 +22,7 @@
     --fds-color-gray-300: #D1D6DB;
     --fds-color-gray-400: #B0B8C1;
     --fds-color-gray-500: #8B95A1;
-    --fds-color-gray-600: #6B7684;
+    --fds-color-gray-600: #66717F; /* 흰·elevated·gray-100 배경에서 4.5:1 이상 */
     --fds-color-gray-700: #4E5968;
     --fds-color-gray-800: #333D4B;
     --fds-color-gray-900: #191F28;
@@ -48,8 +48,9 @@
     --fds-color-primary-subtle: var(--fds-color-blue-50);
 
     --fds-color-text-primary: var(--fds-color-gray-900);
-    --fds-color-text-secondary: var(--fds-color-gray-600);
-    --fds-color-text-tertiary: var(--fds-color-gray-400);
+    /* 텍스트 대비: primary 16.6:1, secondary 7.1:1, tertiary 5.0:1 (흰 배경 기준, WCAG AA 4.5:1) */
+    --fds-color-text-secondary: var(--fds-color-gray-700);
+    --fds-color-text-tertiary: var(--fds-color-gray-600);
     --fds-color-text-inverse: #FFFFFF;
     --fds-color-text-primary-blue: var(--fds-color-blue-500);
 
@@ -106,8 +107,9 @@
     --fds-color-primary-subtle: rgba(49, 130, 246, 0.15);
 
     --fds-color-text-primary: #F2F4F6;
-    --fds-color-text-secondary: #8B95A1;
-    --fds-color-text-tertiary: #4E5968;
+    /* 텍스트 대비: secondary 8.3:1, tertiary 5.5:1 (#191F28 배경 기준) */
+    --fds-color-text-secondary: var(--fds-color-gray-400);
+    --fds-color-text-tertiary: var(--fds-color-gray-500);
     --fds-color-text-inverse: var(--fds-color-gray-900);
     --fds-color-text-primary-blue: var(--fds-color-blue-400);
 
