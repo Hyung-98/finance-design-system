@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { ThemeProvider } from 'next-themes'
 import { Header } from '@/components/layout/Header'
 import { Sidebar } from '@/components/layout/Sidebar'
+import { MobileNavProvider } from '@/components/layout/MobileNav'
 import '@/styles/globals.css'
 
 export const metadata: Metadata = {
@@ -14,16 +15,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Header />
-          <div className="flex pt-[var(--header-height)]">
-            <Sidebar />
-            <main
-              className="flex-1 min-h-[calc(100vh-var(--header-height))]"
-              style={{ marginLeft: 'var(--sidebar-width)' }}
-            >
-              {children}
-            </main>
-          </div>
+          <MobileNavProvider>
+            <Header />
+            <div className="flex pt-[var(--header-height)]">
+              <Sidebar />
+              <main className="flex-1 min-w-0 min-h-[calc(100vh-var(--header-height))] lg:ml-[var(--sidebar-width)]">
+                {children}
+              </main>
+            </div>
+          </MobileNavProvider>
         </ThemeProvider>
       </body>
     </html>

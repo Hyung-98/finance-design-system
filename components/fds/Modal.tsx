@@ -32,6 +32,12 @@ export function Modal({ open, onClose, title, description, children, footer, siz
   const uid = useId()
   const titleId = `${uid}-title`
   const panelRef = useRef<HTMLDivElement>(null)
+  // 부모가 인라인 함수를 넘겨도 effect가 재실행되지 않도록 최신 onClose를 ref로 보관한다.
+  // (재실행되면 포커스가 첫 요소로 돌아가 입력 중 포커스를 잃는다)
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!open) return
@@ -48,7 +54,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault()
-        onClose()
+        onCloseRef.current()
         return
       }
       if (e.key !== 'Tab') return
@@ -69,7 +75,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       document.removeEventListener('keydown', handleKeyDown)
       previouslyFocused?.focus()
     }
-  }, [open, onClose])
+  }, [open])
 
   if (!open) return null
 

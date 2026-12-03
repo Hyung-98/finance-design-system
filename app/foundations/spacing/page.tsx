@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: '간격 (Spacing)' }
 export default function SpacingPage() {
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">Foundation</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">간격 (Spacing)</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
@@ -25,9 +25,9 @@ export default function SpacingPage() {
                     <code className="text-xs font-mono text-[var(--fds-color-primary)]">{token.variable.replace('--fds-spacing-', 'spacing-')}</code>
                     <p className="text-xs text-[var(--fds-color-text-tertiary)] mt-0.5">{token.value}</p>
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <div
-                      className="h-5 rounded bg-[var(--fds-color-primary)] opacity-70"
+                      className="h-5 rounded bg-[var(--fds-color-primary)] opacity-70 max-w-full"
                       style={{ width: `${Math.min(px * 4, 400)}px`, minWidth: 4 }}
                     />
                   </div>

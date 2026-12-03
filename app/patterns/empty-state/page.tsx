@@ -50,7 +50,7 @@ const NotificationIcon = () => (
 export default function EmptyStatePage() {
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">패턴</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Empty State</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">

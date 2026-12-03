@@ -90,7 +90,7 @@ export function CommandSearch() {
 
   return (
     <div
-      className="fixed inset-0 flex items-start justify-center pt-[20vh]"
+      className="fixed inset-0 flex items-start justify-center px-4 pt-[15vh] sm:pt-[20vh]"
       style={{ zIndex: 600 }}
       onClick={close}
     >
