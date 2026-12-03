@@ -35,6 +35,7 @@ export const colorTokens = {
       '100': { value: '#C7F2D8', variable: '--fds-color-green-100' },
       '500': { value: '#00C471', variable: '--fds-color-green-500' },
       '600': { value: '#009E5E', variable: '--fds-color-green-600' },
+      '700': { value: '#007A48', variable: '--fds-color-green-700' },
     },
     yellow: {
       '50': { value: '#FFFBEC', variable: '--fds-color-yellow-50' },
