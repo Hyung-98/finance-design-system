@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Finance Design System — accessible, responsive React components with TypeScript support",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hyung-98/finance-design-system.git"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -35,6 +39,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:lib": "rm -rf dist && tsup",
+    "prepack": "npm run build:lib",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",

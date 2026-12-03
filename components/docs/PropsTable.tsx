@@ -34,7 +34,7 @@ export function PropsTable({ props }: PropsTableProps) {
                     {prop.name}
                   </code>
                   {prop.required && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-danger)] font-medium">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-text-danger)] font-medium">
                       필수
                     </span>
                   )}

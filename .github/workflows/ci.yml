@@ -39,5 +39,6 @@ jobs:
       - name: Build docs site
         run: npm run build
 
-      - name: Build library
-        run: npm run build:lib
+      # prepack이 build:lib을 실행한 뒤, npm에 올라갈 파일 목록을 확인한다 (실제 배포는 release.yml).
+      - name: Build library & check package contents
+        run: npm pack --dry-run

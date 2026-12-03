@@ -127,7 +127,7 @@ function DeleteAccountModal() {
               '모달 열림 시 배경 스크롤이 잠깁니다.',
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--fds-color-success)] shrink-0 mt-0.5">✓</span>
+                <span className="text-[var(--fds-color-text-success)] shrink-0 mt-0.5">✓</span>
                 <span>{item}</span>
               </li>
             ))}

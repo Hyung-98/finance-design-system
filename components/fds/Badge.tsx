@@ -10,9 +10,9 @@ export interface BadgeProps {
 const variantStyles = {
   primary: 'bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)]',
   secondary: 'bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-secondary)]',
-  success: 'bg-[var(--fds-color-success-subtle)] text-[var(--fds-color-success)]',
-  danger: 'bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-danger)]',
-  warning: 'bg-[var(--fds-color-warning-subtle)] text-[var(--fds-color-warning)]',
+  success: 'bg-[var(--fds-color-success-subtle)] text-[var(--fds-color-text-success)]',
+  danger: 'bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-text-danger)]',
+  warning: 'bg-[var(--fds-color-warning-subtle)] text-[var(--fds-color-text-warning)]',
   outline: 'border border-[var(--fds-color-border-strong)] text-[var(--fds-color-text-secondary)]',
 }
 

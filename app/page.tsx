@@ -48,7 +48,7 @@ export default function HomePage() {
         <div className="flex gap-3 mt-8">
           <Link
             href="/getting-started"
-            className="inline-flex items-center gap-2 h-11 px-6 rounded-[var(--fds-radius-xl)] bg-[var(--fds-color-primary)] text-white font-semibold text-[15px] hover:bg-[var(--fds-color-primary-hover)] transition-colors"
+            className="inline-flex items-center gap-2 h-11 px-6 rounded-[var(--fds-radius-xl)] bg-[var(--fds-color-button-primary)] text-white font-semibold text-[15px] hover:bg-[var(--fds-color-button-primary-hover)] transition-colors"
           >
             시작하기
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

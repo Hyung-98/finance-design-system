@@ -90,4 +90,30 @@ describe('디자인 토큰', () => {
       }
     }
   })
+  describe.each(['light', 'dark'] as const)('%s 모드 버튼 흰 글자 대비 (WCAG AA 4.5:1)', (mode) => {
+    for (const bg of ['buttonPrimary', 'buttonPrimaryHover', 'buttonDanger', 'buttonDangerHover'] as const) {
+      it(`#FFFFFF on ${bg}`, () => {
+        const ratio = contrast('#FFFFFF', color(bg, mode))
+        expect(ratio, `#FFFFFF on ${color(bg, mode)} = ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5)
+      })
+    }
+  })
+
+  describe.each(['light', 'dark'] as const)('%s 모드 상태 글자 대비 (WCAG AA 4.5:1)', (mode) => {
+    // Badge처럼 같은 상태의 subtle 배경 위에도 놓인다.
+    const pairs = [
+      ['textSuccess', 'successSubtle'],
+      ['textDanger', 'dangerSubtle'],
+      ['textWarning', 'warningSubtle'],
+    ] as const
+    for (const [text, subtle] of pairs) {
+      for (const bg of ['bgBase', 'bgElevated', subtle] as const) {
+        it(`${text} on ${bg}`, () => {
+          const background = flatten(color(bg, mode), color('bgBase', mode))
+          const ratio = contrast(color(text, mode), background)
+          expect(ratio, `${color(text, mode)} on ${background} = ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5)
+        })
+      }
+    }
+  })
 })

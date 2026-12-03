@@ -96,7 +96,7 @@ export default function EmptyStatePage() {
               <div key={item.element} className="flex gap-4 p-4 rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)]">
                 <div className="shrink-0 mt-0.5">
                   {item.required
-                    ? <span className="text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-danger)] font-medium">필수</span>
+                    ? <span className="text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-text-danger)] font-medium">필수</span>
                     : <span className="text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-tertiary)] font-medium">선택</span>
                   }
                 </div>

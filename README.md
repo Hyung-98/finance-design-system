@@ -81,13 +81,20 @@ npm run test:watch   # 변경 감지 모드
 
 ## 라이브러리로 사용하기
 
-`components/fds`의 컴포넌트는 `tsup`으로 빌드되어 패키지로 배포됩니다(`dist/`).
+`components/fds`의 컴포넌트는 `tsup`으로 빌드되어 npm 패키지로 배포됩니다.
+빌드 결과물(`dist/`)은 저장소에 커밋하지 않으며, 배포할 때 CI에서 새로 만듭니다.
 컴포넌트 번들에는 `'use client'` 지시어가 포함되어 있어 App Router의 서버 컴포넌트에서 바로 import할 수 있습니다.
 
 ### 1. 설치
 
 ```bash
-npm install github:Hyung-98/finance-design-system tailwindcss-animate
+npm install finance-design-system tailwindcss-animate
+```
+
+배포 전 버전을 시험하려면 GitHub에서 바로 설치할 수도 있습니다. 설치 중 `prepack` 스크립트가 `dist/`를 빌드합니다.
+
+```bash
+npm install github:Hyung-98/finance-design-system
 ```
 
 `react`, `react-dom`, `tailwindcss@3`, `tailwindcss-animate`는 peerDependency입니다.
@@ -138,8 +145,18 @@ export default function Page() {
 ### 라이브러리 빌드
 
 ```bash
-npm run build:lib   # dist/ 생성 (CJS + ESM + 타입 선언)
+npm run build:lib       # dist/ 생성 (CJS + ESM + 타입 선언)
+npm pack --dry-run      # 패키지에 들어갈 파일 확인 (prepack이 build:lib을 먼저 실행)
 ```
+
+### 배포 (npm)
+
+`.github/workflows/release.yml`이 GitHub Release 발행 시 자동으로 배포합니다.
+
+1. 최초 1회: npm에서 Automation 토큰을 만들어 저장소 Secrets에 `NPM_TOKEN`으로 등록합니다.
+2. `npm version patch` (또는 `minor`/`major`)로 `package.json` 버전을 올리고 태그와 함께 push합니다.
+3. GitHub에서 해당 태그(`v0.1.1` 등)로 Release를 발행하면, CI가 토큰 동기화·타입·테스트를 확인한 뒤 빌드해서 `npm publish --provenance`로 배포합니다.
+   태그와 `package.json` 버전이 다르면 배포가 중단됩니다.
 
 ---
 

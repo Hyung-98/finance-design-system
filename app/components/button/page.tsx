@@ -168,7 +168,7 @@ export default function ButtonPage() {
               '아이콘만 있는 버튼의 경우 aria-label을 반드시 제공하세요.',
             ].map((item, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-[var(--fds-color-success)] shrink-0 mt-0.5">✓</span>
+                <span className="text-[var(--fds-color-text-success)] shrink-0 mt-0.5">✓</span>
                 <span>{item}</span>
               </li>
             ))}

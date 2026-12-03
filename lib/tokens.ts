@@ -27,8 +27,10 @@ export const colorTokens = {
     red: {
       '50': { value: '#FFF3F0', variable: '--fds-color-red-50' },
       '100': { value: '#FFE0D9', variable: '--fds-color-red-100' },
+      '400': { value: '#FF7A80', variable: '--fds-color-red-400' },
       '500': { value: '#F04452', variable: '--fds-color-red-500' },
       '600': { value: '#D03042', variable: '--fds-color-red-600' },
+      '700': { value: '#B8243A', variable: '--fds-color-red-700' },
     },
     green: {
       '50': { value: '#EDFBF2', variable: '--fds-color-green-50' },
@@ -41,6 +43,7 @@ export const colorTokens = {
       '50': { value: '#FFFBEC', variable: '--fds-color-yellow-50' },
       '100': { value: '#FFF3C4', variable: '--fds-color-yellow-100' },
       '500': { value: '#F5B100', variable: '--fds-color-yellow-500' },
+      '700': { value: '#946200', variable: '--fds-color-yellow-700' },
     },
   },
   /**
@@ -57,6 +60,11 @@ export const colorTokens = {
     textInverse: { value: '#FFFFFF', dark: 'var(--fds-color-gray-900)', variable: '--fds-color-text-inverse', description: '반전 배경 위 텍스트' },
     // 브랜드 파랑(blue-500)은 흰 배경 대비 3.7:1이라 글자에는 쓰지 않는다. 링크·강조 등 파란 글자는 이 토큰을 쓴다.
     textPrimaryBlue: { value: 'var(--fds-color-blue-600)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-text-primary-blue', description: '파란 글자: 링크, 강조, 선택 항목 (대비 4.9:1 이상 / 다크 5.3:1 이상)' },
+    // 흰 글자가 올라가는 버튼 배경. 브랜드 색(blue-500)은 흰 글자 대비 3.7:1이라 한 단계 진한 색을 쓴다.
+    buttonPrimary: { value: 'var(--fds-color-blue-600)', dark: 'var(--fds-color-blue-600)', variable: '--fds-color-button-primary', description: '주 버튼 배경 (흰 글자 대비 5.4:1)' },
+    buttonPrimaryHover: { value: 'var(--fds-color-blue-700)', dark: 'var(--fds-color-blue-700)', variable: '--fds-color-button-primary-hover', description: '주 버튼 호버 배경 (흰 글자 대비 7.5:1)' },
+    buttonDanger: { value: 'var(--fds-color-red-600)', dark: 'var(--fds-color-red-600)', variable: '--fds-color-button-danger', description: '위험 버튼 배경 (흰 글자 대비 5.0:1)' },
+    buttonDangerHover: { value: 'var(--fds-color-red-700)', dark: 'var(--fds-color-red-700)', variable: '--fds-color-button-danger-hover', description: '위험 버튼 호버 배경 (흰 글자 대비 6.3:1)' },
     bgBase: { value: '#FFFFFF', dark: 'var(--fds-color-gray-900)', variable: '--fds-color-bg-base', description: '기본 배경' },
     bgElevated: { value: 'var(--fds-color-gray-50)', dark: '#1E2634', variable: '--fds-color-bg-elevated', description: '카드, 시트 배경' },
     bgOverlay: { value: 'rgba(0, 0, 0, 0.5)', dark: 'rgba(0, 0, 0, 0.7)', variable: '--fds-color-bg-overlay', description: '모달 뒤 딤 배경' },
@@ -67,6 +75,10 @@ export const colorTokens = {
     success: { value: 'var(--fds-color-green-500)', dark: 'var(--fds-color-green-500)', variable: '--fds-color-success', description: '성공, 완료' },
     successSubtle: { value: 'var(--fds-color-green-50)', dark: 'rgba(0, 196, 113, 0.15)', variable: '--fds-color-success-subtle', description: '성공 배경' },
     warning: { value: 'var(--fds-color-yellow-500)', dark: 'var(--fds-color-yellow-500)', variable: '--fds-color-warning', description: '주의, 알림' },
+    // 상태 색(success/danger/warning)은 아이콘·테두리·진행 바용이다. 글자에는 아래 토큰을 쓴다.
+    textSuccess: { value: 'var(--fds-color-green-700)', dark: 'var(--fds-color-green-500)', variable: '--fds-color-text-success', description: '성공 글자 (대비 5.0:1 이상 / 다크 5.5:1 이상)' },
+    textDanger: { value: 'var(--fds-color-red-600)', dark: 'var(--fds-color-red-400)', variable: '--fds-color-text-danger', description: '오류 글자 (대비 4.6:1 이상 / 다크 5.6:1 이상)' },
+    textWarning: { value: 'var(--fds-color-yellow-700)', dark: 'var(--fds-color-yellow-500)', variable: '--fds-color-text-warning', description: '주의 글자 (대비 5.0:1 이상 / 다크 6.5:1 이상)' },
     warningSubtle: { value: 'var(--fds-color-yellow-50)', dark: 'rgba(245, 177, 0, 0.15)', variable: '--fds-color-warning-subtle', description: '주의 배경' },
   },
 }
