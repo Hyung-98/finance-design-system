@@ -94,7 +94,7 @@ export default function ColorPage() {
                         style={{ background: `var(${token.variable})` }}
                       />
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-[var(--fds-color-primary)]">
+                    <td className="px-4 py-3 font-mono text-xs text-[var(--fds-color-text-primary-blue)]">
                       {token.variable}
                     </td>
                     <td className="px-4 py-3 text-[var(--fds-color-text-secondary)]">{token.description}</td>

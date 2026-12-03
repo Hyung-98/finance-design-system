@@ -88,7 +88,7 @@ export function Tabs({ items, value: controlled, defaultValue, onChange, variant
                 ? cn(
                     'px-4 py-2.5',
                     active === item.value
-                      ? 'text-[var(--fds-color-primary)] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[var(--fds-color-primary)] after:rounded-t'
+                      ? 'text-[var(--fds-color-text-primary-blue)] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[var(--fds-color-primary)] after:rounded-t'
                       : 'text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)]'
                   )
                 : cn(

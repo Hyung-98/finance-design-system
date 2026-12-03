@@ -28,9 +28,24 @@ const color = (key: keyof typeof colorTokens.semantic, mode: 'light' | 'dark') =
 }
 
 // ── WCAG 2.x 대비 계산 ──────────────────────────────────────────────
-function luminance(hex: string): number {
+const hexToRgb = (hex: string) => {
   const h = hex.replace('#', '')
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16))
+}
+const rgbToHex = (rgb: number[]) =>
+  '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('')
+
+/** rgba(...) 반투명 색을 아래 배경 위에 합성해 불투명 hex로 만든다. hex는 그대로 둔다. */
+function flatten(color: string, under: string): string {
+  const m = color.match(/^rgba\(\s*(\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\s*\)$/)
+  if (!m) return color
+  const [r, g, b, a] = m.slice(1).map(Number)
+  const base = hexToRgb(under)
+  return rgbToHex([r, g, b].map((c, i) => a * c + (1 - a) * base[i]))
+}
+
+function luminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map((c) => c / 255)
   const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
 }
@@ -48,6 +63,18 @@ describe('디자인 토큰', () => {
   it('모든 semantic 토큰은 다크 모드 값을 가진다', () => {
     for (const [name, t] of Object.entries(colorTokens.semantic)) {
       expect(t.dark, name).toBeTruthy()
+    }
+  })
+
+  describe.each(['light', 'dark'] as const)('%s 모드 파란 글자 대비 (WCAG AA 4.5:1)', (mode) => {
+    // 선택된 사이드바 항목처럼 primarySubtle(다크에선 반투명) 배경 위에도 놓인다.
+    for (const bg of ['bgBase', 'bgElevated', 'primarySubtle'] as const) {
+      it(`textPrimaryBlue on ${bg}`, () => {
+        const base = color('bgBase', mode)
+        const background = flatten(color(bg, mode), base)
+        const ratio = contrast(color('textPrimaryBlue', mode), background)
+        expect(ratio, `${color('textPrimaryBlue', mode)} on ${background} = ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5)
+      })
     }
   })
 

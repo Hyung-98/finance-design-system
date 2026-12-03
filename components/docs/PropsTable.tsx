@@ -30,7 +30,7 @@ export function PropsTable({ props }: PropsTableProps) {
             >
               <td className="px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <code className="text-[var(--fds-color-primary)] font-mono text-[13px] font-medium">
+                  <code className="text-[var(--fds-color-text-primary-blue)] font-mono text-[13px] font-medium">
                     {prop.name}
                   </code>
                   {prop.required && (

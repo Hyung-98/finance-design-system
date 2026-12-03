@@ -35,7 +35,7 @@ export default function HomePage() {
     <div className="max-w-4xl mx-auto px-8 py-16">
       {/* Hero */}
       <div className="mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] text-sm font-medium mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)] text-sm font-medium mb-6">
           <span className="w-2 h-2 rounded-full bg-[var(--fds-color-primary)] animate-pulse" />
           Developer Guide
         </div>
@@ -73,7 +73,7 @@ export default function HomePage() {
             className="group p-6 rounded-[var(--fds-radius-2xl)] border border-[var(--fds-color-border)] bg-[var(--fds-color-bg-base)] hover:border-[var(--fds-color-primary)] hover:shadow-[var(--fds-shadow-md)] transition-all"
           >
             <div className="text-3xl mb-3">{f.icon}</div>
-            <h2 className="text-base font-bold text-[var(--fds-color-text-primary)] mb-1 group-hover:text-[var(--fds-color-primary)] transition-colors">
+            <h2 className="text-base font-bold text-[var(--fds-color-text-primary)] mb-1 group-hover:text-[var(--fds-color-text-primary-blue)] transition-colors">
               {f.title}
             </h2>
             <p className="text-sm text-[var(--fds-color-text-secondary)]">{f.desc}</p>
@@ -90,7 +90,7 @@ export default function HomePage() {
           { label: '다크모드', value: '지원' },
         ].map((s) => (
           <div key={s.label}>
-            <div className="text-2xl font-bold text-[var(--fds-color-primary)]">{s.value}</div>
+            <div className="text-2xl font-bold text-[var(--fds-color-text-primary-blue)]">{s.value}</div>
             <div className="text-sm text-[var(--fds-color-text-secondary)] mt-0.5">{s.label}</div>
           </div>
         ))}

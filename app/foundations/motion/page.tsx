@@ -74,7 +74,7 @@ export default function MotionPage() {
                     <td className="px-4 py-3">
                       <button
                         onClick={() => handleCopy(token.variable, `d-${name}`)}
-                        className="font-mono text-xs text-[var(--fds-color-primary)] hover:underline"
+                        className="font-mono text-xs text-[var(--fds-color-text-primary-blue)] hover:underline"
                       >
                         {copied === `d-${name}` ? '복사됨 ✓' : token.variable}
                       </button>
@@ -115,7 +115,7 @@ export default function MotionPage() {
                     <td className="px-4 py-3">
                       <button
                         onClick={() => handleCopy(token.variable, `e-${name}`)}
-                        className="font-mono text-xs text-[var(--fds-color-primary)] hover:underline"
+                        className="font-mono text-xs text-[var(--fds-color-text-primary-blue)] hover:underline"
                       >
                         {copied === `e-${name}` ? '복사됨 ✓' : token.variable}
                       </button>

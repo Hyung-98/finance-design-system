@@ -68,7 +68,7 @@ export function TableOfContents() {
               'block text-sm py-0.5 transition-colors',
               item.level === 3 ? 'pl-4' : '',
               active === item.id
-                ? 'text-[var(--fds-color-primary)] font-medium'
+                ? 'text-[var(--fds-color-text-primary-blue)] font-medium'
                 : 'text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)]'
             )}
           >

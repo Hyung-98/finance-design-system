@@ -37,7 +37,7 @@ export default function LoadingStatePage() {
                   ['Progress Bar', '진행률을 알 수 있는 작업', '파일 업로드, 다운로드, 다단계 온보딩'],
                 ].map(([comp, when, ex]) => (
                   <tr key={comp}>
-                    <td className="px-4 py-3 font-medium text-[var(--fds-color-primary)]">{comp}</td>
+                    <td className="px-4 py-3 font-medium text-[var(--fds-color-text-primary-blue)]">{comp}</td>
                     <td className="px-4 py-3 text-[var(--fds-color-text-secondary)]">{when}</td>
                     <td className="px-4 py-3 text-[var(--fds-color-text-tertiary)]">{ex}</td>
                   </tr>

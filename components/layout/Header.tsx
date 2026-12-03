@@ -73,7 +73,7 @@ export function Header() {
           <span className="font-semibold text-sm text-[var(--fds-color-text-primary)]">
             Finance Design System
           </span>
-          <span className="hidden sm:inline text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] font-medium">
+          <span className="hidden sm:inline text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)] font-medium">
             Guide
           </span>
         </Link>

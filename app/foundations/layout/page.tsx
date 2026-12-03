@@ -46,14 +46,14 @@ export default function LayoutPage() {
               const maxPx = 1536
               return (
                 <div key={name} className="flex items-center gap-4">
-                  <div className="w-8 text-xs font-mono font-bold text-[var(--fds-color-primary)] shrink-0">{name}</div>
+                  <div className="w-8 text-xs font-mono font-bold text-[var(--fds-color-text-primary-blue)] shrink-0">{name}</div>
                   <div className="flex-1 relative h-7 bg-[var(--fds-color-bg-elevated)] rounded-[var(--fds-radius-sm)] overflow-hidden">
                     <div
                       className="absolute inset-y-0 left-0 bg-[var(--fds-color-primary)] opacity-20 rounded-[var(--fds-radius-sm)]"
                       style={{ width: `${(px / maxPx) * 100}%` }}
                     />
                     <div className="absolute inset-0 flex items-center px-3 gap-3">
-                      <span className="text-xs font-mono text-[var(--fds-color-primary)] font-semibold">{token.value}</span>
+                      <span className="text-xs font-mono text-[var(--fds-color-text-primary-blue)] font-semibold">{token.value}</span>
                       <span className="text-xs text-[var(--fds-color-text-tertiary)]">{token.description}</span>
                     </div>
                   </div>
@@ -135,7 +135,7 @@ export default function LayoutPage() {
               <tbody>
                 {Object.entries(zIndexTokens).map(([name, token], i, arr) => (
                   <tr key={name} className={i < arr.length - 1 ? 'border-b border-[var(--fds-color-border)]' : ''}>
-                    <td className="px-4 py-3 font-mono text-xs text-[var(--fds-color-primary)]">{token.variable}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-[var(--fds-color-text-primary-blue)]">{token.variable}</td>
                     <td className="px-4 py-3 font-mono text-sm text-[var(--fds-color-text-secondary)]">{token.value}</td>
                     <td className="px-4 py-3 text-[var(--fds-color-text-secondary)]">{token.description}</td>
                   </tr>

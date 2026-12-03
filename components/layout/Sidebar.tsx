@@ -20,7 +20,7 @@ function NavGroup({ item }: { item: NavItem }) {
         className={cn(
           'block px-3 py-1.5 text-sm rounded-lg transition-colors',
           isActive
-            ? 'bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] font-medium'
+            ? 'bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)] font-medium'
             : 'text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)]'
         )}
       >

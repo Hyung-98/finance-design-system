@@ -301,7 +301,7 @@ function AvatarGroup({ avatars, max = 4, size = "md" }) {
 // components/fds/Badge.tsx
 var import_jsx_runtime3 = require("react/jsx-runtime");
 var variantStyles = {
-  primary: "bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)]",
+  primary: "bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)]",
   secondary: "bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-secondary)]",
   success: "bg-[var(--fds-color-success-subtle)] text-[var(--fds-color-success)]",
   danger: "bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-danger)]",
@@ -581,7 +581,7 @@ function Chip({
     disabled && "opacity-40 cursor-not-allowed",
     className
   );
-  const selectedStyles = selected ? "bg-[var(--fds-color-primary-subtle)] border-[var(--fds-color-primary)] text-[var(--fds-color-primary)]" : "bg-[var(--fds-color-bg-elevated)] border-[var(--fds-color-border)] text-[var(--fds-color-text-secondary)] hover:border-[var(--fds-color-border-strong)] hover:text-[var(--fds-color-text-primary)]";
+  const selectedStyles = selected ? "bg-[var(--fds-color-primary-subtle)] border-[var(--fds-color-primary)] text-[var(--fds-color-text-primary-blue)]" : "bg-[var(--fds-color-bg-elevated)] border-[var(--fds-color-border)] text-[var(--fds-color-text-secondary)] hover:border-[var(--fds-color-border-strong)] hover:text-[var(--fds-color-text-primary)]";
   if (variant === "tag") {
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: cn(baseStyles, "bg-[var(--fds-color-bg-elevated)] border-[var(--fds-color-border)] text-[var(--fds-color-text-secondary)]"), children: [
       children,
@@ -1145,7 +1145,7 @@ function Select({
             onClick: () => handleSelect(opt),
             className: cn(
               "flex items-center justify-between px-3.5 py-2.5 text-sm cursor-pointer transition-colors",
-              opt.disabled ? "opacity-40 cursor-not-allowed text-[var(--fds-color-text-tertiary)]" : focusedIndex === idx ? "bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-primary)]" : value === opt.value ? "text-[var(--fds-color-primary)] font-medium bg-[var(--fds-color-primary-subtle)]" : "text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)]"
+              opt.disabled ? "opacity-40 cursor-not-allowed text-[var(--fds-color-text-tertiary)]" : focusedIndex === idx ? "bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-primary)]" : value === opt.value ? "text-[var(--fds-color-text-primary-blue)] font-medium bg-[var(--fds-color-primary-subtle)]" : "text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)]"
             ),
             children: [
               opt.label,
@@ -1216,7 +1216,7 @@ function SkeletonCard() {
 var import_jsx_runtime16 = require("react/jsx-runtime");
 var sizeMap2 = { sm: "w-4 h-4", md: "w-6 h-6", lg: "w-8 h-8" };
 var colorMap = {
-  primary: "text-[var(--fds-color-primary)]",
+  primary: "text-[var(--fds-color-text-primary-blue)]",
   white: "text-white",
   current: "text-current"
 };
@@ -1319,7 +1319,7 @@ function Tabs({ items: items2, value: controlled, defaultValue, onChange, varian
               item.disabled && "opacity-40 cursor-not-allowed",
               variant === "line" ? cn(
                 "px-4 py-2.5",
-                active === item.value ? "text-[var(--fds-color-primary)] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[var(--fds-color-primary)] after:rounded-t" : "text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)]"
+                active === item.value ? "text-[var(--fds-color-text-primary-blue)] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[var(--fds-color-primary)] after:rounded-t" : "text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)]"
               ) : cn(
                 "px-4 py-1.5 rounded-[var(--fds-radius-md)] flex-1",
                 active === item.value ? "bg-[var(--fds-color-bg-base)] text-[var(--fds-color-text-primary)] shadow-[var(--fds-shadow-sm)]" : "text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)]"

@@ -47,7 +47,7 @@
     --fds-color-text-secondary: var(--fds-color-gray-700);
     --fds-color-text-tertiary: var(--fds-color-gray-600);
     --fds-color-text-inverse: #FFFFFF;
-    --fds-color-text-primary-blue: var(--fds-color-blue-500);
+    --fds-color-text-primary-blue: var(--fds-color-blue-600);
     --fds-color-bg-base: #FFFFFF;
     --fds-color-bg-elevated: var(--fds-color-gray-50);
     --fds-color-bg-overlay: rgba(0, 0, 0, 0.5);

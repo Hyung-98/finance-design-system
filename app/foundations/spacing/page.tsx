@@ -22,7 +22,7 @@ export default function SpacingPage() {
               return (
                 <div key={step} className="flex items-center gap-4">
                   <div className="w-20 shrink-0">
-                    <code className="text-xs font-mono text-[var(--fds-color-primary)]">{token.variable.replace('--fds-spacing-', 'spacing-')}</code>
+                    <code className="text-xs font-mono text-[var(--fds-color-text-primary-blue)]">{token.variable.replace('--fds-spacing-', 'spacing-')}</code>
                     <p className="text-xs text-[var(--fds-color-text-tertiary)] mt-0.5">{token.value}</p>
                   </div>
                   <div className="flex-1 min-w-0">
@@ -47,7 +47,7 @@ export default function SpacingPage() {
                   style={{ borderRadius: token.value }}
                 />
                 <div className="text-center">
-                  <code className="text-xs font-mono text-[var(--fds-color-primary)]">radius-{name}</code>
+                  <code className="text-xs font-mono text-[var(--fds-color-text-primary-blue)]">radius-{name}</code>
                   <p className="text-xs text-[var(--fds-color-text-tertiary)] mt-0.5">{token.value}</p>
                 </div>
               </div>
@@ -64,7 +64,7 @@ export default function SpacingPage() {
                 className="flex flex-col items-center gap-3 p-6 rounded-[var(--fds-radius-xl)] bg-[var(--fds-color-bg-base)] border border-[var(--fds-color-border)]"
                 style={{ boxShadow: token.value }}
               >
-                <code className="text-xs font-mono text-[var(--fds-color-primary)]">shadow-{name}</code>
+                <code className="text-xs font-mono text-[var(--fds-color-text-primary-blue)]">shadow-{name}</code>
                 <p className="text-xs text-[var(--fds-color-text-tertiary)] text-center">{token.value}</p>
               </div>
             ))}

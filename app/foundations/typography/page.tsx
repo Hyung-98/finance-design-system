@@ -48,7 +48,7 @@ export default function TypographyPage() {
                 className="flex items-center gap-4 p-4 rounded-[var(--fds-radius-lg)] hover:bg-[var(--fds-color-bg-elevated)] transition-colors"
               >
                 <div className="w-16 shrink-0">
-                  <code className="text-xs font-mono text-[var(--fds-color-primary)]">text-{name}</code>
+                  <code className="text-xs font-mono text-[var(--fds-color-text-primary-blue)]">text-{name}</code>
                 </div>
                 <div className="w-24 shrink-0 text-[var(--fds-color-text-tertiary)] text-xs font-mono">
                   {token.fontSize} / {token.lineHeight}
@@ -73,7 +73,7 @@ export default function TypographyPage() {
                 className="flex items-center gap-4 p-4 rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)]"
               >
                 <div className="w-24 shrink-0">
-                  <p className="text-xs font-mono text-[var(--fds-color-primary)]">{token.variable}</p>
+                  <p className="text-xs font-mono text-[var(--fds-color-text-primary-blue)]">{token.variable}</p>
                   <p className="text-xs text-[var(--fds-color-text-tertiary)] mt-0.5">{token.value}</p>
                 </div>
                 <p

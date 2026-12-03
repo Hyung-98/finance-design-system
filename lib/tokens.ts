@@ -48,14 +48,15 @@ export const colorTokens = {
    * styles/globals.css의 CSS 변수는 이 정의에서 자동 생성된다 (npm run tokens).
    */
   semantic: {
-    primary: { value: 'var(--fds-color-blue-500)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-primary', description: '주요 인터랙션, CTA 버튼' },
+    primary: { value: 'var(--fds-color-blue-500)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-primary', description: '브랜드 색: 버튼 배경, 아이콘, 테두리 (글자색은 textPrimaryBlue)' },
     primaryHover: { value: 'var(--fds-color-blue-600)', dark: 'var(--fds-color-blue-300)', variable: '--fds-color-primary-hover', description: '버튼 호버 상태' },
     primarySubtle: { value: 'var(--fds-color-blue-50)', dark: 'rgba(49, 130, 246, 0.15)', variable: '--fds-color-primary-subtle', description: '선택 상태, 강조 배경' },
     textPrimary: { value: 'var(--fds-color-gray-900)', dark: 'var(--fds-color-gray-100)', variable: '--fds-color-text-primary', description: '본문, 제목 텍스트' },
     textSecondary: { value: 'var(--fds-color-gray-700)', dark: 'var(--fds-color-gray-400)', variable: '--fds-color-text-secondary', description: '부가 설명, 레이블 (대비 7.1:1 / 다크 8.3:1)' },
     textTertiary: { value: 'var(--fds-color-gray-600)', dark: 'var(--fds-color-gray-500)', variable: '--fds-color-text-tertiary', description: '힌트, 캡션, placeholder (대비 5.0:1 / 다크 5.5:1)' },
     textInverse: { value: '#FFFFFF', dark: 'var(--fds-color-gray-900)', variable: '--fds-color-text-inverse', description: '반전 배경 위 텍스트' },
-    textPrimaryBlue: { value: 'var(--fds-color-blue-500)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-text-primary-blue', description: '강조 텍스트' },
+    // 브랜드 파랑(blue-500)은 흰 배경 대비 3.7:1이라 글자에는 쓰지 않는다. 링크·강조 등 파란 글자는 이 토큰을 쓴다.
+    textPrimaryBlue: { value: 'var(--fds-color-blue-600)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-text-primary-blue', description: '파란 글자: 링크, 강조, 선택 항목 (대비 4.9:1 이상 / 다크 5.3:1 이상)' },
     bgBase: { value: '#FFFFFF', dark: 'var(--fds-color-gray-900)', variable: '--fds-color-bg-base', description: '기본 배경' },
     bgElevated: { value: 'var(--fds-color-gray-50)', dark: '#1E2634', variable: '--fds-color-bg-elevated', description: '카드, 시트 배경' },
     bgOverlay: { value: 'rgba(0, 0, 0, 0.5)', dark: 'rgba(0, 0, 0, 0.7)', variable: '--fds-color-bg-overlay', description: '모달 뒤 딤 배경' },

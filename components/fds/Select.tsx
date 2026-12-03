@@ -206,7 +206,7 @@ export function Select({
                   : focusedIndex === idx
                   ? 'bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-primary)]'
                   : value === opt.value
-                  ? 'text-[var(--fds-color-primary)] font-medium bg-[var(--fds-color-primary-subtle)]'
+                  ? 'text-[var(--fds-color-text-primary-blue)] font-medium bg-[var(--fds-color-primary-subtle)]'
                   : 'text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)]'
               )}
             >
