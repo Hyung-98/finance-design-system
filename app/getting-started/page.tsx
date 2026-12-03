@@ -11,7 +11,7 @@ export default function GettingStartedPage() {
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">시작하기</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Getting Started</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
-          토스 디자인 시스템을 프로젝트에 빠르게 통합하는 방법을 안내합니다.
+          Finance Design System을 프로젝트에 빠르게 통합하는 방법을 안내합니다.
         </p>
 
         <section id="requirements">

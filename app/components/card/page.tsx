@@ -16,7 +16,7 @@ export default function CardPage() {
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Card</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
           관련 정보를 하나의 컨테이너로 묶는 컴포넌트입니다.
-          계좌 카드, 상품 카드, 정보 카드 등 토스의 핵심 레이아웃 패턴입니다.
+          계좌 카드, 상품 카드, 정보 카드 등 금융 서비스의 핵심 레이아웃 패턴입니다.
         </p>
 
         <section id="variants">
@@ -25,7 +25,7 @@ export default function CardPage() {
             <div className="w-full max-w-sm">
               <Card variant="default">
                 <CardHeader>
-                  <CardTitle>토스뱅크 통장</CardTitle>
+                  <CardTitle>자유입출금 통장</CardTitle>
                   <CardDescription>입출금 자유 · 연 2% 이자</CardDescription>
                 </CardHeader>
                 <p className="text-2xl font-bold text-[var(--fds-color-text-primary)]">1,234,567원</p>
@@ -36,7 +36,7 @@ export default function CardPage() {
             <div className="w-full max-w-sm">
               <Card variant="elevated">
                 <CardHeader>
-                  <CardTitle>토스 증권</CardTitle>
+                  <CardTitle>주식 계좌</CardTitle>
                   <CardDescription>평가 금액</CardDescription>
                 </CardHeader>
                 <p className="text-2xl font-bold text-[var(--fds-color-text-primary)]">3,850,200원</p>
@@ -50,7 +50,7 @@ export default function CardPage() {
                 <CardHeader>
                   <CardTitle>공지사항</CardTitle>
                 </CardHeader>
-                <p className="text-sm text-[var(--fds-color-text-secondary)]">토스 앱 업데이트 안내입니다. 새 버전에서는...</p>
+                <p className="text-sm text-[var(--fds-color-text-secondary)]">앱 업데이트 안내입니다. 새 버전에서는...</p>
               </Card>
             </div>
           </ComponentPreview>
@@ -90,7 +90,7 @@ export default function CardPage() {
             <div className="w-full max-w-sm">
               <Card>
                 <CardHeader>
-                  <CardTitle>토스 머니</CardTitle>
+                  <CardTitle>머니 통장</CardTitle>
                   <CardDescription>간편결제 잔액</CardDescription>
                 </CardHeader>
                 <p className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-2">50,000원</p>
@@ -126,7 +126,7 @@ export default function CardPage() {
 // 기본 카드
 <Card>
   <CardHeader>
-    <CardTitle>토스뱅크 통장</CardTitle>
+    <CardTitle>자유입출금 통장</CardTitle>
     <CardDescription>입출금 자유</CardDescription>
   </CardHeader>
   <p className="text-2xl font-bold">1,234,567원</p>
@@ -140,7 +140,7 @@ export default function CardPage() {
 // 푸터 포함
 <Card variant="elevated">
   <CardHeader>
-    <CardTitle>토스 머니</CardTitle>
+    <CardTitle>머니 통장</CardTitle>
   </CardHeader>
   <p className="text-xl font-bold">50,000원</p>
   <CardFooter>

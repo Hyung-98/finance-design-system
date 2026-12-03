@@ -71,7 +71,7 @@ export default function EmptyStatePage() {
             <EmptyStateCard
               icon={<SearchIcon />}
               title="검색 결과가 없어요"
-              description='"토스증" 과 일치하는 결과를 찾지 못했습니다. 검색어를 다시 확인해보세요.'
+              description='"주식계좌" 와 일치하는 결과를 찾지 못했습니다. 검색어를 다시 확인해보세요.'
             />
           </ComponentPreview>
           <ComponentPreview label="알림 없음 + CTA">

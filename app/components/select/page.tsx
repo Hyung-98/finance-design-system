@@ -9,7 +9,7 @@ import { Select } from '@/components/fds/Select'
 import { CodeBlock } from '@/components/docs/CodeBlock'
 
 const bankOptions = [
-  { value: 'toss', label: '토스뱅크' },
+  { value: 'nh', label: 'NH농협은행' },
   { value: 'kakao', label: '카카오뱅크' },
   { value: 'kb', label: 'KB국민은행' },
   { value: 'shinhan', label: '신한은행' },
@@ -80,7 +80,7 @@ export default function SelectPage() {
               <Select
                 options={bankOptions}
                 label="은행 선택"
-                defaultValue="toss"
+                defaultValue="nh"
                 disabled
               />
             </div>
@@ -93,7 +93,7 @@ export default function SelectPage() {
             <div className="w-full max-w-sm">
               <Select
                 options={[
-                  { value: 'toss', label: '토스뱅크' },
+                  { value: 'nh', label: 'NH농협은행' },
                   { value: 'kakao', label: '카카오뱅크', disabled: true },
                   { value: 'kb', label: 'KB국민은행' },
                 ]}
@@ -128,7 +128,7 @@ export default function SelectPage() {
 import { useState } from 'react'
 
 const banks = [
-  { value: 'toss', label: '토스뱅크' },
+  { value: 'nh', label: 'NH농협은행' },
   { value: 'kakao', label: '카카오뱅크' },
   { value: 'kb', label: 'KB국민은행' },
 ]

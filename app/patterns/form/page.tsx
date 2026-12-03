@@ -25,7 +25,7 @@ function TransferForm() {
       <Select
         label="받는 은행"
         options={[
-          { value: 'toss', label: '토스뱅크' },
+          { value: 'nh', label: 'NH농협은행' },
           { value: 'kb', label: 'KB국민은행' },
           { value: 'shinhan', label: '신한은행' },
           { value: 'woori', label: '우리은행' },

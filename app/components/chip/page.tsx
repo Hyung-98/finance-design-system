@@ -28,7 +28,7 @@ function FilterDemo() {
 }
 
 function TagDemo() {
-  const [tags, setTags] = useState(['토스뱅크', '월급통장', '자동이체'])
+  const [tags, setTags] = useState(['입출금', '월급통장', '자동이체'])
   return (
     <div className="flex flex-wrap gap-2">
       {tags.map((tag) => (

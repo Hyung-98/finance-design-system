@@ -12,7 +12,7 @@ export default function PrinciplesPage() {
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">원칙</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">디자인 원칙</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
-          토스의 디자인 철학과 개발자가 UI를 구성할 때 따라야 할 핵심 원칙을 정리합니다.
+          FDS의 디자인 철학과 개발자가 UI를 구성할 때 따라야 할 핵심 원칙을 정리합니다.
         </p>
 
         {/* Core Principles */}
@@ -91,7 +91,7 @@ export default function PrinciplesPage() {
         <section id="accessibility" className="mt-10">
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">접근성 (A11y)</h2>
           <p className="text-[var(--fds-color-text-secondary)] mb-6">
-            토스는 WCAG 2.1 AA 기준을 모든 컴포넌트에 적용합니다.
+            FDS는 WCAG 2.1 AA 기준을 모든 컴포넌트에 적용합니다.
           </p>
           <div className="space-y-4">
             {[

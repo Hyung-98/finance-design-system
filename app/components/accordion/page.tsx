@@ -10,8 +10,8 @@ import { CodeBlock } from '@/components/docs/CodeBlock'
 const faqItems = [
   {
     value: 'q1',
-    trigger: '토스 계좌는 어떻게 만드나요?',
-    content: '토스 앱에서 [은행] 탭 → [계좌 만들기]를 선택하면 신분증 촬영만으로 5분 안에 계좌를 개설할 수 있습니다.',
+    trigger: '계좌는 어떻게 만드나요?',
+    content: '앱에서 [은행] 탭 → [계좌 만들기]를 선택하면 신분증 촬영만으로 5분 안에 계좌를 개설할 수 있습니다.',
   },
   {
     value: 'q2',
@@ -21,7 +21,7 @@ const faqItems = [
   {
     value: 'q3',
     trigger: '환전 수수료가 있나요?',
-    content: '토스뱅크 외화 통장을 이용하면 USD·EUR·JPY 등 주요 통화를 환전 수수료 없이 이용할 수 있습니다.',
+    content: '외화 통장을 이용하면 USD·EUR·JPY 등 주요 통화를 환전 수수료 없이 이용할 수 있습니다.',
   },
   {
     value: 'q4',
@@ -35,7 +35,7 @@ const termsItems = [
   {
     value: 't1',
     trigger: '[필수] 서비스 이용약관',
-    content: '본 약관은 토스(이하 "회사")가 제공하는 금융 서비스의 이용과 관련하여 회사와 회원 사이의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다. 자세한 내용은 전문을 확인해주세요.',
+    content: '본 약관은 Finance(이하 "회사")가 제공하는 금융 서비스의 이용과 관련하여 회사와 회원 사이의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다. 자세한 내용은 전문을 확인해주세요.',
   },
   {
     value: 't2',
@@ -114,7 +114,7 @@ export default function AccordionPage() {
     {
       value: 'q2',
       trigger: '수수료가 있나요?',
-      content: '토스뱅크 간 이체는 무료입니다.',
+      content: '같은 은행 간 이체는 무료입니다.',
     },
   ]}
 />

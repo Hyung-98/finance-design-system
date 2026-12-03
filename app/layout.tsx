@@ -7,7 +7,7 @@ import '@/styles/globals.css'
 
 export const metadata: Metadata = {
   title: { default: 'Finance Design System Guide', template: '%s | FDS Guide' },
-  description: '토스 디자인 시스템 개발자 가이드 — 컴포넌트, 토큰, 원칙을 한눈에',
+  description: '금융 서비스를 위한 디자인 시스템 개발자 가이드 — 컴포넌트, 토큰, 원칙을 한눈에',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

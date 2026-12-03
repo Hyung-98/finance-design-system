@@ -43,7 +43,7 @@ export default function MotionPage() {
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">Foundation</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">모션 (Motion)</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
-          토스의 인터랙션은 빠르고 자연스러워야 합니다. 지속시간과 이징 토큰으로
+          FDS의 인터랙션은 빠르고 자연스러워야 합니다. 지속시간과 이징 토큰으로
           일관된 움직임을 구현하세요.
         </p>
 

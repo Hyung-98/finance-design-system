@@ -11,7 +11,7 @@ export default function TypographyPage() {
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">Foundation</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">타이포그래피</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
-          토스는 Pretendard 폰트를 기반으로 명확한 정보 계층을 표현합니다.
+          FDS는 Pretendard 폰트를 기반으로 명확한 정보 계층을 표현합니다.
         </p>
 
         <section id="font-family">
@@ -57,7 +57,7 @@ export default function TypographyPage() {
                   className="flex-1 text-[var(--fds-color-text-primary)] truncate"
                   style={{ fontSize: token.fontSize, lineHeight: token.lineHeight }}
                 >
-                  토스 디자인 시스템
+                  Finance Design System
                 </div>
               </div>
             ))}
@@ -80,7 +80,7 @@ export default function TypographyPage() {
                   className="text-xl text-[var(--fds-color-text-primary)]"
                   style={{ fontWeight: token.value }}
                 >
-                  토스 디자인 시스템 — {name}
+                  Finance Design System — {name}
                 </p>
               </div>
             ))}

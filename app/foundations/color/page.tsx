@@ -46,7 +46,7 @@ export default function ColorPage() {
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">Foundation</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">색상 (Color)</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
-          토스의 색상 시스템은 Primitive 토큰과 Semantic 토큰 두 레이어로 구성됩니다.
+          FDS의 색상 시스템은 Primitive 토큰과 Semantic 토큰 두 레이어로 구성됩니다.
           스와치를 클릭하면 CSS 변수명이 복사됩니다.
         </p>
 

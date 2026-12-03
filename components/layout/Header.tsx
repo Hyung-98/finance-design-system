@@ -98,7 +98,7 @@ export function Header() {
         <CommandSearch />
 
         <a
-          href="https://github.com/toss"
+          href="https://github.com/Hyung-98/finance-design-system"
           target="_blank"
           rel="noopener noreferrer"
           className="text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)] transition-colors"
