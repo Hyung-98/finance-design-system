@@ -28,20 +28,22 @@ export function Select({
 }: SelectProps) {
   const uid = useId()
   const labelId = `${uid}-label`
+  const triggerId = `${uid}-trigger`
   const listboxId = `${uid}-listbox`
   const descId = `${uid}-desc`
+  const optionId = (idx: number) => `${uid}-option-${idx}`
 
   const [open, setOpen] = useState(false)
   const [internalValue, setInternalValue] = useState(defaultValue ?? '')
   const [focusedIndex, setFocusedIndex] = useState(-1)
   const ref = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const listboxRef = useRef<HTMLUListElement>(null)
 
   const value = controlledValue !== undefined ? controlledValue : internalValue
   const selected = options.find(o => o.value === value)
   const hasError = !!errorText
   const hasDesc = !!(errorText || helperText)
-  const enabledOptions = options.filter(o => !o.disabled)
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -51,71 +53,98 @@ export function Select({
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
+  // 키보드로 이동한 옵션이 목록 밖에 있으면 보이도록 스크롤한다.
   useEffect(() => {
-    if (!open) setFocusedIndex(-1)
-    else {
-      const idx = options.findIndex(o => o.value === value)
-      setFocusedIndex(idx >= 0 ? idx : 0)
+    if (!open || focusedIndex < 0) return
+    const el = listboxRef.current?.querySelector<HTMLElement>(`[data-index="${focusedIndex}"]`)
+    el?.scrollIntoView?.({ block: 'nearest' })
+  }, [open, focusedIndex])
+
+  /** from에서 step 방향으로 다음 활성(enabled) 옵션 인덱스. 없으면 from 유지 */
+  const findEnabled = (from: number, step: 1 | -1) => {
+    for (let i = from + step; i >= 0 && i < options.length; i += step) {
+      if (!options[i].disabled) return i
     }
-  }, [open])
+    return from
+  }
+  const firstEnabled = () => findEnabled(-1, 1)
+  const lastEnabled = () => findEnabled(options.length, -1)
+
+  const openList = () => {
+    const idx = options.findIndex(o => o.value === value && !o.disabled)
+    setFocusedIndex(idx >= 0 ? idx : firstEnabled())
+    setOpen(true)
+  }
+
+  const closeList = () => {
+    setOpen(false)
+    setFocusedIndex(-1)
+  }
 
   const handleSelect = (opt: SelectOption) => {
     if (opt.disabled) return
     if (controlledValue === undefined) setInternalValue(opt.value)
     onChange?.(opt.value)
-    setOpen(false)
+    closeList()
     triggerRef.current?.focus()
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (disabled) return
     if (!open) {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()
-        setOpen(true)
+        openList()
       }
       return
     }
-    if (e.key === 'Escape') {
-      e.preventDefault()
-      setOpen(false)
-      triggerRef.current?.focus()
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      setFocusedIndex(i => {
-        const next = i + 1
-        return next < options.length ? next : i
-      })
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      setFocusedIndex(i => {
-        const prev = i - 1
-        return prev >= 0 ? prev : 0
-      })
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      if (focusedIndex >= 0) handleSelect(options[focusedIndex])
-    } else if (e.key === 'Home') {
-      e.preventDefault()
-      setFocusedIndex(0)
-    } else if (e.key === 'End') {
-      e.preventDefault()
-      setFocusedIndex(options.length - 1)
+    switch (e.key) {
+      case 'Escape':
+        e.preventDefault()
+        closeList()
+        break
+      case 'Tab':
+        // 포커스 이동은 막지 않고 목록만 닫는다.
+        closeList()
+        break
+      case 'ArrowDown':
+        e.preventDefault()
+        setFocusedIndex(i => findEnabled(i, 1))
+        break
+      case 'ArrowUp':
+        e.preventDefault()
+        setFocusedIndex(i => findEnabled(i, -1))
+        break
+      case 'Home':
+        e.preventDefault()
+        setFocusedIndex(firstEnabled())
+        break
+      case 'End':
+        e.preventDefault()
+        setFocusedIndex(lastEnabled())
+        break
+      case 'Enter':
+      case ' ':
+        e.preventDefault()
+        if (focusedIndex >= 0) handleSelect(options[focusedIndex])
+        break
     }
   }
 
   return (
     <div ref={ref} className={cn('relative w-full', className)}>
       {label && (
-        <label id={labelId} className="block text-sm font-medium text-[var(--fds-color-text-primary)] mb-1.5">
+        <label id={labelId} htmlFor={triggerId} className="block text-sm font-medium text-[var(--fds-color-text-primary)] mb-1.5">
           {label}
         </label>
       )}
       <button
         ref={triggerRef}
+        id={triggerId}
         type="button"
+        role="combobox"
         disabled={disabled}
-        onClick={() => setOpen(v => !v)}
+        onClick={() => (open ? closeList() : openList())}
         onKeyDown={handleKeyDown}
         className={cn(
           'w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--fds-radius-lg)] border text-sm text-left transition-all',
@@ -131,6 +160,7 @@ export function Select({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listboxId}
+        aria-activedescendant={open && focusedIndex >= 0 ? optionId(focusedIndex) : undefined}
         aria-labelledby={label ? labelId : undefined}
         aria-invalid={hasError || undefined}
         aria-describedby={hasDesc ? descId : undefined}
@@ -149,19 +179,25 @@ export function Select({
 
       {open && (
         <ul
+          ref={listboxRef}
           id={listboxId}
           role="listbox"
+          tabIndex={-1}
           aria-labelledby={label ? labelId : undefined}
-          onKeyDown={handleKeyDown}
           className="absolute z-[var(--fds-z-dropdown,100)] mt-1 w-full rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)] bg-[var(--fds-color-bg-base)] shadow-[var(--fds-shadow-lg)] overflow-hidden py-1 max-h-56 overflow-y-auto"
         >
           {options.map((opt, idx) => (
             <li
               key={opt.value}
+              id={optionId(idx)}
+              data-index={idx}
               role="option"
               aria-selected={value === opt.value}
               aria-disabled={opt.disabled}
               data-focused={focusedIndex === idx ? 'true' : undefined}
+              // 마우스 클릭 시 트리거의 포커스를 유지한다.
+              onMouseDown={e => e.preventDefault()}
+              onMouseEnter={() => !opt.disabled && setFocusedIndex(idx)}
               onClick={() => handleSelect(opt)}
               className={cn(
                 'flex items-center justify-between px-3.5 py-2.5 text-sm cursor-pointer transition-colors',

@@ -80,7 +80,7 @@ export function BottomSheet({ open, onClose, title, description, children, foote
         className={cn(
           'relative w-full max-w-lg bg-[var(--fds-color-bg-base)]',
           'rounded-t-[var(--fds-radius-2xl)] shadow-[var(--fds-shadow-xl)]',
-          'animate-in slide-in-from-bottom duration-300'
+          'animate-in slide-in-from-bottom-full duration-300'
         )}
       >
         <div className="flex justify-center pt-3 pb-1" aria-hidden="true">
