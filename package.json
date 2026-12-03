@@ -19,6 +19,13 @@
     },
     "./styles": "./styles/globals.css"
   },
+  "typesVersions": {
+    "*": {
+      "utils": [
+        "./dist/utils.d.ts"
+      ]
+    }
+  },
   "files": [
     "dist",
     "styles/globals.css",
@@ -27,7 +34,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:lib": "tsup",
+    "build:lib": "rm -rf dist && tsup",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit"
@@ -35,7 +42,8 @@
   "peerDependencies": {
     "react": "^18",
     "react-dom": "^18",
-    "tailwindcss": "^3"
+    "tailwindcss": "^3",
+    "tailwindcss-animate": "^1"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -55,6 +63,7 @@
     "eslint-config-next": "14.2.29",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
+    "tailwindcss-animate": "^1.0.7",
     "tsup": "^8.5.1",
     "typescript": "^5"
   }

@@ -25,12 +25,12 @@ const filterTabs = [
 export default function TabsPage() {
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">컴포넌트</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Tabs</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
           관련 콘텐츠를 카테고리별로 전환하는 네비게이션 컴포넌트입니다.
-          자산 현황, 거래 내역 필터 등 토스 앱의 핵심 네비게이션 패턴입니다.
+          자산 현황, 거래 내역 필터 등 금융 앱의 핵심 네비게이션 패턴입니다.
         </p>
 
         <section id="variants">

@@ -87,11 +87,11 @@ function ContentOnlyDemo() {
 export default function BottomSheetPage() {
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">컴포넌트</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">BottomSheet</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
-          화면 하단에서 슬라이드 업되는 패널입니다. 토스 앱의 가장 핵심적인 UI 패턴으로,
+          화면 하단에서 슬라이드 업되는 패널입니다. 모바일 금융 앱의 가장 핵심적인 UI 패턴으로,
           확인 다이얼로그, 액션 메뉴, 상세 정보 표시에 사용합니다.
         </p>
 

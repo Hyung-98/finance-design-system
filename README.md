@@ -1,11 +1,10 @@
 # Finance Design System Guide
 
-토스(Toss)의 디자인 철학과 UI 패턴을 참고하여 제작한 **개발자용 디자인 시스템 가이드**입니다.
+금융 서비스 UI를 위한 **개발자용 디자인 시스템 가이드**이자 React 컴포넌트 라이브러리입니다.
 Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playground와 실제 동작하는 컴포넌트 예시를 제공합니다.
 
-> **고지사항**: 이 프로젝트는 학습 및 포트폴리오 목적으로 제작되었습니다.
-> 토스(Viva Republica)의 공식 라이브러리나 제품이 아닙니다.
-> 토스의 디자인 원칙과 UI 패턴을 *참고*하여 독립적으로 구현하였습니다.
+> **고지사항**: 이 프로젝트는 학습 및 포트폴리오 목적으로 제작되었으며,
+> 특정 기업의 공식 라이브러리나 제품이 아닙니다.
 
 ---
 
@@ -30,7 +29,9 @@ Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 | 스타일링 | Tailwind CSS + CSS Variables |
 | 다크모드 | next-themes |
 | 코드 하이라이팅 | Shiki |
+| 애니메이션 | tailwindcss-animate |
 | 유틸리티 | clsx + tailwind-merge |
+| 라이브러리 빌드 | tsup |
 
 ---
 
@@ -45,7 +46,7 @@ Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 
 ```bash
 # 저장소 클론
-git clone https://github.com/[your-username]/finance-design-system.git
+git clone https://github.com/Hyung-98/finance-design-system.git
 cd finance-design-system
 
 # 의존성 설치
@@ -62,6 +63,70 @@ npm run dev
 ```bash
 npm run build
 npm start
+```
+
+---
+
+## 라이브러리로 사용하기
+
+`components/fds`의 컴포넌트는 `tsup`으로 빌드되어 패키지로 배포됩니다(`dist/`).
+컴포넌트 번들에는 `'use client'` 지시어가 포함되어 있어 App Router의 서버 컴포넌트에서 바로 import할 수 있습니다.
+
+### 1. 설치
+
+```bash
+npm install github:Hyung-98/finance-design-system tailwindcss-animate
+```
+
+`react`, `react-dom`, `tailwindcss@3`, `tailwindcss-animate`는 peerDependency입니다.
+
+### 2. Tailwind 설정
+
+컴포넌트는 `bg-[var(--fds-color-primary)]` 같은 Tailwind 임의값 클래스를 사용하므로,
+패키지의 빌드 결과물을 `content`에 포함해야 스타일이 생성됩니다.
+
+```js
+// tailwind.config.js
+module.exports = {
+  content: [
+    './app/**/*.{ts,tsx}',
+    './node_modules/finance-design-system/dist/**/*.{js,mjs}',
+  ],
+  darkMode: 'class', // .dark 클래스로 다크 토큰 전환
+  plugins: [require('tailwindcss-animate')], // Modal·BottomSheet 등 진입 애니메이션
+}
+```
+
+### 3. 토큰 CSS 불러오기
+
+`finance-design-system/styles`에는 `@tailwind` 지시어와 `--fds-*` CSS 변수(라이트/다크)가 포함되어 있습니다.
+루트 레이아웃에서 한 번 import 하세요. 자체 `@tailwind` 지시어를 가진 CSS가 있다면 중복되지 않도록 정리합니다.
+
+```tsx
+// app/layout.tsx
+import 'finance-design-system/styles'
+```
+
+### 4. 사용
+
+```tsx
+import { Button, Select } from 'finance-design-system'
+import { cn } from 'finance-design-system/utils' // 서버 컴포넌트에서도 사용 가능
+
+export default function Page() {
+  return (
+    <div className={cn('p-6 space-y-4')}>
+      <Select label="은행" options={[{ value: 'nh', label: 'NH농협은행' }]} />
+      <Button fullWidth>다음</Button>
+    </div>
+  )
+}
+```
+
+### 라이브러리 빌드
+
+```bash
+npm run build:lib   # dist/ 생성 (CJS + ESM + 타입 선언)
 ```
 
 ---
@@ -112,6 +177,5 @@ MIT License — 자유롭게 사용, 수정, 배포 가능합니다.
 
 ## 참고
 
-- 디자인 철학 참고: [Toss Design](https://toss.im)
 - 컴포넌트 구현: 모두 독립적으로 직접 작성
 - 외부 UI 라이브러리 미사용 (Radix, shadcn 등 없이 순수 구현)

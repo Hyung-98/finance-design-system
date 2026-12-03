@@ -9,7 +9,7 @@ import { Select } from '@/components/fds/Select'
 import { CodeBlock } from '@/components/docs/CodeBlock'
 
 const bankOptions = [
-  { value: 'toss', label: '토스뱅크' },
+  { value: 'nh', label: 'NH농협은행' },
   { value: 'kakao', label: '카카오뱅크' },
   { value: 'kb', label: 'KB국민은행' },
   { value: 'shinhan', label: '신한은행' },
@@ -27,7 +27,7 @@ const playgroundConfig: PlaygroundConfig = {
 export default function SelectPage() {
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">컴포넌트</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Select</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
@@ -80,7 +80,7 @@ export default function SelectPage() {
               <Select
                 options={bankOptions}
                 label="은행 선택"
-                defaultValue="toss"
+                defaultValue="nh"
                 disabled
               />
             </div>
@@ -93,7 +93,7 @@ export default function SelectPage() {
             <div className="w-full max-w-sm">
               <Select
                 options={[
-                  { value: 'toss', label: '토스뱅크' },
+                  { value: 'nh', label: 'NH농협은행' },
                   { value: 'kakao', label: '카카오뱅크', disabled: true },
                   { value: 'kb', label: 'KB국민은행' },
                 ]}
@@ -128,7 +128,7 @@ export default function SelectPage() {
 import { useState } from 'react'
 
 const banks = [
-  { value: 'toss', label: '토스뱅크' },
+  { value: 'nh', label: 'NH농협은행' },
   { value: 'kakao', label: '카카오뱅크' },
   { value: 'kb', label: 'KB국민은행' },
 ]

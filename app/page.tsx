@@ -19,7 +19,7 @@ const features = [
   {
     icon: '📐',
     title: '디자인 원칙',
-    desc: '토스의 디자인 철학과 접근성, Do/Don\'t 가이드',
+    desc: 'FDS의 디자인 철학과 접근성, Do/Don\'t 가이드',
     href: '/principles',
   },
   {
@@ -43,7 +43,7 @@ export default function HomePage() {
           Finance Design System
         </h1>
         <p className="text-xl text-[var(--fds-color-text-secondary)] leading-relaxed max-w-2xl">
-          토스의 디자인 시스템 가이드입니다. 일관된 사용자 경험을 위한 컴포넌트, 토큰, 디자인 원칙을 개발자 관점에서 정리했습니다.
+          Finance Design System(FDS) 가이드입니다. 일관된 사용자 경험을 위한 컴포넌트, 토큰, 디자인 원칙을 개발자 관점에서 정리했습니다.
         </p>
         <div className="flex gap-3 mt-8">
           <Link

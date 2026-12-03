@@ -24,7 +24,7 @@ export default function IconsPage() {
       <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">Foundation</div>
       <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">아이콘 (Icons)</h1>
       <p className="text-lg text-[var(--fds-color-text-secondary)] mb-8 leading-relaxed">
-        토스 아이콘 라이브러리입니다. 아이콘을 클릭하면 JSX 코드가 복사됩니다.
+        FDS 아이콘 라이브러리입니다. 아이콘을 클릭하면 JSX 코드가 복사됩니다.
       </p>
 
       {/* Search */}

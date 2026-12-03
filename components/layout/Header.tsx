@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 import { CommandSearch } from './CommandSearch'
+import { MOBILE_NAV_ID, useMobileNav } from './MobileNav'
 
 function DSLogo() {
   return (
@@ -38,6 +39,7 @@ function MoonIcon() {
 export function Header() {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const { open: navOpen, toggle: toggleNav } = useMobileNav()
 
   useEffect(() => setMounted(true), [])
 
@@ -46,13 +48,29 @@ export function Header() {
       className="fixed top-0 left-0 right-0 h-[var(--header-height)] border-b border-[var(--fds-color-border)] bg-[var(--fds-color-bg-base)]"
       style={{ zIndex: 20 }}
     >
-      <div className="flex items-center h-full px-6 gap-4">
+      <div className="flex items-center h-full px-4 sm:px-6 gap-3 sm:gap-4">
+        <button
+          type="button"
+          onClick={toggleNav}
+          className="lg:hidden -ml-1 p-1.5 rounded-lg text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fds-color-primary)]"
+          aria-label={navOpen ? '메뉴 닫기' : '메뉴 열기'}
+          aria-expanded={navOpen}
+          aria-controls={MOBILE_NAV_ID}
+        >
+          <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            {navOpen ? (
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            )}
+          </svg>
+        </button>
         <Link href="/" className="flex items-center gap-2.5">
           <DSLogo />
           <span className="font-semibold text-sm text-[var(--fds-color-text-primary)]">
             Finance Design System
           </span>
-          <span className="text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] font-medium">
+          <span className="hidden sm:inline text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] font-medium">
             Guide
           </span>
         </Link>
@@ -65,14 +83,14 @@ export function Header() {
             const e = new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true })
             window.dispatchEvent(e)
           }}
-          className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)] text-sm text-[var(--fds-color-text-tertiary)] hover:border-[var(--fds-color-border-strong)] hover:text-[var(--fds-color-text-secondary)] transition-colors bg-[var(--fds-color-bg-elevated)]"
+          className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)] text-sm text-[var(--fds-color-text-tertiary)] hover:border-[var(--fds-color-border-strong)] hover:text-[var(--fds-color-text-secondary)] transition-colors bg-[var(--fds-color-bg-elevated)]"
           aria-label="검색"
         >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <span className="text-xs">검색</span>
-          <kbd className="flex items-center gap-0.5 text-[10px] font-medium bg-[var(--fds-color-bg-base)] border border-[var(--fds-color-border)] px-1.5 py-0.5 rounded ml-1">
+          <span className="hidden sm:inline text-xs">검색</span>
+          <kbd className="hidden sm:flex items-center gap-0.5 text-[10px] font-medium bg-[var(--fds-color-bg-base)] border border-[var(--fds-color-border)] px-1.5 py-0.5 rounded ml-1">
             ⌘K
           </kbd>
         </button>
@@ -80,7 +98,7 @@ export function Header() {
         <CommandSearch />
 
         <a
-          href="https://github.com/toss"
+          href="https://github.com/Hyung-98/finance-design-system"
           target="_blank"
           rel="noopener noreferrer"
           className="text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)] transition-colors"

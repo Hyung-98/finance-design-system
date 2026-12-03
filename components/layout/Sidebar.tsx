@@ -2,9 +2,10 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { navigation, type NavItem } from '@/lib/navigation'
 import { cn } from '@/lib/cn'
+import { MOBILE_NAV_ID, useMobileNav } from './MobileNav'
 
 function NavGroup({ item }: { item: NavItem }) {
   const pathname = usePathname()
@@ -32,6 +33,7 @@ function NavGroup({ item }: { item: NavItem }) {
     <div>
       <button
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
         className={cn(
           'w-full flex items-center justify-between px-3 py-1.5 text-sm rounded-lg transition-colors',
           isChildActive || isActive
@@ -41,6 +43,7 @@ function NavGroup({ item }: { item: NavItem }) {
       >
         <span>{item.title}</span>
         <svg
+          aria-hidden="true"
           className={cn('w-4 h-4 transition-transform', open ? 'rotate-90' : '')}
           fill="none"
           viewBox="0 0 24 24"
@@ -61,16 +64,57 @@ function NavGroup({ item }: { item: NavItem }) {
 }
 
 export function Sidebar() {
+  const { open, setOpen } = useMobileNav()
+  const pathname = usePathname()
+
+  // 페이지 이동 시 모바일 드로어를 닫는다.
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname, setOpen])
+
+  // 드로어가 열려 있을 때 ESC로 닫고 배경 스크롤을 막는다.
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [open, setOpen])
+
   return (
-    <aside
-      className="fixed left-0 top-[var(--header-height)] h-[calc(100vh-var(--header-height))] w-[var(--sidebar-width)] border-r border-[var(--fds-color-border)] bg-[var(--fds-color-bg-base)] overflow-y-auto"
-      style={{ zIndex: 10 }}
-    >
-      <nav className="px-4 py-6 space-y-1">
-        {navigation.map((item) => (
-          <NavGroup key={item.href} item={item} />
-        ))}
-      </nav>
-    </aside>
+    <>
+      {/* 모바일 드로어 배경 */}
+      <div
+        className={cn(
+          'fixed inset-0 top-[var(--header-height)] bg-black/40 transition-opacity lg:hidden',
+          open ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        )}
+        style={{ zIndex: 15 }}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        id={MOBILE_NAV_ID}
+        aria-label="문서 탐색"
+        className={cn(
+          'fixed left-0 top-[var(--header-height)] h-[calc(100vh-var(--header-height))] w-[var(--sidebar-width)] max-w-[85vw]',
+          'border-r border-[var(--fds-color-border)] bg-[var(--fds-color-bg-base)] overflow-y-auto',
+          'transition-transform duration-200 lg:translate-x-0',
+          open ? 'translate-x-0' : '-translate-x-full invisible lg:visible'
+        )}
+        style={{ zIndex: 16 }}
+      >
+        <nav className="px-4 py-6 space-y-1">
+          {navigation.map((item) => (
+            <NavGroup key={item.href} item={item} />
+          ))}
+        </nav>
+      </aside>
+    </>
   )
 }

@@ -28,7 +28,7 @@ function FilterDemo() {
 }
 
 function TagDemo() {
-  const [tags, setTags] = useState(['토스뱅크', '월급통장', '자동이체'])
+  const [tags, setTags] = useState(['입출금', '월급통장', '자동이체'])
   return (
     <div className="flex flex-wrap gap-2">
       {tags.map((tag) => (
@@ -43,7 +43,7 @@ function TagDemo() {
 export default function ChipPage() {
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">컴포넌트</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Chip</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">

@@ -25,7 +25,7 @@ function TransferForm() {
       <Select
         label="받는 은행"
         options={[
-          { value: 'toss', label: '토스뱅크' },
+          { value: 'nh', label: 'NH농협은행' },
           { value: 'kb', label: 'KB국민은행' },
           { value: 'shinhan', label: '신한은행' },
           { value: 'woori', label: '우리은행' },
@@ -69,7 +69,7 @@ function TransferForm() {
 export default function FormPatternPage() {
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">패턴</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Form 패턴</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">

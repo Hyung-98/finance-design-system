@@ -14,7 +14,7 @@ export default function ModalPage() {
 
   return (
     <div className="flex gap-8">
-      <article className="flex-1 max-w-3xl px-8 py-10">
+      <article className="flex-1 min-w-0 max-w-3xl px-4 py-8 sm:px-8 sm:py-10">
         <div className="mb-2 text-sm text-[var(--fds-color-text-tertiary)] font-medium">컴포넌트</div>
         <h1 className="text-4xl font-bold text-[var(--fds-color-text-primary)] mb-3">Modal</h1>
         <p className="text-lg text-[var(--fds-color-text-secondary)] mb-10 leading-relaxed">
@@ -39,7 +39,7 @@ export default function ModalPage() {
             }
           >
             <p>
-              토스는 개인정보를 소중히 보호하며, 법률이 정하는 경우 외에는 개인정보를 무단으로 공개하거나 제3자에게 제공하지 않습니다.
+              회사는 개인정보를 소중히 보호하며, 법률이 정하는 경우 외에는 개인정보를 무단으로 공개하거나 제3자에게 제공하지 않습니다.
             </p>
           </Modal>
         </section>
