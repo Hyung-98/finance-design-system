@@ -39,7 +39,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:lib": "rm -rf dist && tsup",
-    "prepack": "npm run build:lib",
+    "prepare": "npm run build:lib",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",

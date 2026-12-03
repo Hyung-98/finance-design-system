@@ -47,7 +47,7 @@ jobs:
       - name: Test
         run: npm test
 
-      # prepack 스크립트가 build:lib을 실행하므로 dist/는 여기서 새로 만들어진다.
+      # prepare 스크립트가 build:lib을 실행하므로 dist/는 여기서 새로 만들어진다.
       - name: Publish
         run: npm publish --provenance --access public
         env:

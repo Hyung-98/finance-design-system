@@ -91,7 +91,7 @@ npm run test:watch   # 변경 감지 모드
 npm install finance-design-system tailwindcss-animate
 ```
 
-배포 전 버전을 시험하려면 GitHub에서 바로 설치할 수도 있습니다. 설치 중 `prepack` 스크립트가 `dist/`를 빌드합니다.
+배포 전 버전을 시험하려면 GitHub에서 바로 설치할 수도 있습니다. 설치 중 `prepare` 스크립트가 `dist/`를 빌드합니다.
 
 ```bash
 npm install github:Hyung-98/finance-design-system
@@ -146,7 +146,7 @@ export default function Page() {
 
 ```bash
 npm run build:lib       # dist/ 생성 (CJS + ESM + 타입 선언)
-npm pack --dry-run      # 패키지에 들어갈 파일 확인 (prepack이 build:lib을 먼저 실행)
+npm pack --dry-run      # 패키지에 들어갈 파일 확인 (prepare가 build:lib을 먼저 실행)
 ```
 
 ### 배포 (npm)
