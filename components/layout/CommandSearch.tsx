@@ -70,10 +70,6 @@ export function CommandSearch() {
     if (open) setTimeout(() => inputRef.current?.focus(), 50)
   }, [open])
 
-  useEffect(() => {
-    setActiveIndex(0)
-  }, [query])
-
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
@@ -118,7 +114,10 @@ export function CommandSearch() {
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setActiveIndex(0) // 검색어가 바뀌면 첫 결과부터 다시 선택
+            }}
             onKeyDown={handleKeyDown}
             placeholder="검색 (컴포넌트, 페이지...)"
             className="flex-1 bg-transparent text-sm text-[var(--fds-color-text-primary)] placeholder:text-[var(--fds-color-text-tertiary)] outline-none"

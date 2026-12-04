@@ -1,7 +1,7 @@
 # Finance Design System Guide
 
 금융 서비스 UI를 위한 **개발자용 디자인 시스템 가이드**이자 React 컴포넌트 라이브러리입니다.
-Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playground와 실제 동작하는 컴포넌트 예시를 제공합니다.
+Next.js 16 App Router 기반으로 구축되었으며, 인터랙티브 Playground와 실제 동작하는 컴포넌트 예시를 제공합니다.
 
 > **고지사항**: 이 프로젝트는 학습 및 포트폴리오 목적으로 제작되었으며,
 > 특정 기업의 공식 라이브러리나 제품이 아닙니다.
@@ -24,7 +24,7 @@ Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 
 | 항목 | 사용 기술 |
 |------|-----------|
-| 프레임워크 | Next.js 14 (App Router) |
+| 프레임워크 | Next.js 16 (App Router, Turbopack) + React 19 |
 | 언어 | TypeScript |
 | 스타일링 | Tailwind CSS + CSS Variables |
 | 다크모드 | next-themes |
@@ -39,7 +39,7 @@ Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 
 ### 요구사항
 
-- Node.js 18 이상
+- Node.js 20.9 이상
 - npm 또는 yarn
 
 ### 설치 및 실행
@@ -97,7 +97,7 @@ npm install finance-design-system tailwindcss-animate
 npm install github:Hyung-98/finance-design-system
 ```
 
-`react`, `react-dom`, `tailwindcss@3`, `tailwindcss-animate`는 peerDependency입니다.
+`react`·`react-dom` 18 또는 19, `tailwindcss@3`, `tailwindcss-animate`는 peerDependency입니다.
 
 ### 2. Tailwind 설정
 

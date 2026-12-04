@@ -7,7 +7,7 @@ interface MobileNavContextValue {
   setOpen: (open: boolean) => void
   toggle: () => void
   /** 드로어를 여닫는 햄버거 버튼. 닫을 때 포커스를 되돌릴 대상 */
-  triggerRef: RefObject<HTMLButtonElement>
+  triggerRef: RefObject<HTMLButtonElement | null>
 }
 
 const MobileNavContext = createContext<MobileNavContextValue | null>(null)
