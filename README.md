@@ -165,7 +165,8 @@ npm run changelog:check   # 다르면 실패 (CI에서 실행)
 
 `.github/workflows/release.yml`이 GitHub Release 발행 시 자동으로 배포합니다.
 
-1. 최초 1회: npm에서 Automation 토큰을 만들어 저장소 Secrets에 `NPM_TOKEN`으로 등록합니다.
+1. 인증은 npm [Trusted Publishing](https://docs.npmjs.com/trusted-publishers)(GitHub OIDC)으로 하므로 토큰 시크릿이 필요 없습니다.
+   npmjs.com 패키지 Settings → Trusted Publisher에 이 저장소(`Hyung-98/finance-design-system`)와 워크플로 파일 `release.yml`이 등록되어 있습니다.
 2. `lib/changelog.ts`의 최신 항목에 배포일(`date`)을 적습니다. 새 버전이라면 맨 앞에 항목을 추가하고 `package.json` 버전도 함께 올립니다.
 
    ```bash
@@ -174,7 +175,7 @@ npm run changelog:check   # 다르면 실패 (CI에서 실행)
    ```
 
 3. 변경을 커밋해 main에 반영한 뒤, 같은 커밋에 태그(`v0.1.0` 등)를 붙여 push합니다.
-4. GitHub에서 그 태그로 Release를 발행하면, CI가 태그·`package.json` 버전 일치, 변경 이력(배포일 포함), 토큰 동기화, 타입, 테스트를 확인한 뒤 빌드해서 `npm publish --provenance`로 배포합니다.
+4. GitHub에서 그 태그로 Release를 발행하면, CI가 태그·`package.json` 버전 일치, 변경 이력(배포일 포함), 토큰 동기화, 타입, 테스트를 확인한 뒤 빌드해서 npm에 배포합니다. 빌드 출처 증명(provenance)은 자동으로 붙습니다.
    하나라도 맞지 않으면 배포가 중단됩니다.
 
 ---
