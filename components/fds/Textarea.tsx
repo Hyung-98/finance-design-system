@@ -11,15 +11,17 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ label, helperText, errorText, maxLength, showCount, resize = 'vertical', className, onChange, value, defaultValue, id, ...props }, ref) => {
+  ({ label, helperText, errorText, maxLength, showCount, resize = 'vertical', className, onChange, value, defaultValue, id, 'aria-describedby': ariaDescribedBy, ...props }, ref) => {
     const uid = useId()
     const textareaId = id ?? uid
     const descId = `${textareaId}-desc`
+    const countId = `${textareaId}-count`
     const [internal, setInternal] = useState(String(defaultValue ?? ''))
     const controlled = value !== undefined
     const current = controlled ? String(value) : internal
     const hasError = !!errorText
     const hasDesc = !!(errorText || helperText)
+    const hasCount = !!(showCount && maxLength)
 
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
       if (!controlled) setInternal(e.target.value)
@@ -47,7 +49,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           maxLength={maxLength}
           rows={4}
           aria-invalid={hasError || undefined}
-          aria-describedby={hasDesc ? descId : undefined}
+          aria-describedby={
+            [ariaDescribedBy, hasDesc ? descId : undefined, hasCount ? countId : undefined].filter(Boolean).join(' ') || undefined
+          }
           className={cn(
             'w-full px-3.5 py-2.5 rounded-[var(--fds-radius-lg)] border text-sm',
             'bg-[var(--fds-color-bg-base)] text-[var(--fds-color-text-primary)]',
@@ -72,8 +76,10 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
               {errorText || helperText}
             </p>
           )}
-          {showCount && maxLength && (
-            <span aria-live="polite" className="text-xs text-[var(--fds-color-text-tertiary)] shrink-0 ml-auto">
+          {/* 입력할 때마다 읽히면 방해가 되므로 라이브 리전 대신 보조 설명으로 연결해 포커스할 때 읽힌다. */}
+          {hasCount && (
+            <span id={countId} className="text-xs text-[var(--fds-color-text-tertiary)] shrink-0 ml-auto">
+              <span className="sr-only">글자 수 </span>
               {current.length}/{maxLength}
             </span>
           )}

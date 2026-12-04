@@ -27,7 +27,7 @@ export function Skeleton({ className, rounded = 'md' }: SkeletonProps) {
 
 export function SkeletonText({ lines = 3, className }: { lines?: number; className?: string }) {
   return (
-    <div className={cn('space-y-2', className)}>
+    <div aria-hidden="true" className={cn('space-y-2', className)}>
       {Array.from({ length: lines }).map((_, i) => (
         <Skeleton
           key={i}
@@ -41,7 +41,7 @@ export function SkeletonText({ lines = 3, className }: { lines?: number; classNa
 
 export function SkeletonCard() {
   return (
-    <div className="p-4 rounded-[var(--fds-radius-xl)] border border-[var(--fds-color-border)] space-y-3">
+    <div aria-hidden="true" className="p-4 rounded-[var(--fds-radius-xl)] border border-[var(--fds-color-border)] space-y-3">
       <div className="flex items-center gap-3">
         <Skeleton className="w-10 h-10" rounded="full" />
         <div className="flex-1 space-y-2">

@@ -62,6 +62,7 @@ export function Avatar({ src, alt, name, size = 'md', shape = 'circle', classNam
           getColor(name),
           className
         )}
+        role="img"
         aria-label={name}
       >
         {getInitials(name)}
@@ -113,6 +114,8 @@ export function AvatarGroup({ avatars, max = 4, size = 'md' }: AvatarGroupProps)
             'bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-secondary)] font-medium shrink-0',
             sizeStyles[size]
           )}
+          role="img"
+          aria-label={`외 ${overflow}명`}
         >
           +{overflow}
         </div>

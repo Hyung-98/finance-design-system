@@ -70,6 +70,7 @@ export function Toast({ message, description, variant = 'default', action, onClo
       <div className="flex items-center gap-2 shrink-0">
         {action && (
           <button
+            type="button"
             onClick={action.onClick}
             className="text-sm font-semibold underline underline-offset-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
           >
@@ -77,7 +78,7 @@ export function Toast({ message, description, variant = 'default', action, onClo
           </button>
         )}
         {onClose && (
-          <button onClick={onClose} className="p-0.5 rounded hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current" aria-label="닫기">
+          <button type="button" onClick={onClose} className="p-0.5 rounded hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current" aria-label="닫기">
             <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>

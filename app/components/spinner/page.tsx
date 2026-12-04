@@ -98,6 +98,7 @@ export default function SpinnerPage() {
             props={[
               { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: '스피너 크기 (16 / 24 / 40px)' },
               { name: 'variant', type: "'primary' | 'white' | 'current'", defaultValue: "'primary'", description: '색상 변형. current는 부모 color 상속' },
+              { name: 'label', type: 'string', defaultValue: "'로딩 중'", description: '보조기술에 읽힐 이름 (role="status")' },
               { name: 'className', type: 'string', description: '추가 Tailwind 클래스' },
             ]}
           />

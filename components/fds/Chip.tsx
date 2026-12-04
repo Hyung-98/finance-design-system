@@ -9,6 +9,8 @@ export interface ChipProps {
   disabled?: boolean
   onClick?: () => void
   onRemove?: () => void
+  /** 제거 버튼의 접근 가능한 이름. 기본값은 children이 문자열이면 "{children} 제거", 아니면 "제거" */
+  removeLabel?: string
   variant?: 'filter' | 'tag'
   size?: 'sm' | 'md'
   className?: string
@@ -20,6 +22,7 @@ export function Chip({
   disabled = false,
   onClick,
   onRemove,
+  removeLabel,
   variant = 'filter',
   size = 'md',
   className,
@@ -50,10 +53,10 @@ export function Chip({
             type="button"
             onClick={onRemove}
             disabled={disabled}
-            aria-label="제거"
+            aria-label={removeLabel ?? (typeof children === 'string' || typeof children === 'number' ? `${children} 제거` : '제거')}
             className="ml-0.5 rounded-full hover:text-[var(--fds-color-text-primary)] focus-visible:outline-none"
           >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -71,7 +74,7 @@ export function Chip({
       className={cn(baseStyles, selectedStyles)}
     >
       {selected && (
-        <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <svg aria-hidden="true" className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
         </svg>
       )}
@@ -87,9 +90,21 @@ export interface ChipGroupProps {
   multiple?: boolean
   size?: ChipProps['size']
   className?: string
+  /** 칩 묶음의 이름 (예: "거래 유형") */
+  'aria-label'?: string
+  'aria-labelledby'?: string
 }
 
-export function ChipGroup({ options, value = [], onChange, multiple = true, size = 'md', className }: ChipGroupProps) {
+export function ChipGroup({
+  options,
+  value = [],
+  onChange,
+  multiple = true,
+  size = 'md',
+  className,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+}: ChipGroupProps) {
   const toggle = (v: string) => {
     if (!onChange) return
     if (multiple) {
@@ -100,7 +115,7 @@ export function ChipGroup({ options, value = [], onChange, multiple = true, size
   }
 
   return (
-    <div className={cn('flex flex-wrap gap-2', className)}>
+    <div role="group" aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} className={cn('flex flex-wrap gap-2', className)}>
       {options.map((opt) => (
         <Chip
           key={opt.value}
