@@ -27,6 +27,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         ref={ref}
+        // 폼 안에서 의도치 않게 제출되지 않도록 기본값은 "button". 제출 버튼은 type="submit"을 명시한다.
+        type="button"
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         className={cn(

@@ -32,6 +32,7 @@ export const changelog: ChangeEntry[] = [
     version: '0.1.3',
     date: null,
     changes: [
+      { type: 'breaking', content: 'Button: type 기본값을 "button"으로 변경 (폼 안에서 의도치 않게 제출되던 문제). 제출 버튼은 type="submit"을 명시해야 합니다' },
       { type: 'new', content: 'Modal·BottomSheet aria-label prop: title 없이 쓸 때(메뉴 시트 등) dialog에 이름을 붙인다' },
       { type: 'update', content: 'Modal·BottomSheet·Tooltip·Toaster 등장 애니메이션이 동작 줄이기(prefers-reduced-motion) 설정을 따른다' },
     ],

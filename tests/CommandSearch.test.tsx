@@ -62,6 +62,7 @@ describe('CommandSearch', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('"없는검색어"에 대한 결과가 없습니다')
     expect(input).toHaveAttribute('aria-expanded', 'false')
+    expect(input).not.toHaveAttribute('aria-controls')
     expect(input).not.toHaveAttribute('aria-activedescendant')
   })
 

@@ -128,7 +128,8 @@ export function CommandSearch() {
             aria-label="문서 검색"
             aria-autocomplete="list"
             aria-expanded={results.length > 0}
-            aria-controls={listboxId}
+            // 결과가 없으면 목록을 렌더링하지 않으므로, 없는 id를 가리키지 않도록 목록이 있을 때만 연결한다.
+            aria-controls={results.length > 0 ? listboxId : undefined}
             aria-activedescendant={results[activeIndex] ? optionId(activeIndex) : undefined}
             placeholder="검색 (컴포넌트, 페이지...)"
             className="flex-1 bg-transparent text-sm text-[var(--fds-color-text-primary)] placeholder:text-[var(--fds-color-text-tertiary)] outline-none"

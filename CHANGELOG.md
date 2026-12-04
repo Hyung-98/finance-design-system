@@ -6,6 +6,10 @@ npm 패키지는 0.1.0부터 배포됩니다. 0.0.x는 패키지 배포 전 문�
 
 ## 0.1.3 (배포 예정)
 
+### 호환성 변경
+
+- Button: type 기본값을 "button"으로 변경 (폼 안에서 의도치 않게 제출되던 문제). 제출 버튼은 type="submit"을 명시해야 합니다
+
 ### 신규
 
 - Modal·BottomSheet aria-label prop: title 없이 쓸 때(메뉴 시트 등) dialog에 이름을 붙인다
