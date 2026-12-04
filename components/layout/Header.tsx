@@ -2,9 +2,11 @@
 
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { CommandSearch } from './CommandSearch'
 import { MOBILE_NAV_ID, useMobileNav } from './MobileNav'
+
+const subscribeNothing = () => () => {}
 
 function DSLogo() {
   return (
@@ -40,10 +42,9 @@ export function Header() {
   // theme은 'system'일 수 있으므로 실제 적용된 테마(resolvedTheme)를 기준으로 판단한다.
   const { resolvedTheme, setTheme } = useTheme()
   const isDark = resolvedTheme === 'dark'
-  const [mounted, setMounted] = useState(false)
+  // 서버 렌더와 첫 하이드레이션에서는 false, 이후 클라이언트에서는 true (테마 값은 클라이언트에서만 알 수 있다)
+  const mounted = useSyncExternalStore(subscribeNothing, () => true, () => false)
   const { open: navOpen, toggle: toggleNav, triggerRef } = useMobileNav()
-
-  useEffect(() => setMounted(true), [])
 
   return (
     <header

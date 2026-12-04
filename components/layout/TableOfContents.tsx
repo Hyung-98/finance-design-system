@@ -38,6 +38,8 @@ export function TableOfContents() {
         level: parseInt(el.tagName.slice(1)),
       }))
 
+    // 목차는 렌더된 페이지의 제목(DOM)에서만 알 수 있어, 마운트 후 한 번 읽어 상태로 옮긴다.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setItems(tocItems)
 
     const observer = new IntersectionObserver(
