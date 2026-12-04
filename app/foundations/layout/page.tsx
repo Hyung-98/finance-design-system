@@ -49,12 +49,12 @@ export default function LayoutPage() {
                   <div className="w-8 text-xs font-mono font-bold text-[var(--fds-color-text-primary-blue)] shrink-0">{name}</div>
                   <div className="flex-1 relative h-7 bg-[var(--fds-color-bg-elevated)] rounded-[var(--fds-radius-sm)] overflow-hidden">
                     <div
-                      className="absolute inset-y-0 left-0 bg-[var(--fds-color-primary)] opacity-20 rounded-[var(--fds-radius-sm)]"
+                      className="absolute inset-y-0 left-0 bg-[var(--fds-color-primary-subtle)] rounded-[var(--fds-radius-sm)]"
                       style={{ width: `${(px / maxPx) * 100}%` }}
                     />
                     <div className="absolute inset-0 flex items-center px-3 gap-3">
                       <span className="text-xs font-mono text-[var(--fds-color-text-primary-blue)] font-semibold">{token.value}</span>
-                      <span className="text-xs text-[var(--fds-color-text-tertiary)]">{token.description}</span>
+                      <span className="text-xs text-[var(--fds-color-text-secondary)]">{token.description}</span>
                     </div>
                   </div>
                 </div>
@@ -116,7 +116,7 @@ export default function LayoutPage() {
                   className={`absolute bottom-0 left-0 right-0 flex items-start px-4 pt-2 ${colors[i]} rounded-t-[var(--fds-radius-lg)] border-t border-white/20`}
                   style={{ height: `${(i + 1) * 36}px` }}
                 >
-                  <span className="text-xs font-mono font-semibold text-white drop-shadow">
+                  <span className="text-xs font-mono font-semibold px-1.5 py-0.5 rounded-[var(--fds-radius-sm)] bg-[var(--fds-color-gray-900)] text-white">
                     {token.variable} = {token.value}
                   </span>
                 </div>
