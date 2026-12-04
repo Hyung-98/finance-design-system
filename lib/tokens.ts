@@ -80,6 +80,10 @@ export const colorTokens = {
     textDanger: { value: 'var(--fds-color-red-600)', dark: 'var(--fds-color-red-400)', variable: '--fds-color-text-danger', description: '오류 글자 (대비 4.6:1 이상 / 다크 5.6:1 이상)' },
     textWarning: { value: 'var(--fds-color-yellow-700)', dark: 'var(--fds-color-yellow-500)', variable: '--fds-color-text-warning', description: '주의 글자 (대비 5.0:1 이상 / 다크 6.5:1 이상)' },
     warningSubtle: { value: 'var(--fds-color-yellow-50)', dark: 'rgba(245, 177, 0, 0.15)', variable: '--fds-color-warning-subtle', description: '주의 배경' },
+    // 금액·수익률의 상승·하락 색. 한국 금융 관례(상승 빨강, 하락 파랑)를 따른다.
+    // 오류(danger)와 의미가 다르므로 따로 둔다. 해외 관례(상승 초록)가 필요하면 이 두 변수만 덮어쓴다.
+    textRise: { value: 'var(--fds-color-red-600)', dark: 'var(--fds-color-red-400)', variable: '--fds-color-text-rise', description: '상승·입금·수익 글자 (대비 4.6:1 이상 / 다크 5.6:1 이상)' },
+    textFall: { value: 'var(--fds-color-blue-600)', dark: 'var(--fds-color-blue-400)', variable: '--fds-color-text-fall', description: '하락·출금·손실 글자 (대비 4.9:1 이상 / 다크 5.3:1 이상)' },
   },
 }
 
@@ -118,6 +122,8 @@ export const typographyTokens = {
     semibold: { value: '600', variable: '--fds-font-weight-semibold' },
     bold: { value: '700', variable: '--fds-font-weight-bold' },
   },
+  /** 금액·표처럼 자릿수를 맞춰야 하는 숫자. 모든 숫자가 같은 너비라 값이 바뀌어도 흔들리지 않는다. */
+  numeric: { value: 'tabular-nums', variable: '--fds-font-numeric' },
 }
 
 export const radiusTokens = {

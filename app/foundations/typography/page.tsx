@@ -87,6 +87,29 @@ export default function TypographyPage() {
           </div>
         </section>
 
+        <section id="numeric" className="mt-10">
+          <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">숫자 (Numeric)</h2>
+          <p className="text-[var(--fds-color-text-secondary)] mb-4">
+            금액·표처럼 자릿수를 맞춰야 하는 숫자에는 <code>{typographyTokens.numeric.variable}</code>({typographyTokens.numeric.value})를 씁니다.
+            모든 숫자가 같은 너비라 값이 바뀌거나 세로로 늘어놓아도 자릿수가 흔들리지 않습니다. <code>Amount</code> 컴포넌트에 기본 적용되어 있습니다.
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              { label: '기본 (비례폭)', style: {} },
+              { label: '고정폭 (tabular-nums)', style: { fontVariantNumeric: `var(${typographyTokens.numeric.variable})` } },
+            ].map(({ label, style }) => (
+              <div key={label} className="p-4 rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)]">
+                <p className="text-xs text-[var(--fds-color-text-tertiary)] mb-2">{label}</p>
+                <div className="text-right text-lg text-[var(--fds-color-text-primary)]" style={style}>
+                  <p>1,111,111원</p>
+                  <p>8,888,888원</p>
+                  <p>4,170,690원</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section id="usage" className="mt-10">
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">폰트 로드</h2>
           <div className="rounded-xl overflow-hidden border border-[var(--fds-color-border)]">
