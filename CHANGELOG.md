@@ -4,6 +4,25 @@
 
 npm 패키지는 0.1.0부터 배포됩니다. 0.0.x는 패키지 배포 전 문서 사이트를 만들던 단계의 기록입니다.
 
+## 0.1.2 (배포 예정)
+
+### 신규
+
+- Chip removeLabel, ChipGroup role="group"과 aria-label·aria-labelledby, Spinner label prop 추가
+
+### 업데이트
+
+- Textarea: 글자 수 표시를 매 입력마다 읽던 라이브 리전 대신 보조 설명으로 연결 (포커스할 때 읽힘)
+
+### 수정
+
+- Card(onClick)·Toast 버튼: type="button"이 없어 폼 안에서 누르면 폼이 제출되던 문제
+- Input·Textarea: 직접 넘긴 aria-describedby가 helperText·errorText 연결을 덮어쓰던 문제 → 함께 연결
+- Avatar: 이니셜 아바타가 역할 없이 aria-label만 있어 이름이 읽히지 않던 문제 (role="img"), AvatarGroup "+N"에 "외 N명" 이름 추가
+- Divider: label이 있는 구분선의 이름이 읽히지 않던 문제 (aria-label 연결)
+- SkeletonText·SkeletonCard: 묶음 전체를 보조기술에서 숨김
+- Chip: 장식 아이콘 숨김, 제거 버튼 이름을 "제거" → "{칩 이름} 제거"로 구체화
+
 ## 0.1.1 (2026-12-04)
 
 ### 업데이트

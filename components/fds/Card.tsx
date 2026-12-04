@@ -20,6 +20,7 @@ export function Card({ children, variant = 'default', padding = 'md', interactiv
   const Tag = onClick ? 'button' : 'div'
   return (
     <Tag
+      type={onClick ? 'button' : undefined}
       onClick={onClick}
       className={cn(
         'rounded-[var(--fds-radius-xl)] w-full text-left',

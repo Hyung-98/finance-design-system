@@ -37,7 +37,7 @@ export function Divider({
 
   if (label) {
     return (
-      <div className={cn('flex items-center gap-3', spacingH[spacing], className)} role="separator">
+      <div className={cn('flex items-center gap-3', spacingH[spacing], className)} role="separator" aria-label={label}>
         <div className={cn('flex-1 border-t border-[var(--fds-color-border)]', borderStyle)} />
         <span className="text-xs text-[var(--fds-color-text-tertiary)] whitespace-nowrap">{label}</span>
         <div className={cn('flex-1 border-t border-[var(--fds-color-border)]', borderStyle)} />

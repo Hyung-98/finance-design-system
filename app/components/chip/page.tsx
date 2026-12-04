@@ -19,6 +19,7 @@ function FilterDemo() {
   ]
   return (
     <ChipGroup
+      aria-label="거래 유형"
       options={options}
       value={selected}
       onChange={setSelected}
@@ -110,6 +111,7 @@ export default function ChipPage() {
               { name: 'size', type: "'sm' | 'md'", defaultValue: "'md'", description: '칩 크기' },
               { name: 'onClick', type: '() => void', description: '클릭 핸들러 (filter 전용)' },
               { name: 'onRemove', type: '() => void', description: '제거 핸들러 (tag 전용)' },
+              { name: 'removeLabel', type: 'string', description: '제거 버튼의 접근 가능한 이름. 기본값은 "{children} 제거" (children이 문자열일 때)' },
             ]}
           />
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3 mt-6">ChipGroup</h3>
@@ -120,6 +122,7 @@ export default function ChipPage() {
               { name: 'value', type: 'string[]', description: '선택된 값 배열' },
               { name: 'onChange', type: '(value: string[]) => void', description: '선택 변경 콜백' },
               { name: 'multiple', type: 'boolean', defaultValue: 'true', description: '다중 선택 허용 여부' },
+              { name: 'aria-label', type: 'string', description: '칩 묶음(role="group")의 이름. 또는 aria-labelledby로 제목을 연결' },
             ]}
           />
         </section>
@@ -136,6 +139,7 @@ function TransactionFilter() {
 
   return (
     <ChipGroup
+      aria-label="거래 유형"
       options={[
         { value: 'income', label: '수입' },
         { value: 'expense', label: '지출' },

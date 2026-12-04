@@ -11,7 +11,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, helperText, errorText, status = 'default', prefix, suffix, className, disabled, id, ...props }, ref) => {
+  ({ label, helperText, errorText, status = 'default', prefix, suffix, className, disabled, id, 'aria-describedby': ariaDescribedBy, ...props }, ref) => {
     const uid = useId()
     const inputId = id ?? uid
     const descId = `${inputId}-desc`
@@ -47,7 +47,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             disabled={disabled}
             aria-invalid={hasError || undefined}
-            aria-describedby={hasDesc ? descId : undefined}
+            aria-describedby={[ariaDescribedBy, hasDesc ? descId : undefined].filter(Boolean).join(' ') || undefined}
             className={cn(
               'flex-1 py-2.5 text-[15px] bg-transparent outline-none',
               'text-[var(--fds-color-text-primary)] placeholder:text-[var(--fds-color-text-tertiary)]',
