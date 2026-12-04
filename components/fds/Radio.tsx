@@ -1,4 +1,7 @@
+'use client'
+
 import { cn } from '@/lib/cn'
+import { useFieldIds } from '@/lib/use-field-ids'
 import { type InputHTMLAttributes, forwardRef, useState } from 'react'
 
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -7,11 +10,38 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 }
 
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(
-  ({ label, description, disabled, className, ...props }, ref) => {
+  (
+    {
+      label,
+      description,
+      disabled,
+      className,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      ...props
+    },
+    ref
+  ) => {
+    const { labelId, descriptionId, inputProps } = useFieldIds({
+      label,
+      description,
+      ariaLabel,
+      ariaLabelledBy,
+      ariaDescribedBy,
+    })
     return (
       <label className={cn('flex items-start gap-3 cursor-pointer', disabled && 'opacity-40 cursor-not-allowed')}>
         <div className="relative mt-0.5 shrink-0">
-          <input ref={ref} type="radio" disabled={disabled} className="sr-only peer" {...props} />
+          <input
+            ref={ref}
+            type="radio"
+            disabled={disabled}
+            className="sr-only peer"
+            aria-label={ariaLabel}
+            {...inputProps}
+            {...props}
+          />
           <div className={cn(
             'w-5 h-5 rounded-full border-2 transition-all',
             'border-[var(--fds-color-border-strong)]',
@@ -25,8 +55,8 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
         </div>
         {(label || description) && (
           <div>
-            {label && <p className="text-sm font-medium text-[var(--fds-color-text-primary)]">{label}</p>}
-            {description && <p className="text-sm text-[var(--fds-color-text-secondary)] mt-0.5">{description}</p>}
+            {label && <p id={labelId} className="text-sm font-medium text-[var(--fds-color-text-primary)]">{label}</p>}
+            {description && <p id={descriptionId} className="text-sm text-[var(--fds-color-text-secondary)] mt-0.5">{description}</p>}
           </div>
         )}
       </label>

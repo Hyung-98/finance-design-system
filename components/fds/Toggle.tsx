@@ -1,6 +1,7 @@
 'use client'
 
 import { cn } from '@/lib/cn'
+import { useFieldIds } from '@/lib/use-field-ids'
 import { type InputHTMLAttributes, forwardRef } from 'react'
 
 export interface ToggleProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
@@ -10,7 +11,27 @@ export interface ToggleProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 }
 
 export const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
-  ({ label, description, size = 'md', disabled, className, ...props }, ref) => {
+  (
+    {
+      label,
+      description,
+      size = 'md',
+      disabled,
+      className,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      ...props
+    },
+    ref
+  ) => {
+    const { labelId, descriptionId, inputProps } = useFieldIds({
+      label,
+      description,
+      ariaLabel,
+      ariaLabelledBy,
+      ariaDescribedBy,
+    })
     const trackSize = size === 'sm' ? 'w-8 h-4' : 'w-11 h-6'
     const thumbSize = size === 'sm' ? 'w-3 h-3' : 'w-5 h-5'
     const thumbTranslate = size === 'sm' ? 'peer-checked:translate-x-4' : 'peer-checked:translate-x-5'
@@ -29,6 +50,8 @@ export const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
             role="switch"
             disabled={disabled}
             className="sr-only peer"
+            aria-label={ariaLabel}
+            {...inputProps}
             {...props}
           />
           <div
@@ -51,10 +74,10 @@ export const Toggle = forwardRef<HTMLInputElement, ToggleProps>(
         {(label || description) && (
           <div>
             {label && (
-              <p className="text-sm font-medium text-[var(--fds-color-text-primary)]">{label}</p>
+              <p id={labelId} className="text-sm font-medium text-[var(--fds-color-text-primary)]">{label}</p>
             )}
             {description && (
-              <p className="text-sm text-[var(--fds-color-text-secondary)] mt-0.5">{description}</p>
+              <p id={descriptionId} className="text-sm text-[var(--fds-color-text-secondary)] mt-0.5">{description}</p>
             )}
           </div>
         )}
