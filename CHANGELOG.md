@@ -12,6 +12,10 @@ npm 패키지는 0.1.0부터 배포됩니다. 0.0.x는 패키지 배포 전 문�
 
 ### 신규
 
+- 상승·하락 글자 토큰 --fds-color-text-rise / -fall (한국 관례: 상승 빨강, 하락 파랑. 오류 색과 분리)
+- 고정폭 숫자 토큰 --fds-font-numeric (tabular-nums)
+- Amount 컴포넌트와 formatAmount(): 천 단위 쉼표, 증감 색·부호, 소수 자릿수, 잔액 숨기기
+- List·ListRow 컴포넌트: 거래 내역·계좌 목록·설정 메뉴 행 (일반·버튼·링크)
 - Modal·BottomSheet aria-label prop: title 없이 쓸 때(메뉴 시트 등) dialog에 이름을 붙인다
 
 ### 업데이트

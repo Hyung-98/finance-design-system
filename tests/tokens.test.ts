@@ -105,6 +105,8 @@ describe('디자인 토큰', () => {
       ['textSuccess', 'successSubtle'],
       ['textDanger', 'dangerSubtle'],
       ['textWarning', 'warningSubtle'],
+      ['textRise', 'dangerSubtle'],
+      ['textFall', 'primarySubtle'],
     ] as const
     for (const [text, subtle] of pairs) {
       for (const bg of ['bgBase', 'bgElevated', subtle] as const) {
