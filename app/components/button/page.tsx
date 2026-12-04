@@ -121,6 +121,7 @@ export default function ButtonPage() {
             props={[
               { name: 'variant', type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'", defaultValue: "'primary'", description: '버튼 스타일 변형' },
               { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: '버튼 크기' },
+              { name: 'type', type: "'button' | 'submit' | 'reset'", defaultValue: "'button'", description: '폼 안에서 제출 버튼으로 쓰려면 "submit"을 명시' },
               { name: 'disabled', type: 'boolean', defaultValue: 'false', description: '비활성화 상태' },
               { name: 'loading', type: 'boolean', defaultValue: 'false', description: '로딩 스피너 표시 및 클릭 차단' },
               { name: 'fullWidth', type: 'boolean', defaultValue: 'false', description: '부모 컨테이너의 전체 너비 차지' },

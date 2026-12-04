@@ -7,6 +7,8 @@ export interface ModalProps {
   open: boolean
   onClose: () => void
   title?: string
+  /** title이 없을 때 dialog의 이름. 보조기술 사용자가 무슨 창인지 알 수 있도록 지정한다. */
+  'aria-label'?: string
   description?: string
   children?: ReactNode
   footer?: ReactNode
@@ -28,7 +30,7 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
-export function Modal({ open, onClose, title, description, children, footer, size = 'md' }: ModalProps) {
+export function Modal({ open, onClose, title, 'aria-label': ariaLabel, description, children, footer, size = 'md' }: ModalProps) {
   const uid = useId()
   const titleId = `${uid}-title`
   const descriptionId = `${uid}-description`
@@ -87,6 +89,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       role="dialog"
       aria-modal="true"
       aria-labelledby={title ? titleId : undefined}
+        aria-label={title ? undefined : ariaLabel}
       aria-describedby={description ? descriptionId : undefined}
     >
       <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
@@ -94,7 +97,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         ref={panelRef}
         className={cn(
           'relative w-full bg-[var(--fds-color-bg-base)] rounded-[var(--fds-radius-2xl)] shadow-[var(--fds-shadow-xl)]',
-          'animate-in fade-in zoom-in-95 duration-200',
+          'animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none',
           sizeMap[size]
         )}
       >

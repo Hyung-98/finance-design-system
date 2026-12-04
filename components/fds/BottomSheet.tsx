@@ -7,6 +7,8 @@ export interface BottomSheetProps {
   open: boolean
   onClose: () => void
   title?: string
+  /** title이 없을 때 dialog의 이름. 보조기술 사용자가 무슨 창인지 알 수 있도록 지정한다. */
+  'aria-label'?: string
   description?: string
   children?: ReactNode
   footer?: ReactNode
@@ -22,7 +24,7 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
-export function BottomSheet({ open, onClose, title, description, children, footer }: BottomSheetProps) {
+export function BottomSheet({ open, onClose, title, 'aria-label': ariaLabel, description, children, footer }: BottomSheetProps) {
   const uid = useId()
   const titleId = `${uid}-title`
   const descriptionId = `${uid}-description`
@@ -78,11 +80,12 @@ export function BottomSheet({ open, onClose, title, description, children, foote
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
+        aria-label={title ? undefined : ariaLabel}
         aria-describedby={description ? descriptionId : undefined}
         className={cn(
           'relative w-full max-w-lg bg-[var(--fds-color-bg-base)]',
           'rounded-t-[var(--fds-radius-2xl)] shadow-[var(--fds-shadow-xl)]',
-          'animate-in slide-in-from-bottom-full duration-300'
+          'animate-in slide-in-from-bottom-full duration-300 motion-reduce:animate-none'
         )}
       >
         <div className="flex justify-center pt-3 pb-1" aria-hidden="true">

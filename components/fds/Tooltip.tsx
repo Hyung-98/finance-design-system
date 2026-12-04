@@ -79,7 +79,7 @@ export function Tooltip({ content, children, placement = 'top', delay = 0, class
             'px-2.5 py-1.5 rounded-[var(--fds-radius-md)]',
             'bg-[var(--fds-color-gray-800)] text-white text-xs font-medium',
             'shadow-[var(--fds-shadow-md)]',
-            'animate-in fade-in duration-150',
+            'animate-in fade-in duration-150 motion-reduce:animate-none',
             placementStyles[placement],
             className
           )}
