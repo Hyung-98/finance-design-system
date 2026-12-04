@@ -66,7 +66,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             role={hasError ? 'alert' : undefined}
             className={cn(
               'text-sm',
-              hasError ? 'text-[var(--fds-color-danger)]' : 'text-[var(--fds-color-text-secondary)]'
+              hasError ? 'text-[var(--fds-color-text-danger)]' : 'text-[var(--fds-color-text-secondary)]'
             )}
           >
             {errorText || helperText}

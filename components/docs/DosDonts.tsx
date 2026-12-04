@@ -39,7 +39,7 @@ function Card({
           <div className="flex items-center gap-2 mb-1">
             <span
               className="text-xs font-bold uppercase tracking-wider"
-              style={{ color: isDo ? 'var(--fds-color-success)' : 'var(--fds-color-danger)' }}
+              style={{ color: isDo ? 'var(--fds-color-text-success)' : 'var(--fds-color-text-danger)' }}
             >
               {isDo ? '✓ Do' : '✗ Don\'t'}
             </span>

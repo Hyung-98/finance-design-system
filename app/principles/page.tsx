@@ -125,7 +125,7 @@ export default function PrinciplesPage() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-sm font-semibold text-[var(--fds-color-text-primary)]">{a.title}</span>
-                    <span className="text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] font-mono font-medium">
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)] font-mono font-medium">
                       {a.badge}
                     </span>
                   </div>

@@ -20,7 +20,7 @@ function NavGroup({ item }: { item: NavItem }) {
         className={cn(
           'block px-3 py-1.5 text-sm rounded-lg transition-colors',
           isActive
-            ? 'bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] font-medium'
+            ? 'bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)] font-medium'
             : 'text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)]'
         )}
       >
@@ -64,7 +64,7 @@ function NavGroup({ item }: { item: NavItem }) {
 }
 
 export function Sidebar() {
-  const { open, setOpen } = useMobileNav()
+  const { open, setOpen, triggerRef } = useMobileNav()
   const pathname = usePathname()
 
   // 페이지 이동 시 모바일 드로어를 닫는다.
@@ -73,10 +73,13 @@ export function Sidebar() {
   }, [pathname, setOpen])
 
   // 드로어가 열려 있을 때 ESC로 닫고 배경 스크롤을 막는다.
+  // ESC로 닫으면 숨겨진 링크에 포커스가 남지 않도록 햄버거 버튼으로 되돌린다.
   useEffect(() => {
     if (!open) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      triggerRef.current?.focus()
     }
     document.addEventListener('keydown', onKeyDown)
     document.body.style.overflow = 'hidden'
@@ -84,7 +87,7 @@ export function Sidebar() {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = ''
     }
-  }, [open, setOpen])
+  }, [open, setOpen, triggerRef])
 
   return (
     <>

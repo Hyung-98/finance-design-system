@@ -9,11 +9,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles = {
-  primary: 'bg-[var(--fds-color-primary)] text-white hover:bg-[var(--fds-color-primary-hover)] active:scale-[0.98]',
+  primary: 'bg-[var(--fds-color-button-primary)] text-white hover:bg-[var(--fds-color-button-primary-hover)] active:scale-[0.98]',
   secondary: 'bg-[var(--fds-color-gray-100)] dark:bg-[var(--fds-color-border)] text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-gray-200)] dark:hover:bg-[var(--fds-color-border-strong)]',
   outline: 'bg-transparent border border-[var(--fds-color-border-strong)] text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)]',
   ghost: 'bg-transparent text-[var(--fds-color-text-secondary)] hover:bg-[var(--fds-color-bg-elevated)] hover:text-[var(--fds-color-text-primary)]',
-  danger: 'bg-[var(--fds-color-danger)] text-white hover:opacity-90',
+  danger: 'bg-[var(--fds-color-button-danger)] text-white hover:bg-[var(--fds-color-button-danger-hover)] active:scale-[0.98]',
 }
 
 const sizeStyles = {

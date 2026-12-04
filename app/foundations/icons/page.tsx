@@ -60,7 +60,7 @@ export default function IconsPage() {
               className="flex flex-col items-center gap-2 p-3 rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)] hover:border-[var(--fds-color-primary)] hover:bg-[var(--fds-color-primary-subtle)] transition-all group"
               title={`${icon.name} — ${icon.description}`}
             >
-              <div className="w-6 h-6 flex items-center justify-center text-[var(--fds-color-text-secondary)] group-hover:text-[var(--fds-color-primary)] transition-colors">
+              <div className="w-6 h-6 flex items-center justify-center text-[var(--fds-color-text-secondary)] group-hover:text-[var(--fds-color-text-primary-blue)] transition-colors">
                 {IconComp ? (
                   <IconComp size={20} />
                 ) : (
@@ -70,7 +70,7 @@ export default function IconsPage() {
                   </svg>
                 )}
               </div>
-              <span className="text-[10px] text-[var(--fds-color-text-tertiary)] group-hover:text-[var(--fds-color-primary)] text-center leading-tight break-all transition-colors">
+              <span className="text-[10px] text-[var(--fds-color-text-tertiary)] group-hover:text-[var(--fds-color-text-primary-blue)] text-center leading-tight break-all transition-colors">
                 {copied === icon.name ? '복사됨 ✓' : icon.name}
               </span>
             </button>
@@ -133,7 +133,7 @@ export default function IconsPage() {
                 </div>
                 <button
                   onClick={() => handleCopy(icon.name)}
-                  className="text-xs text-[var(--fds-color-text-tertiary)] hover:text-[var(--fds-color-primary)] font-mono px-2 py-1 rounded hover:bg-[var(--fds-color-primary-subtle)] transition-colors"
+                  className="text-xs text-[var(--fds-color-text-tertiary)] hover:text-[var(--fds-color-text-primary-blue)] font-mono px-2 py-1 rounded hover:bg-[var(--fds-color-primary-subtle)] transition-colors"
                 >
                   {copied === icon.name ? '복사됨 ✓' : `<${icon.name}Icon />`}
                 </button>

@@ -3,6 +3,7 @@ import { ThemeProvider } from 'next-themes'
 import { Header } from '@/components/layout/Header'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { MobileNavProvider } from '@/components/layout/MobileNav'
+import { Toaster } from '@/components/fds/Toaster'
 import '@/styles/globals.css'
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </main>
             </div>
           </MobileNavProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

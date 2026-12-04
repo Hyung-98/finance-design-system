@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  /* @tokens:start — lib/tokens.ts에서 자동 생성됩니다. 직접 수정하지 말고 `npm run tokens`를 실행하세요. */
   :root {
-    /* ── Primitive Color Tokens ── */
+    /* ── Primitive Color ── */
     --fds-color-blue-50: #EEF4FF;
     --fds-color-blue-100: #D6E8FF;
     --fds-color-blue-200: #ADD1FF;
@@ -15,55 +16,58 @@
     --fds-color-blue-700: #1250AF;
     --fds-color-blue-800: #0C3D85;
     --fds-color-blue-900: #082C61;
-
     --fds-color-gray-50: #F9FAFB;
     --fds-color-gray-100: #F2F4F6;
     --fds-color-gray-200: #E5E8EB;
     --fds-color-gray-300: #D1D6DB;
     --fds-color-gray-400: #B0B8C1;
     --fds-color-gray-500: #8B95A1;
-    --fds-color-gray-600: #6B7684;
+    --fds-color-gray-600: #66717F;
     --fds-color-gray-700: #4E5968;
     --fds-color-gray-800: #333D4B;
     --fds-color-gray-900: #191F28;
-
     --fds-color-red-50: #FFF3F0;
     --fds-color-red-100: #FFE0D9;
+    --fds-color-red-400: #FF7A80;
     --fds-color-red-500: #F04452;
     --fds-color-red-600: #D03042;
-
+    --fds-color-red-700: #B8243A;
     --fds-color-green-50: #EDFBF2;
     --fds-color-green-100: #C7F2D8;
     --fds-color-green-500: #00C471;
     --fds-color-green-600: #009E5E;
-
+    --fds-color-green-700: #007A48;
     --fds-color-yellow-50: #FFFBEC;
     --fds-color-yellow-100: #FFF3C4;
     --fds-color-yellow-500: #F5B100;
+    --fds-color-yellow-700: #946200;
 
-    /* ── Semantic Color Tokens (Light) ── */
+    /* ── Semantic Color (Light) ── */
     --fds-color-primary: var(--fds-color-blue-500);
     --fds-color-primary-hover: var(--fds-color-blue-600);
     --fds-color-primary-subtle: var(--fds-color-blue-50);
-
     --fds-color-text-primary: var(--fds-color-gray-900);
-    --fds-color-text-secondary: var(--fds-color-gray-600);
-    --fds-color-text-tertiary: var(--fds-color-gray-400);
+    --fds-color-text-secondary: var(--fds-color-gray-700);
+    --fds-color-text-tertiary: var(--fds-color-gray-600);
     --fds-color-text-inverse: #FFFFFF;
-    --fds-color-text-primary-blue: var(--fds-color-blue-500);
-
+    --fds-color-text-primary-blue: var(--fds-color-blue-600);
+    --fds-color-button-primary: var(--fds-color-blue-600);
+    --fds-color-button-primary-hover: var(--fds-color-blue-700);
+    --fds-color-button-danger: var(--fds-color-red-600);
+    --fds-color-button-danger-hover: var(--fds-color-red-700);
     --fds-color-bg-base: #FFFFFF;
     --fds-color-bg-elevated: var(--fds-color-gray-50);
     --fds-color-bg-overlay: rgba(0, 0, 0, 0.5);
-
     --fds-color-border: var(--fds-color-gray-200);
     --fds-color-border-strong: var(--fds-color-gray-300);
-
     --fds-color-danger: var(--fds-color-red-500);
     --fds-color-danger-subtle: var(--fds-color-red-50);
     --fds-color-success: var(--fds-color-green-500);
     --fds-color-success-subtle: var(--fds-color-green-50);
     --fds-color-warning: var(--fds-color-yellow-500);
+    --fds-color-text-success: var(--fds-color-green-700);
+    --fds-color-text-danger: var(--fds-color-red-600);
+    --fds-color-text-warning: var(--fds-color-yellow-700);
     --fds-color-warning-subtle: var(--fds-color-yellow-50);
 
     /* ── Spacing ── */
@@ -73,10 +77,29 @@
     --fds-spacing-4: 16px;
     --fds-spacing-5: 20px;
     --fds-spacing-6: 24px;
+    --fds-spacing-7: 28px;
     --fds-spacing-8: 32px;
     --fds-spacing-10: 40px;
     --fds-spacing-12: 48px;
+    --fds-spacing-14: 56px;
     --fds-spacing-16: 64px;
+    --fds-spacing-20: 80px;
+    --fds-spacing-24: 96px;
+
+    /* ── Typography ── */
+    --fds-text-xs: 11px;
+    --fds-text-sm: 13px;
+    --fds-text-base: 15px;
+    --fds-text-lg: 17px;
+    --fds-text-xl: 20px;
+    --fds-text-2xl: 24px;
+    --fds-text-3xl: 28px;
+    --fds-text-4xl: 32px;
+    --fds-text-5xl: 40px;
+    --fds-font-weight-regular: 400;
+    --fds-font-weight-medium: 500;
+    --fds-font-weight-semibold: 600;
+    --fds-font-weight-bold: 700;
 
     /* ── Border Radius ── */
     --fds-radius-sm: 4px;
@@ -92,42 +115,68 @@
     --fds-shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
     --fds-shadow-xl: 0 16px 48px rgba(0,0,0,0.16);
 
-    /* ── Layout ── */
-    --sidebar-width: 260px;
-    --toc-width: 220px;
-    --header-height: 56px;
+    /* ── Motion ── */
+    --fds-duration-instant: 0ms;
+    --fds-duration-fast: 150ms;
+    --fds-duration-normal: 250ms;
+    --fds-duration-slow: 400ms;
+    --fds-easing-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --fds-easing-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --fds-easing-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --fds-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* ── Z-index ── */
+    --fds-z-base: 0;
+    --fds-z-raised: 10;
+    --fds-z-dropdown: 100;
+    --fds-z-sticky: 200;
+    --fds-z-modal: 300;
+    --fds-z-toast: 400;
+    --fds-z-tooltip: 500;
   }
 
   .dark {
-    /* ── Semantic Color Tokens (Dark) ── */
+    /* ── Semantic Color (Dark) ── */
     --fds-color-primary: var(--fds-color-blue-400);
     --fds-color-primary-hover: var(--fds-color-blue-300);
     --fds-color-primary-subtle: rgba(49, 130, 246, 0.15);
-
-    --fds-color-text-primary: #F2F4F6;
-    --fds-color-text-secondary: #8B95A1;
-    --fds-color-text-tertiary: #4E5968;
+    --fds-color-text-primary: var(--fds-color-gray-100);
+    --fds-color-text-secondary: var(--fds-color-gray-400);
+    --fds-color-text-tertiary: var(--fds-color-gray-500);
     --fds-color-text-inverse: var(--fds-color-gray-900);
     --fds-color-text-primary-blue: var(--fds-color-blue-400);
-
-    --fds-color-bg-base: #191F28;
+    --fds-color-button-primary: var(--fds-color-blue-600);
+    --fds-color-button-primary-hover: var(--fds-color-blue-700);
+    --fds-color-button-danger: var(--fds-color-red-600);
+    --fds-color-button-danger-hover: var(--fds-color-red-700);
+    --fds-color-bg-base: var(--fds-color-gray-900);
     --fds-color-bg-elevated: #1E2634;
     --fds-color-bg-overlay: rgba(0, 0, 0, 0.7);
-
     --fds-color-border: #2C3547;
     --fds-color-border-strong: #3D4A5C;
-
     --fds-color-danger: var(--fds-color-red-500);
     --fds-color-danger-subtle: rgba(240, 68, 82, 0.15);
     --fds-color-success: var(--fds-color-green-500);
     --fds-color-success-subtle: rgba(0, 196, 113, 0.15);
     --fds-color-warning: var(--fds-color-yellow-500);
+    --fds-color-text-success: var(--fds-color-green-500);
+    --fds-color-text-danger: var(--fds-color-red-400);
+    --fds-color-text-warning: var(--fds-color-yellow-500);
     --fds-color-warning-subtle: rgba(245, 177, 0, 0.15);
 
+    /* ── Shadow (Dark) ── */
     --fds-shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
     --fds-shadow-md: 0 4px 16px rgba(0,0,0,0.4);
     --fds-shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
     --fds-shadow-xl: 0 16px 48px rgba(0,0,0,0.6);
+  }
+  /* @tokens:end */
+
+  /* 문서 사이트 레이아웃 변수 (디자인 토큰 아님) */
+  :root {
+    --sidebar-width: 260px;
+    --toc-width: 220px;
+    --header-height: 56px;
   }
 
   * {

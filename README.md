@@ -28,10 +28,10 @@ Next.js 14 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 | 언어 | TypeScript |
 | 스타일링 | Tailwind CSS + CSS Variables |
 | 다크모드 | next-themes |
-| 코드 하이라이팅 | Shiki |
 | 애니메이션 | tailwindcss-animate |
 | 유틸리티 | clsx + tailwind-merge |
 | 라이브러리 빌드 | tsup |
+| 테스트 | Vitest + Testing Library + axe-core |
 
 ---
 
@@ -65,17 +65,36 @@ npm run build
 npm start
 ```
 
+### 테스트
+
+```bash
+npm test             # 전체 테스트 1회 실행
+npm run test:watch   # 변경 감지 모드
+```
+
+| 대상 | 검증 내용 |
+|------|-----------|
+| 컴포넌트 (`tests/*.test.tsx`) | 키보드 탐색, 포커스 관리, ARIA 연결, axe 접근성 검사 |
+| 토큰 (`tests/tokens.test.ts`) | `globals.css` 동기화, 다크 값 누락, 텍스트 색 대비 4.5:1 (라이트·다크) |
+
 ---
 
 ## 라이브러리로 사용하기
 
-`components/fds`의 컴포넌트는 `tsup`으로 빌드되어 패키지로 배포됩니다(`dist/`).
+`components/fds`의 컴포넌트는 `tsup`으로 빌드되어 npm 패키지로 배포됩니다.
+빌드 결과물(`dist/`)은 저장소에 커밋하지 않으며, 배포할 때 CI에서 새로 만듭니다.
 컴포넌트 번들에는 `'use client'` 지시어가 포함되어 있어 App Router의 서버 컴포넌트에서 바로 import할 수 있습니다.
 
 ### 1. 설치
 
 ```bash
-npm install github:Hyung-98/finance-design-system tailwindcss-animate
+npm install finance-design-system tailwindcss-animate
+```
+
+배포 전 버전을 시험하려면 GitHub에서 바로 설치할 수도 있습니다. 설치 중 `prepare` 스크립트가 `dist/`를 빌드합니다.
+
+```bash
+npm install github:Hyung-98/finance-design-system
 ```
 
 `react`, `react-dom`, `tailwindcss@3`, `tailwindcss-animate`는 peerDependency입니다.
@@ -126,8 +145,18 @@ export default function Page() {
 ### 라이브러리 빌드
 
 ```bash
-npm run build:lib   # dist/ 생성 (CJS + ESM + 타입 선언)
+npm run build:lib       # dist/ 생성 (CJS + ESM + 타입 선언)
+npm pack --dry-run      # 패키지에 들어갈 파일 확인 (prepare가 build:lib을 먼저 실행)
 ```
+
+### 배포 (npm)
+
+`.github/workflows/release.yml`이 GitHub Release 발행 시 자동으로 배포합니다.
+
+1. 최초 1회: npm에서 Automation 토큰을 만들어 저장소 Secrets에 `NPM_TOKEN`으로 등록합니다.
+2. `npm version patch` (또는 `minor`/`major`)로 `package.json` 버전을 올리고 태그와 함께 push합니다.
+3. GitHub에서 해당 태그(`v0.1.1` 등)로 Release를 발행하면, CI가 토큰 동기화·타입·테스트를 확인한 뒤 빌드해서 `npm publish --provenance`로 배포합니다.
+   태그와 `package.json` 버전이 다르면 배포가 중단됩니다.
 
 ---
 
@@ -155,17 +184,32 @@ npm run build:lib   # dist/ 생성 (CJS + ESM + 타입 선언)
 
 ## 디자인 토큰 시스템
 
-CSS 변수 기반의 2레이어 토큰 구조를 사용합니다.
+CSS 변수 기반의 2레이어 토큰 구조를 사용하며, **`lib/tokens.ts`가 유일한 기준(single source of truth)**입니다.
 
 ```css
 /* Primitive 토큰 — 원시 값 */
 --fds-color-blue-500: #3182F6;
 
-/* Semantic 토큰 — 의미 기반 */
---fds-color-primary: var(--fds-color-blue-500);
---fds-color-bg-base: #FFFFFF;        /* 라이트 */
---fds-color-bg-base: #111111;        /* 다크 */
+/* Semantic 토큰 — 의미 기반, 라이트/다크 값을 각각 가짐 */
+--fds-color-primary: var(--fds-color-blue-500);   /* :root  */
+--fds-color-primary: var(--fds-color-blue-400);   /* .dark  */
 ```
+
+| 파일 | 역할 |
+|------|------|
+| `lib/tokens.ts` | 토큰 정의(값, 다크 값, 설명). 여기만 수정합니다 |
+| `styles/globals.css` | `@tokens:start` ~ `@tokens:end` 구간이 `tokens.ts`에서 자동 생성됨 |
+| `tailwind.config.ts` | `tokens.ts`를 import해 `finance-blue` / `finance-gray` 색상 스케일 생성 |
+
+### 토큰 수정 방법
+
+```bash
+# 1. lib/tokens.ts 수정
+# 2. CSS 변수 재생성
+npm run tokens
+```
+
+CI는 `npm run tokens:check`로 `globals.css`가 `tokens.ts`와 일치하는지 검사합니다.
 
 ---
 

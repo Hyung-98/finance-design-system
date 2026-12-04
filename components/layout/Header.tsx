@@ -37,9 +37,11 @@ function MoonIcon() {
 }
 
 export function Header() {
-  const { theme, setTheme } = useTheme()
+  // theme은 'system'일 수 있으므로 실제 적용된 테마(resolvedTheme)를 기준으로 판단한다.
+  const { resolvedTheme, setTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
   const [mounted, setMounted] = useState(false)
-  const { open: navOpen, toggle: toggleNav } = useMobileNav()
+  const { open: navOpen, toggle: toggleNav, triggerRef } = useMobileNav()
 
   useEffect(() => setMounted(true), [])
 
@@ -50,6 +52,7 @@ export function Header() {
     >
       <div className="flex items-center h-full px-4 sm:px-6 gap-3 sm:gap-4">
         <button
+          ref={triggerRef}
           type="button"
           onClick={toggleNav}
           className="lg:hidden -ml-1 p-1.5 rounded-lg text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fds-color-primary)]"
@@ -70,7 +73,7 @@ export function Header() {
           <span className="font-semibold text-sm text-[var(--fds-color-text-primary)]">
             Finance Design System
           </span>
-          <span className="hidden sm:inline text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] font-medium">
+          <span className="hidden sm:inline text-xs px-1.5 py-0.5 rounded bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)] font-medium">
             Guide
           </span>
         </Link>
@@ -111,11 +114,11 @@ export function Header() {
 
         {mounted && (
           <button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
             className="p-1.5 rounded-lg text-[var(--fds-color-text-secondary)] hover:text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)] transition-colors"
-            aria-label="다크모드 토글"
+            aria-label={isDark ? '라이트 모드로 전환' : '다크 모드로 전환'}
           >
-            {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+            {isDark ? <SunIcon /> : <MoonIcon />}
           </button>
         )}
       </div>

@@ -14,7 +14,7 @@ function highlightMatch(text: string, query: string) {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)] rounded px-0.5 not-italic font-semibold">
+      <mark className="bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)] rounded px-0.5 not-italic font-semibold">
         {text.slice(idx, idx + query.length)}
       </mark>
       {text.slice(idx + query.length)}
@@ -150,7 +150,7 @@ export function CommandSearch() {
                   <span className="text-xs font-medium text-[var(--fds-color-text-tertiary)] bg-[var(--fds-color-bg-elevated)] px-1.5 py-0.5 rounded shrink-0">
                     {getCategoryLabel(item.href)}
                   </span>
-                  <span className={cn('text-sm', i === activeIndex ? 'text-[var(--fds-color-primary)]' : 'text-[var(--fds-color-text-primary)]')}>
+                  <span className={cn('text-sm', i === activeIndex ? 'text-[var(--fds-color-text-primary-blue)]' : 'text-[var(--fds-color-text-primary)]')}>
                     {highlightMatch(item.title, query)}
                   </span>
                   <span className="ml-auto text-xs text-[var(--fds-color-text-tertiary)] truncate max-w-[120px]">

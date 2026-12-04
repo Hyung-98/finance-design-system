@@ -25,7 +25,7 @@ function ErrorCard({
     <div className="flex flex-col items-center text-center px-6 py-12 max-w-xs">
       <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-5 ${
         variant === 'danger'
-          ? 'bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-danger)]'
+          ? 'bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-text-danger)]'
           : 'bg-[var(--fds-color-bg-elevated)] text-[var(--fds-color-text-tertiary)]'
       }`}>
         {icon}

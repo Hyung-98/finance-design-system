@@ -38,7 +38,7 @@ export function Chip({
   )
 
   const selectedStyles = selected
-    ? 'bg-[var(--fds-color-primary-subtle)] border-[var(--fds-color-primary)] text-[var(--fds-color-primary)]'
+    ? 'bg-[var(--fds-color-primary-subtle)] border-[var(--fds-color-primary)] text-[var(--fds-color-text-primary-blue)]'
     : 'bg-[var(--fds-color-bg-elevated)] border-[var(--fds-color-border)] text-[var(--fds-color-text-secondary)] hover:border-[var(--fds-color-border-strong)] hover:text-[var(--fds-color-text-primary)]'
 
   if (variant === 'tag') {

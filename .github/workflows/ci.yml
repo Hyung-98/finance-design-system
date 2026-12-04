@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Lint, Type Check & Build
+    name: Lint, Test & Build
     runs-on: ubuntu-latest
 
     steps:
@@ -27,11 +27,18 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Design tokens in sync
+        run: npm run tokens:check
+
       - name: Type check
         run: npm run type-check
+
+      - name: Test
+        run: npm test
 
       - name: Build docs site
         run: npm run build
 
-      - name: Build library
-        run: npm run build:lib
+      # prepare가 build:lib을 실행한 뒤, npm에 올라갈 파일 목록을 확인한다 (실제 배포는 release.yml).
+      - name: Build library & check package contents
+        run: npm pack --dry-run

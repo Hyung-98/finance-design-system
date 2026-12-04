@@ -40,7 +40,7 @@ export default function CardPage() {
                   <CardDescription>평가 금액</CardDescription>
                 </CardHeader>
                 <p className="text-2xl font-bold text-[var(--fds-color-text-primary)]">3,850,200원</p>
-                <p className="text-sm text-[var(--fds-color-success)] mt-1">+125,000원 (3.36%)</p>
+                <p className="text-sm text-[var(--fds-color-text-success)] mt-1">+125,000원 (3.36%)</p>
               </Card>
             </div>
           </ComponentPreview>

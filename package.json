@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Finance Design System — accessible, responsive React components with TypeScript support",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hyung-98/finance-design-system.git"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -35,9 +39,14 @@
     "dev": "next dev",
     "build": "next build",
     "build:lib": "rm -rf dist && tsup",
+    "prepare": "npm run build:lib",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "tokens": "tsx scripts/sync-tokens.ts",
+    "tokens:check": "tsx scripts/sync-tokens.ts --check"
   },
   "peerDependencies": {
     "react": "^18",
@@ -51,20 +60,28 @@
     "next-themes": "^0.3.0",
     "react": "^18",
     "react-dom": "^18",
-    "shiki": "^1.6.0",
     "tailwind-merge": "^2.3.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^5.2.0",
     "autoprefixer": "^10.4.19",
+    "axe-core": "^4.14.1",
     "eslint": "^8",
     "eslint-config-next": "14.2.29",
+    "jsdom": "^29.1.1",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "tailwindcss-animate": "^1.0.7",
     "tsup": "^8.5.1",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "~4.0"
   }
 }

@@ -78,10 +78,10 @@ const changelog: ChangeEntry[] = [
 ]
 
 const typeStyles = {
-  new: { label: '신규', className: 'bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-primary)]' },
-  update: { label: '업데이트', className: 'bg-[var(--fds-color-success-subtle)] text-[var(--fds-color-success)]' },
-  fix: { label: '수정', className: 'bg-[var(--fds-color-warning-subtle)] text-[var(--fds-color-warning)]' },
-  deprecate: { label: '지원 종료', className: 'bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-danger)]' },
+  new: { label: '신규', className: 'bg-[var(--fds-color-primary-subtle)] text-[var(--fds-color-text-primary-blue)]' },
+  update: { label: '업데이트', className: 'bg-[var(--fds-color-success-subtle)] text-[var(--fds-color-text-success)]' },
+  fix: { label: '수정', className: 'bg-[var(--fds-color-warning-subtle)] text-[var(--fds-color-text-warning)]' },
+  deprecate: { label: '지원 종료', className: 'bg-[var(--fds-color-danger-subtle)] text-[var(--fds-color-text-danger)]' },
 }
 
 export default function ChangelogPage() {

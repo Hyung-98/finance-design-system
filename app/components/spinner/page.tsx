@@ -72,7 +72,7 @@ export default function SpinnerPage() {
             </div>
           </ComponentPreview>
           <ComponentPreview label="current (부모 색상 상속)">
-            <div className="text-[var(--fds-color-success)] flex items-center gap-2">
+            <div className="text-[var(--fds-color-text-success)] flex items-center gap-2">
               <Spinner variant="current" size="sm" />
               <span className="text-sm font-medium">처리 중...</span>
             </div>

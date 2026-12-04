@@ -67,7 +67,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             <p
               id={descId}
               role={hasError ? 'alert' : undefined}
-              className={cn('text-sm', hasError ? 'text-[var(--fds-color-danger)]' : 'text-[var(--fds-color-text-secondary)]')}
+              className={cn('text-sm', hasError ? 'text-[var(--fds-color-text-danger)]' : 'text-[var(--fds-color-text-secondary)]')}
             >
               {errorText || helperText}
             </p>
