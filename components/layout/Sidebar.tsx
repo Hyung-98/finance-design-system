@@ -112,7 +112,7 @@ export function Sidebar() {
         )}
         style={{ zIndex: 16 }}
       >
-        <nav className="px-4 py-6 space-y-1">
+        <nav aria-label="문서 메뉴" className="px-4 py-6 space-y-1">
           {navigation.map((item) => (
             <NavGroup key={item.href} item={item} />
           ))}

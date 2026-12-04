@@ -86,6 +86,7 @@ export default function RadioPage() {
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">Props</h2>
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3">Radio</h3>
           <PropsTable
+            name="Radio"
             props={[
               { name: 'label', type: 'string', description: '라디오 버튼 레이블' },
               { name: 'description', type: 'string', description: '레이블 아래 보조 설명' },
@@ -95,6 +96,7 @@ export default function RadioPage() {
           />
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3 mt-6">RadioGroup</h3>
           <PropsTable
+            name="RadioGroup"
             props={[
               { name: 'name', type: 'string', required: true, description: '라디오 그룹 name (폼 전송에 사용)' },
               { name: 'options', type: 'RadioOption[]', required: true, description: '{ value, label, description?, disabled? }' },

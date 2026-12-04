@@ -56,6 +56,7 @@ export default function CheckboxPage() {
               <div className="pb-2 border-b border-[var(--fds-color-border)]">
                 <Checkbox
                   checked={all}
+                  indeterminate={!all && items.some(Boolean)}
                   onChange={handleAll}
                   label="전체 동의"
                 />
@@ -81,6 +82,7 @@ export default function CheckboxPage() {
               { name: 'checked', type: 'boolean', description: '체크 상태 (제어형)' },
               { name: 'defaultChecked', type: 'boolean', description: '초기 체크 상태 (비제어형)' },
               { name: 'disabled', type: 'boolean', defaultValue: 'false', description: '비활성화 상태' },
+              { name: 'indeterminate', type: 'boolean', defaultValue: 'false', description: '일부만 선택된 상태 (전체 선택 체크박스 등). 보조기술에는 부분 선택으로 전달' },
               { name: 'onChange', type: '(e: ChangeEvent) => void', description: '체크 상태 변경 핸들러' },
             ]}
           />

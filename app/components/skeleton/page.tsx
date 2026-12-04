@@ -83,12 +83,14 @@ export default function SkeletonPage() {
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">Props</h2>
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3">Skeleton</h3>
           <PropsTable
+            name="Skeleton"
             props={[
               { name: 'className', type: 'string', description: '크기, 모양 등 커스터마이징 (예: "h-4 w-full rounded-lg")' },
             ]}
           />
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3 mt-6">SkeletonText</h3>
           <PropsTable
+            name="SkeletonText"
             props={[
               { name: 'lines', type: 'number', defaultValue: '3', description: '표시할 텍스트 줄 수' },
             ]}

@@ -101,6 +101,7 @@ export default function ChipPage() {
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">Props</h2>
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3">Chip</h3>
           <PropsTable
+            name="Chip"
             props={[
               { name: 'children', type: 'ReactNode', required: true, description: '칩 레이블' },
               { name: 'variant', type: "'filter' | 'tag'", defaultValue: "'filter'", description: 'filter: 선택 토글 / tag: 제거 가능' },
@@ -113,6 +114,7 @@ export default function ChipPage() {
           />
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3 mt-6">ChipGroup</h3>
           <PropsTable
+            name="ChipGroup"
             props={[
               { name: 'options', type: '{ value, label, disabled? }[]', required: true, description: '칩 옵션 배열' },
               { name: 'value', type: 'string[]', description: '선택된 값 배열' },

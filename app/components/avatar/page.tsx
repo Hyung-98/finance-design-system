@@ -84,6 +84,7 @@ export default function AvatarPage() {
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">Props</h2>
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3">Avatar</h3>
           <PropsTable
+            name="Avatar"
             props={[
               { name: 'src', type: 'string', description: '이미지 URL' },
               { name: 'alt', type: 'string', description: '이미지 대체 텍스트' },
@@ -94,6 +95,7 @@ export default function AvatarPage() {
           />
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3 mt-6">AvatarGroup</h3>
           <PropsTable
+            name="AvatarGroup"
             props={[
               { name: 'avatars', type: 'AvatarProps[]', required: true, description: '아바타 데이터 배열' },
               { name: 'max', type: 'number', defaultValue: '4', description: '표시할 최대 개수' },

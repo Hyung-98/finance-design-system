@@ -25,7 +25,10 @@ export function CodeBlock({ code, language = 'tsx', filename }: CodeBlockProps) 
         </div>
       )}
       <div className="relative group">
-        <pre className="p-4 overflow-x-auto bg-[var(--fds-color-gray-900)] dark:bg-[#0d1117] text-sm leading-relaxed">
+        {/* 가로 스크롤 영역을 키보드로도 스크롤할 수 있도록 포커스 가능하게 한다 */}
+        <pre
+          tabIndex={0}
+          className="p-4 overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--fds-color-primary)] bg-[var(--fds-color-gray-900)] dark:bg-[#0d1117] text-sm leading-relaxed">
           <code className={`language-${language} text-[var(--fds-color-gray-100)]`}>
             {code}
           </code>
