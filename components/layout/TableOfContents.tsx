@@ -57,11 +57,11 @@ export function TableOfContents() {
   if (!items.length) return null
 
   return (
-    <aside className="fixed right-6 top-[calc(var(--header-height)+2rem)] w-[var(--toc-width)] hidden xl:block">
+    <aside aria-label="이 페이지에서" className="fixed right-6 top-[calc(var(--header-height)+2rem)] w-[var(--toc-width)] hidden xl:block">
       <p className="text-xs font-semibold text-[var(--fds-color-text-tertiary)] uppercase tracking-wider mb-3">
         이 페이지에서
       </p>
-      <nav className="space-y-1">
+      <nav aria-label="목차" className="space-y-1">
         {items.map((item, idx) => (
           <a
             key={`${item.id}-${idx}`}

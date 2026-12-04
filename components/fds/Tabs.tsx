@@ -76,7 +76,7 @@ export function Tabs({ items, value: controlled, defaultValue, onChange, variant
             id={getTabId(item.value)}
             role="tab"
             aria-selected={active === item.value}
-            aria-controls={getPanelId(item.value)}
+            aria-controls={children ? getPanelId(item.value) : undefined}
             disabled={item.disabled}
             tabIndex={active === item.value ? 0 : -1}
             onClick={() => !item.disabled && handleChange(item.value)}

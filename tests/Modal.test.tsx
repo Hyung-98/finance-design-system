@@ -38,6 +38,7 @@ describe('Modal', () => {
     await user.click(screen.getByRole('button', { name: '열기' }))
     const dialog = screen.getByRole('dialog', { name: '송금 확인' })
     expect(dialog).toHaveAttribute('aria-modal', 'true')
+    expect(dialog).toHaveAccessibleDescription('아래 내용을 확인해주세요.')
     expect(screen.getByRole('button', { name: '닫기' })).toHaveFocus()
   })
 

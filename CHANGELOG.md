@@ -4,6 +4,21 @@
 
 npm 패키지는 0.1.0부터 배포됩니다. 0.0.x는 패키지 배포 전 문서 사이트를 만들던 단계의 기록입니다.
 
+## 0.1.1 (배포 예정)
+
+### 업데이트
+
+- StepProgress: progressbar 역할과 "N단계 중 M단계" 값 텍스트 제공, aria-label prop 추가
+- Radio·RadioGroup에 'use client' 지시어 추가 (서버 컴포넌트에서 직접 import 가능)
+
+### 수정
+
+- Checkbox: indeterminate가 실제 부분 선택 상태로 반영되지 않고 DOM 속성 경고를 내던 문제 (부분 선택 아이콘 추가)
+- Checkbox·Radio·Toggle: description이 접근 가능한 이름에 섞이던 문제 → 이름은 label, 설명은 aria-describedby로 분리
+- Modal·BottomSheet: description을 dialog의 aria-describedby로 연결
+- Tabs: 패널(children) 없이 쓸 때 존재하지 않는 패널을 aria-controls로 가리키던 문제
+- Progress: progressbar에 이름이 없던 문제 (label 연결, aria-label prop, 기본 이름 "진행률")
+
 ## 0.1.0 (2026-12-04)
 
 npm 패키지로 처음 배포하는 버전입니다. 이전 기록(0.0.x)은 문서 사이트 개발 단계입니다.

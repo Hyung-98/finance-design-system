@@ -8,11 +8,19 @@ interface Prop {
 
 interface PropsTableProps {
   props: Prop[]
+  /** 한 페이지에 표가 여러 개일 때 구분용 이름 (예: 컴포넌트 이름) */
+  name?: string
 }
 
-export function PropsTable({ props }: PropsTableProps) {
+export function PropsTable({ props, name }: PropsTableProps) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-[var(--fds-color-border)] my-6">
+    // 좁은 화면에서 가로 스크롤되므로 키보드로도 스크롤할 수 있게 포커스 가능한 영역으로 둔다
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={name ? `${name} Props 표` : 'Props 표'}
+      className="overflow-x-auto rounded-xl border border-[var(--fds-color-border)] my-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fds-color-primary)]"
+    >
       <table className="w-full text-sm">
         <thead>
           <tr className="bg-[var(--fds-color-bg-elevated)] border-b border-[var(--fds-color-border)]">

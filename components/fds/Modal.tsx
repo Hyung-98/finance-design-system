@@ -31,6 +31,7 @@ const FOCUSABLE = [
 export function Modal({ open, onClose, title, description, children, footer, size = 'md' }: ModalProps) {
   const uid = useId()
   const titleId = `${uid}-title`
+  const descriptionId = `${uid}-description`
   const panelRef = useRef<HTMLDivElement>(null)
   // 부모가 인라인 함수를 넘겨도 effect가 재실행되지 않도록 최신 onClose를 ref로 보관한다.
   // (재실행되면 포커스가 첫 요소로 돌아가 입력 중 포커스를 잃는다)
@@ -86,6 +87,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       role="dialog"
       aria-modal="true"
       aria-labelledby={title ? titleId : undefined}
+      aria-describedby={description ? descriptionId : undefined}
     >
       <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
       <div
@@ -104,7 +106,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
               </h2>
             )}
             {description && (
-              <p className="mt-1 text-sm text-[var(--fds-color-text-secondary)]">{description}</p>
+              <p id={descriptionId} className="mt-1 text-sm text-[var(--fds-color-text-secondary)]">{description}</p>
             )}
           </div>
         )}

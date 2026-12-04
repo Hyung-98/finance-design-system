@@ -111,7 +111,7 @@ export default function ColorPage() {
             CSS 변수를 직접 사용하거나 Tailwind 클래스를 활용합니다.
           </p>
           <div className="rounded-xl overflow-hidden border border-[var(--fds-color-border)]">
-            <pre className="p-4 bg-[var(--fds-color-gray-900)] text-sm text-[var(--fds-color-gray-100)] overflow-x-auto">
+            <pre tabIndex={0} className="p-4 bg-[var(--fds-color-gray-900)] text-sm text-[var(--fds-color-gray-100)] overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--fds-color-primary)]">
               <code>{`/* CSS Variables */
 .button {
   background-color: var(--fds-color-primary);

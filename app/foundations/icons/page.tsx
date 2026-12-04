@@ -95,7 +95,7 @@ export default function IconsPage() {
         <div className="px-4 py-2 bg-[var(--fds-color-bg-elevated)] border-b border-[var(--fds-color-border)]">
           <span className="text-xs font-mono text-[var(--fds-color-text-secondary)]">사용법</span>
         </div>
-        <pre className="p-4 bg-[var(--fds-color-gray-900)] text-sm text-[var(--fds-color-gray-100)] overflow-x-auto">
+        <pre tabIndex={0} className="p-4 bg-[var(--fds-color-gray-900)] text-sm text-[var(--fds-color-gray-100)] overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--fds-color-primary)]">
           <code>{`import { SearchIcon, CloseIcon, BellIcon } from 'finance-design-system/icons'
 
 // 기본 사용 (24px)

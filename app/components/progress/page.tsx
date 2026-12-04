@@ -102,6 +102,7 @@ export default function ProgressPage() {
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">Props</h2>
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3">Progress</h3>
           <PropsTable
+            name="Progress"
             props={[
               { name: 'value', type: 'number', required: true, description: '현재 진행값 (0 ~ max)' },
               { name: 'max', type: 'number', defaultValue: '100', description: '최대값' },
@@ -113,6 +114,7 @@ export default function ProgressPage() {
           />
           <h3 className="text-base font-semibold text-[var(--fds-color-text-primary)] mb-3 mt-6">StepProgress</h3>
           <PropsTable
+            name="StepProgress"
             props={[
               { name: 'current', type: 'number', required: true, description: '현재 완료된 단계 수' },
               { name: 'total', type: 'number', required: true, description: '전체 단계 수' },

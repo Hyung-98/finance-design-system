@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { CodeBlock } from './CodeBlock'
 
 type PropControl =
@@ -20,6 +20,7 @@ interface PlaygroundProps {
 }
 
 export function Playground({ config, render, codeTemplate }: PlaygroundProps) {
+  const uid = useId()
   const initial = Object.fromEntries(
     Object.entries(config).map(([key, ctrl]) => [key, ctrl.default])
   )
@@ -49,15 +50,21 @@ export function Playground({ config, render, codeTemplate }: PlaygroundProps) {
           </p>
           {Object.entries(config).map(([key, ctrl]) => (
             <div key={key}>
-              <label className="text-xs font-medium text-[var(--fds-color-text-secondary)] mb-1 block font-mono">
+              <label
+                id={`${uid}-${key}-label`}
+                htmlFor={ctrl.type === 'boolean' ? undefined : `${uid}-${key}`}
+                className="text-xs font-medium text-[var(--fds-color-text-secondary)] mb-1 block font-mono"
+              >
                 {key}
               </label>
               {ctrl.type === 'boolean' && (
                 <button
+                  type="button"
                   role="switch"
+                  aria-labelledby={`${uid}-${key}-label`}
                   aria-checked={!!values[key]}
                   onClick={() => set(key, !values[key])}
-                  className="relative w-10 h-5 rounded-full transition-colors"
+                  className="relative w-10 h-5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fds-color-primary)] focus-visible:ring-offset-2"
                   style={{
                     background: values[key] ? 'var(--fds-color-primary)' : 'var(--fds-color-border-strong)',
                   }}
@@ -71,6 +78,7 @@ export function Playground({ config, render, codeTemplate }: PlaygroundProps) {
               {ctrl.type === 'string' && (
                 <input
                   type="text"
+                  id={`${uid}-${key}`}
                   value={String(values[key])}
                   onChange={(e) => set(key, e.target.value)}
                   className="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[var(--fds-color-border)] bg-[var(--fds-color-bg-base)] text-[var(--fds-color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--fds-color-primary)]"
@@ -78,6 +86,7 @@ export function Playground({ config, render, codeTemplate }: PlaygroundProps) {
               )}
               {ctrl.type === 'select' && (
                 <select
+                  id={`${uid}-${key}`}
                   value={String(values[key])}
                   onChange={(e) => set(key, e.target.value)}
                   className="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[var(--fds-color-border)] bg-[var(--fds-color-bg-base)] text-[var(--fds-color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--fds-color-primary)]"
@@ -90,6 +99,7 @@ export function Playground({ config, render, codeTemplate }: PlaygroundProps) {
               {ctrl.type === 'number' && (
                 <input
                   type="number"
+                  id={`${uid}-${key}`}
                   value={Number(values[key])}
                   min={ctrl.min}
                   max={ctrl.max}
