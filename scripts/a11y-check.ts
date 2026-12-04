@@ -99,7 +99,19 @@ async function main() {
 
       for (const route of routes) {
         currentRoute = route
-        await page.goto(BASE_URL + route, { waitUntil: 'networkidle' })
+        // 404·500도 goto는 정상 종료되므로, 오류 페이지를 검사하고 통과하지 않도록 응답 코드를 먼저 확인한다.
+        const response = await page.goto(BASE_URL + route, { waitUntil: 'load' })
+        if (!response?.ok()) {
+          failures.push(`[${label}] ${route} 응답 ${response?.status() ?? '없음'}: 페이지를 불러오지 못했습니다`)
+          continue
+        }
+        // 하이드레이션과 클라이언트 렌더링(테마 적용 등)이 끝난 뒤 검사한다.
+        try {
+          await page.waitForLoadState('networkidle', { timeout: 15_000 })
+        } catch {
+          failures.push(`[${label}] ${route} 15초 안에 로딩이 끝나지 않았습니다`)
+          continue
+        }
         for (const v of await scan(page)) {
           const details = v.nodes
             .map((n) => `    → ${n.target.join(' ')}\n      ${(n.failureSummary ?? '').split('\n').slice(1).join(' ').trim()}`)
