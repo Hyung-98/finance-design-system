@@ -9,7 +9,7 @@ const shared: Options = {
   },
   sourcemap: true,
   external: ['react', 'react-dom', 'next', 'next-themes'],
-  // tsconfig의 jsx: "preserve"(Next용) 대신 자동 런타임으로 변환해
+  // tsconfig 설정과 상관없이 자동 JSX 런타임(react/jsx-runtime)으로 변환해
   // 소비 측에서 React를 import하지 않아도 동작하도록 한다.
   esbuildOptions(options) {
     options.jsx = 'automatic'

@@ -39,7 +39,7 @@ Next.js 16 App Router 기반으로 구축되었으며, 인터랙티브 Playgroun
 
 ### 요구사항
 
-- Node.js 20.9 이상
+- Node.js 22.18 이상 (라이브러리 빌드 도구 tsup 9의 요구사항)
 - npm 또는 yarn
 
 ### 설치 및 실행
