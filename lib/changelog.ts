@@ -30,7 +30,7 @@ export const changeTypeLabels: Record<ChangeType, string> = {
 export const changelog: ChangeEntry[] = [
   {
     version: '0.1.2',
-    date: null,
+    date: '2026-12-04',
     changes: [
       { type: 'fix', content: 'Card(onClick)·Toast 버튼: type="button"이 없어 폼 안에서 누르면 폼이 제출되던 문제' },
       { type: 'fix', content: 'Input·Textarea: 직접 넘긴 aria-describedby가 helperText·errorText 연결을 덮어쓰던 문제 → 함께 연결' },
