@@ -76,6 +76,14 @@ npm run test:watch   # 변경 감지 모드
 |------|-----------|
 | 컴포넌트 (`tests/*.test.tsx`) | 키보드 탐색, 포커스 관리, ARIA 연결, axe 접근성 검사 |
 | 토큰 (`tests/tokens.test.ts`) | `globals.css` 동기화, 다크 값 누락, 텍스트 색 대비 4.5:1 (라이트·다크) |
+| 문서 사이트 전체 (`npm run a11y`) | 모든 페이지를 axe로 검사 (WCAG 2.1 A·AA + best-practice, 색 대비 포함), 라이트·다크 × 데스크톱·모바일 |
+
+문서 사이트 접근성 검사는 빌드된 사이트를 띄워 실제 브라우저(Chromium)로 확인합니다. CI에서도 매번 실행됩니다.
+
+```bash
+npx playwright install chromium   # 최초 1회
+npm run build && npm run a11y
+```
 
 ---
 

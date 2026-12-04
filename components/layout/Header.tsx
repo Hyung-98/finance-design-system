@@ -88,13 +88,13 @@ export function Header() {
             window.dispatchEvent(e)
           }}
           className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-[var(--fds-radius-lg)] border border-[var(--fds-color-border)] text-sm text-[var(--fds-color-text-tertiary)] hover:border-[var(--fds-color-border-strong)] hover:text-[var(--fds-color-text-secondary)] transition-colors bg-[var(--fds-color-bg-elevated)]"
-          aria-label="검색"
+          aria-keyshortcuts="Meta+K Control+K"
         >
           <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <span className="hidden sm:inline text-xs">검색</span>
-          <kbd className="hidden sm:flex items-center gap-0.5 text-[10px] font-medium bg-[var(--fds-color-bg-base)] border border-[var(--fds-color-border)] px-1.5 py-0.5 rounded ml-1">
+          <span className="sr-only sm:not-sr-only text-xs">검색</span>
+          <kbd aria-hidden="true" className="hidden sm:flex items-center gap-0.5 text-[10px] font-medium bg-[var(--fds-color-bg-base)] border border-[var(--fds-color-border)] px-1.5 py-0.5 rounded ml-1">
             ⌘K
           </kbd>
         </button>
