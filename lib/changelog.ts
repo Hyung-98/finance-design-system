@@ -30,7 +30,7 @@ export const changeTypeLabels: Record<ChangeType, string> = {
 export const changelog: ChangeEntry[] = [
   {
     version: '0.1.1',
-    date: null,
+    date: '2026-12-04',
     changes: [
       { type: 'fix', content: 'Checkbox: indeterminate가 실제 부분 선택 상태로 반영되지 않고 DOM 속성 경고를 내던 문제 (부분 선택 아이콘 추가)' },
       { type: 'fix', content: 'Checkbox·Radio·Toggle: description이 접근 가능한 이름에 섞이던 문제 → 이름은 label, 설명은 aria-describedby로 분리' },
