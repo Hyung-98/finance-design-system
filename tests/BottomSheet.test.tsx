@@ -91,6 +91,21 @@ describe('BottomSheet', () => {
     expect(opener).toHaveFocus()
   })
 
+  it('title이 없으면 aria-label로 이름을 붙이고, title이 있으면 title이 우선한다', () => {
+    const { rerender } = render(
+      <BottomSheet open onClose={() => {}} aria-label="계좌 메뉴">
+        <button type="button">계좌 정보 보기</button>
+      </BottomSheet>
+    )
+    expect(screen.getByRole('dialog', { name: '계좌 메뉴' })).toBeInTheDocument()
+    rerender(
+      <BottomSheet open onClose={() => {}} title="송금 확인" aria-label="계좌 메뉴">
+        <button type="button">확인</button>
+      </BottomSheet>
+    )
+    expect(screen.getByRole('dialog', { name: '송금 확인' })).not.toHaveAttribute('aria-label')
+  })
+
   it('접근성 위반이 없다', async () => {
     await openSheet()
     expect(await axeViolations(document.body)).toEqual([])

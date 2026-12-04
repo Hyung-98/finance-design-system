@@ -71,6 +71,7 @@ export default function ModalPage() {
               { name: 'open', type: 'boolean', required: true, description: '모달 표시 여부' },
               { name: 'onClose', type: '() => void', required: true, description: '모달 닫기 핸들러 (배경 클릭, X 버튼)' },
               { name: 'title', type: 'string', description: '모달 제목' },
+              { name: 'aria-label', type: 'string', description: 'title이 없을 때 dialog의 이름 (보조기술용)' },
               { name: 'description', type: 'string', description: '모달 설명 텍스트' },
               { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: '모달 너비' },
               { name: 'children', type: 'ReactNode', description: '모달 본문 내용' },

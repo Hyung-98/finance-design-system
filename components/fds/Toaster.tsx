@@ -98,7 +98,7 @@ function ToasterItem({ item }: { item: ToastItem }) {
 
   return (
     <li
-      className="pointer-events-auto w-full flex justify-center animate-in fade-in slide-in-from-bottom-2 duration-200"
+      className="pointer-events-auto w-full flex justify-center animate-in fade-in slide-in-from-bottom-2 duration-200 motion-reduce:animate-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

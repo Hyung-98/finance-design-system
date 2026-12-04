@@ -4,6 +4,16 @@
 
 npm 패키지는 0.1.0부터 배포됩니다. 0.0.x는 패키지 배포 전 문서 사이트를 만들던 단계의 기록입니다.
 
+## 0.1.3 (배포 예정)
+
+### 신규
+
+- Modal·BottomSheet aria-label prop: title 없이 쓸 때(메뉴 시트 등) dialog에 이름을 붙인다
+
+### 업데이트
+
+- Modal·BottomSheet·Tooltip·Toaster 등장 애니메이션이 동작 줄이기(prefers-reduced-motion) 설정을 따른다
+
 ## 0.1.2 (2026-12-04)
 
 ### 신규

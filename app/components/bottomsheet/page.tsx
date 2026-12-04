@@ -67,10 +67,11 @@ function ContentOnlyDemo() {
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>메뉴 시트 열기</Button>
-      <BottomSheet open={open} onClose={() => setOpen(false)}>
+      <BottomSheet open={open} onClose={() => setOpen(false)} aria-label="계좌 메뉴">
         <div className="-mx-6 -mt-4">
           {['계좌 정보 보기', '이체 한도 변경', '계좌 별명 변경', '계좌 해지'].map((item, i) => (
             <button
+              type="button"
               key={i}
               onClick={() => setOpen(false)}
               className="w-full text-left px-6 py-4 text-sm text-[var(--fds-color-text-primary)] hover:bg-[var(--fds-color-bg-elevated)] transition-colors border-b border-[var(--fds-color-border)] last:border-0"
@@ -123,6 +124,7 @@ export default function BottomSheetPage() {
               { name: 'open', type: 'boolean', required: true, description: '바텀시트 표시 여부' },
               { name: 'onClose', type: '() => void', required: true, description: '닫기 콜백 (배경 클릭, 외부 트리거)' },
               { name: 'title', type: 'string', description: '상단 제목' },
+              { name: 'aria-label', type: 'string', description: 'title이 없을 때 dialog의 이름 (보조기술용). 메뉴 시트처럼 제목 없이 쓸 때 지정' },
               { name: 'description', type: 'string', description: '제목 아래 보조 설명' },
               { name: 'children', type: 'ReactNode', description: '본문 콘텐츠' },
               { name: 'footer', type: 'ReactNode', description: '하단 고정 영역 (버튼 등)' },
