@@ -42,6 +42,13 @@ jobs:
       - name: Build docs site
         run: npm run build
 
+      # 빌드된 문서 사이트를 띄워 모든 페이지를 axe로 검사한다 (라이트·다크 × 데스크톱·모바일).
+      - name: Install Chromium for accessibility check
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility check (axe)
+        run: npm run a11y
+
       # prepare가 build:lib을 실행한 뒤, npm에 올라갈 파일 목록을 확인한다 (실제 배포는 release.yml).
       - name: Build library & check package contents
         run: npm pack --dry-run
