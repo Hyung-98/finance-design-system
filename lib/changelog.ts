@@ -30,7 +30,7 @@ export const changeTypeLabels: Record<ChangeType, string> = {
 export const changelog: ChangeEntry[] = [
   {
     version: '0.1.0',
-    date: null,
+    date: '2026-12-04',
     summary: 'npm 패키지로 처음 배포하는 버전입니다. 이전 기록(0.0.x)은 문서 사이트 개발 단계입니다.',
     changes: [
       { type: 'breaking', content: 'React 18·19 지원 (peerDependencies: react·react-dom ^18 || ^19). 문서 사이트는 Next.js 16 + React 19' },
