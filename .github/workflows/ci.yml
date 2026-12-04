@@ -30,6 +30,9 @@ jobs:
       - name: Design tokens in sync
         run: npm run tokens:check
 
+      - name: Changelog in sync
+        run: npm run changelog:check
+
       - name: Type check
         run: npm run type-check
 

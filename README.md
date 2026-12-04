@@ -149,14 +149,33 @@ npm run build:lib       # dist/ 생성 (CJS + ESM + 타입 선언)
 npm pack --dry-run      # 패키지에 들어갈 파일 확인 (prepare가 build:lib을 먼저 실행)
 ```
 
+### 변경 이력
+
+변경 이력은 `lib/changelog.ts` 한 곳에서 관리합니다. 문서 사이트의 `/changelog` 페이지와 `CHANGELOG.md`가 모두 이 데이터로 만들어집니다.
+
+```bash
+npm run changelog         # lib/changelog.ts → CHANGELOG.md 생성
+npm run changelog:check   # 다르면 실패 (CI에서 실행)
+```
+
+- 최신 항목의 버전은 `package.json`의 `version`과 같아야 합니다 (테스트로 검사).
+- 아직 배포하지 않은 버전은 `date: null`로 두면 "배포 예정"으로 표시됩니다.
+
 ### 배포 (npm)
 
 `.github/workflows/release.yml`이 GitHub Release 발행 시 자동으로 배포합니다.
 
 1. 최초 1회: npm에서 Automation 토큰을 만들어 저장소 Secrets에 `NPM_TOKEN`으로 등록합니다.
-2. `npm version patch` (또는 `minor`/`major`)로 `package.json` 버전을 올리고 태그와 함께 push합니다.
-3. GitHub에서 해당 태그(`v0.1.1` 등)로 Release를 발행하면, CI가 토큰 동기화·타입·테스트를 확인한 뒤 빌드해서 `npm publish --provenance`로 배포합니다.
-   태그와 `package.json` 버전이 다르면 배포가 중단됩니다.
+2. `lib/changelog.ts`의 최신 항목에 배포일(`date`)을 적습니다. 새 버전이라면 맨 앞에 항목을 추가하고 `package.json` 버전도 함께 올립니다.
+
+   ```bash
+   npm version 0.2.0 --no-git-tag-version   # 새 버전일 때만 (0.1.0 첫 배포는 생략)
+   npm run changelog
+   ```
+
+3. 변경을 커밋해 main에 반영한 뒤, 같은 커밋에 태그(`v0.1.0` 등)를 붙여 push합니다.
+4. GitHub에서 그 태그로 Release를 발행하면, CI가 태그·`package.json` 버전 일치, 변경 이력(배포일 포함), 토큰 동기화, 타입, 테스트를 확인한 뒤 빌드해서 `npm publish --provenance`로 배포합니다.
+   하나라도 맞지 않으면 배포가 중단됩니다.
 
 ---
 

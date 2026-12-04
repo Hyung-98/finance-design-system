@@ -33,7 +33,8 @@
   "files": [
     "dist",
     "styles/globals.css",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "dev": "next dev",
@@ -46,7 +47,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "tokens": "tsx scripts/sync-tokens.ts",
-    "tokens:check": "tsx scripts/sync-tokens.ts --check"
+    "tokens:check": "tsx scripts/sync-tokens.ts --check",
+    "changelog": "tsx scripts/sync-changelog.ts",
+    "changelog:check": "tsx scripts/sync-changelog.ts --check"
   },
   "peerDependencies": {
     "react": "^18 || ^19",

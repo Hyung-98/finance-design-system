@@ -1,0 +1,112 @@
+# Changelog
+
+<!-- 이 파일은 lib/changelog.ts에서 생성됩니다. 직접 수정하지 말고 `npm run changelog`를 실행하세요. -->
+
+npm 패키지는 0.1.0부터 배포됩니다. 0.0.x는 패키지 배포 전 문서 사이트를 만들던 단계의 기록입니다.
+
+## 0.1.0 (배포 예정)
+
+npm 패키지로 처음 배포하는 버전입니다. 이전 기록(0.0.x)은 문서 사이트 개발 단계입니다.
+
+### 호환성 변경
+
+- React 18·19 지원 (peerDependencies: react·react-dom ^18 || ^19). 문서 사이트는 Next.js 16 + React 19
+- 개발·빌드 환경 Node.js 22.18 이상 필요 (패키지 사용에는 영향 없음)
+
+### 신규
+
+- npm 패키지 배포: CJS + ESM + 타입 선언, 컴포넌트 번들에 'use client' 지시어 포함, finance-design-system/utils 서브패스
+- Toaster와 toast() API 추가 (toast.success·error·warning·dismiss, 최대 개수, 호버·포커스 시 일시정지)
+- 글자용 파랑 토큰 --fds-color-text-primary-blue 추가 (흰 배경 대비 4.9:1 이상)
+- 버튼 배경 토큰 --fds-color-button-primary / -danger (+ hover) 추가 (흰 글자 대비 5.0:1 이상)
+- 상태 글자 토큰 --fds-color-text-success / -danger / -warning 추가
+- success·danger·warning·primary의 subtle 배경 토큰, 모든 Semantic·그림자 토큰의 다크 모드 값
+
+### 업데이트
+
+- 디자인 토큰을 lib/tokens.ts 단일 소스로 일원화, globals.css CSS 변수는 자동 생성
+- Button primary·danger 배경을 한 단계 진한 버튼 토큰으로 변경 (브랜드 색 #3182F6은 아이콘·테두리·포커스 링에 유지)
+- text-secondary(gray-700)·text-tertiary(gray-600) 대비 강화, 파란 글자·상태 글자를 새 토큰으로 교체
+- Tooltip: 트리거에 aria-describedby 연결, ESC로 닫기
+- Select: combobox 역할, aria-activedescendant, 비활성 옵션 건너뛰기
+- Toast: 상태별 색 대비 개선, live 속성으로 알림 영역 제어
+
+### 수정
+
+- 다크 모드 토글이 시스템 테마에서 동작하지 않던 문제
+- 모바일 메뉴를 ESC로 닫으면 메뉴 버튼으로 포커스가 돌아오도록 수정
+- Modal·BottomSheet가 다시 렌더링될 때 포커스가 처음으로 돌아가던 문제
+- 모바일 반응형 레이아웃, 진입 애니메이션 플러그인(tailwindcss-animate) 누락
+- Input의 prefix 속성이 HTML 속성과 타입 충돌하던 문제
+- 문서 사이트 전체 색 대비(WCAG AA) 위반 0건 (라이트·다크)
+
+## 0.0.4 (2026-04-30 · 패키지 배포 전)
+
+### 신규
+
+- Accordion 컴포넌트 추가 (single/multiple 모드)
+- Chip / ChipGroup 컴포넌트 추가 (filter/tag 변형)
+- Avatar / AvatarGroup 컴포넌트 추가 (이니셜 폴백 지원)
+- Progress / StepProgress 컴포넌트 추가
+- Tooltip 컴포넌트 추가 (4방향 placement)
+- Divider 컴포넌트 추가 (horizontal/vertical, 레이블 지원)
+- Textarea 컴포넌트 추가 (글자 수 카운터, 에러 상태)
+- Pattern 섹션 신설: Form, Empty State, Error State, Loading State
+- Cmd+K 전역 검색 (CommandSearch) 추가
+
+## 0.0.3 (2026-04-15 · 패키지 배포 전)
+
+### 신규
+
+- BottomSheet 컴포넌트 추가 (슬라이드 업, body scroll lock)
+- Tabs 컴포넌트 추가 (line/pill 변형, render prop 지원)
+- Select 컴포넌트 추가 (커스텀 드롭다운, 제어/비제어)
+- Radio / RadioGroup 컴포넌트 추가
+- Spinner 컴포넌트 추가 (sm/md/lg, 3가지 변형)
+- Skeleton / SkeletonText / SkeletonCard 컴포넌트 추가
+- Card / CardHeader / CardTitle / CardDescription / CardFooter 추가
+- Motion 토큰 페이지 추가 (duration, easing, Do/Don't)
+- Layout/Grid 페이지 추가 (브레이크포인트, Z-index 시스템)
+
+### 업데이트
+
+- Icons 페이지: 32개 실제 SVG 아이콘으로 교체 (이름별 개별 구현)
+
+### 수정
+
+- TableOfContents: 중복 키 경고 수정 (slugify + id 자동 부여)
+
+## 0.0.2 (2026-04-01 · 패키지 배포 전)
+
+### 신규
+
+- Toast 컴포넌트 추가 (4가지 변형, 자동 닫기)
+- Modal 컴포넌트 추가 (size 변형, 접근성 지원)
+- Badge 컴포넌트 추가 (dot 모드 포함)
+- Toggle 컴포넌트 추가 (sm/md/lg 크기)
+
+### 업데이트
+
+- Button: loading 상태 시 클릭 차단 처리 강화
+- Input: suffix/prefix 지원 추가
+
+### 수정
+
+- 다크모드에서 border 색상 번짐 현상 수정
+
+## 0.0.1 (2026-03-15 · 패키지 배포 전)
+
+### 신규
+
+- 디자인 시스템 가이드 최초 출시
+- Getting Started 페이지
+- 디자인 원칙 페이지 (명확성, 일관성, 효율성, 신뢰)
+- Foundation: 색상 토큰 시스템 (Primitive + Semantic)
+- Foundation: 타이포그래피 스케일
+- Foundation: 간격 시스템 (4px 베이스)
+- Foundation: 아이콘 가이드
+- Button 컴포넌트 (5가지 variant, 3가지 size)
+- Input 컴포넌트 (에러/보조 텍스트, forwardRef)
+- Checkbox 컴포넌트 (intermediate 상태 지원)
+- 다크모드 지원 (next-themes)
+- 인터랙티브 Playground
