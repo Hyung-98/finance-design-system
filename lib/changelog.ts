@@ -30,7 +30,7 @@ export const changeTypeLabels: Record<ChangeType, string> = {
 export const changelog: ChangeEntry[] = [
   {
     version: '0.1.4',
-    date: null,
+    date: '2026-12-06',
     changes: [
       { type: 'new', content: 'SegmentedControl 컴포넌트: 기간 필터·입금/출금 전환 (네이티브 라디오 그룹, 폼 제출 지원)' },
       { type: 'new', content: 'Stepper 컴포넌트: 단계 이름과 진행 상태 (가로·세로, aria-current="step", 상태 글자 안내)' },
