@@ -46,7 +46,10 @@ export function SegmentedControl({
 }: SegmentedControlProps) {
   const uid = useId()
   const groupName = name ?? `${uid}-segment`
-  const [internal, setInternal] = useState(defaultValue ?? options[0]?.value ?? '')
+  // 비활성 라디오는 폼 제출에서 빠지므로 기본 선택은 첫 번째 활성 항목으로 한다.
+  const [internal, setInternal] = useState(
+    defaultValue ?? (disabled ? options[0] : options.find((o) => !o.disabled))?.value ?? ''
+  )
   const selected = controlled !== undefined ? controlled : internal
 
   const select = (next: string) => {
