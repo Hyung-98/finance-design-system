@@ -97,6 +97,20 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
+    route: '/components/calendar',
+    name: '기간 설정 시트',
+    open: async (page) => {
+      await page.getByText('직접 설정', { exact: true }).click()
+      await page.getByRole('button', { name: '기간 설정', exact: true }).click()
+      const sheet = page.getByRole('dialog')
+      await sheet.waitFor({ state: 'visible' })
+      // 시작일·종료일을 골라 기간 띠와 선택 상태까지 검사한다.
+      const days = sheet.locator('[data-date]:not([aria-disabled])')
+      await days.nth(0).click()
+      await days.nth(3).click()
+    },
+  },
+  {
     route: '/',
     name: '모바일 메뉴',
     onlyWidth: 390,

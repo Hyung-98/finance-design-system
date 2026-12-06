@@ -36,6 +36,8 @@ export const changelog: ChangeEntry[] = [
       { type: 'new', content: 'Stepper 컴포넌트: 단계 이름과 진행 상태 (가로·세로, aria-current="step", 상태 글자 안내)' },
       { type: 'new', content: 'EmptyState 컴포넌트: Empty State 패턴을 컴포넌트로 제공 (제목 태그 선택)' },
       { type: 'new', content: 'Result 컴포넌트: 송금 완료·실패·심사 중 결과 화면 (autoFocus로 제목에 포커스 이동)' },
+      { type: 'new', content: 'Calendar 컴포넌트: 날짜 하나·기간 선택 (WAI-ARIA 날짜 그리드, 키보드 탐색, min·max·isDateDisabled). 문서에 SegmentedControl·BottomSheet와 조합한 거래 내역 기간 조회 예시 추가' },
+      { type: 'new', content: '날짜 유틸 addDays·addMonths·formatDateFull·formatDateShort·todayISO 등: "YYYY-MM-DD" 문자열 기반이라 시간대와 무관하며, finance-design-system/utils에서 내보낸다' },
     ],
   },
   {
