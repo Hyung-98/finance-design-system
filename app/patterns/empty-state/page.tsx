@@ -5,29 +5,8 @@ import { ComponentPreview } from '@/components/docs/ComponentPreview'
 import { DosDonts } from '@/components/docs/DosDonts'
 import { Button } from '@/components/fds/Button'
 import { CodeBlock } from '@/components/docs/CodeBlock'
-
-function EmptyStateCard({
-  icon,
-  title,
-  description,
-  action,
-}: {
-  icon: React.ReactNode
-  title: string
-  description: string
-  action?: { label: string }
-}) {
-  return (
-    <div className="flex flex-col items-center text-center px-6 py-12 max-w-xs">
-      <div className="w-16 h-16 rounded-2xl bg-[var(--fds-color-bg-elevated)] flex items-center justify-center mb-5 text-[var(--fds-color-text-tertiary)]">
-        {icon}
-      </div>
-      <h3 className="text-base font-bold text-[var(--fds-color-text-primary)] mb-2">{title}</h3>
-      <p className="text-sm text-[var(--fds-color-text-secondary)] leading-relaxed mb-5">{description}</p>
-      {action && <Button size="sm">{action.label}</Button>}
-    </div>
-  )
-}
+import { PropsTable } from '@/components/docs/PropsTable'
+import { EmptyState } from '@/components/fds/EmptyState'
 
 const TransactionIcon = () => (
   <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -61,25 +40,25 @@ export default function EmptyStatePage() {
         <section id="types">
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">유형별 예시</h2>
           <ComponentPreview label="거래 내역 없음">
-            <EmptyStateCard
+            <EmptyState
               icon={<TransactionIcon />}
               title="거래 내역이 없어요"
               description="이 기간에 거래한 내역이 없습니다. 다른 기간을 선택해보세요."
             />
           </ComponentPreview>
           <ComponentPreview label="검색 결과 없음">
-            <EmptyStateCard
+            <EmptyState
               icon={<SearchIcon />}
               title="검색 결과가 없어요"
               description='"주식계좌" 와 일치하는 결과를 찾지 못했습니다. 검색어를 다시 확인해보세요.'
             />
           </ComponentPreview>
           <ComponentPreview label="알림 없음 + CTA">
-            <EmptyStateCard
+            <EmptyState
               icon={<NotificationIcon />}
               title="받은 알림이 없어요"
               description="중요한 알림을 놓치지 않으려면 알림 설정을 켜두세요."
-              action={{ label: '알림 설정하기' }}
+              action={<Button size="sm">알림 설정하기</Button>}
             />
           </ComponentPreview>
         </section>
@@ -112,35 +91,33 @@ export default function EmptyStatePage() {
         <section id="code" className="mt-10">
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">코드 예시</h2>
           <CodeBlock
-            code={`// Empty State 컴포넌트 패턴
-function EmptyState({ icon, title, description, action }) {
-  return (
-    <div className="flex flex-col items-center text-center py-16 px-6">
-      <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center mb-5">
-        {icon}
-      </div>
-      <h3 className="text-base font-bold mb-2">{title}</h3>
-      {description && (
-        <p className="text-sm text-secondary leading-relaxed mb-5">{description}</p>
-      )}
-      {action && (
-        <Button size="sm" onClick={action.onClick}>{action.label}</Button>
-      )}
-    </div>
-  )
-}
+            code={`import { Button, EmptyState } from 'finance-design-system'
 
-// 사용 예
 {transactions.length === 0 ? (
   <EmptyState
     icon={<ReceiptIcon />}
     title="거래 내역이 없어요"
-    description="이 기간에 거래한 내역이 없습니다."
+    description="이 기간에 거래한 내역이 없어요."
+    action={<Button size="sm" onClick={changePeriod}>기간 바꾸기</Button>}
   />
 ) : (
   <TransactionList items={transactions} />
 )}`}
             language="tsx"
+          />
+        </section>
+
+        <section id="props" className="mt-10">
+          <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">Props</h2>
+          <PropsTable
+            name="EmptyState"
+            props={[
+              { name: 'title', type: 'string', required: true, description: '상황 설명 ("N이 없어요")' },
+              { name: 'icon', type: 'ReactNode', description: '아이콘·일러스트 (장식으로 처리)' },
+              { name: 'description', type: 'ReactNode', description: '이유 또는 해결 방법' },
+              { name: 'action', type: 'ReactNode', description: '다음 행동 버튼' },
+              { name: 'titleAs', type: "'h2' | 'h3' | 'h4'", defaultValue: "'h3'", description: '제목 태그 (페이지 제목 구조에 맞춤)' },
+            ]}
           />
         </section>
 
