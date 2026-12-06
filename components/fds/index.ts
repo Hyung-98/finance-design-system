@@ -1,8 +1,8 @@
 export { Accordion } from './Accordion'
 export type { AccordionItem, AccordionProps } from './Accordion'
 
-export { Amount, formatAmount } from './Amount'
-export type { AmountProps, FormatAmountOptions } from './Amount'
+export { Amount } from './Amount'
+export type { AmountProps } from './Amount'
 
 export { Avatar, AvatarGroup } from './Avatar'
 export type { AvatarProps, AvatarGroupProps } from './Avatar'

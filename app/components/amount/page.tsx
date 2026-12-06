@@ -99,7 +99,9 @@ export default function AmountPage() {
         <section id="code" className="mt-10">
           <h2 className="text-2xl font-bold text-[var(--fds-color-text-primary)] mb-4">코드 예시</h2>
           <CodeBlock
-            code={`import { Amount, formatAmount } from 'finance-design-system'
+            code={`import { Amount } from 'finance-design-system'
+// formatAmount는 'use client'가 없는 utils 엔트리에 있어 서버 컴포넌트에서도 호출할 수 있다
+import { formatAmount } from 'finance-design-system/utils'
 
 // 잔액
 <Amount value={1250000} size="xl" />

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { Amount, formatAmount } from '@/components/fds/Amount'
+import { Amount } from '@/components/fds/Amount'
+import { amountSign, formatAmount } from '@/lib/format'
 import { axeViolations } from './axe'
 
 describe('formatAmount', () => {
@@ -28,6 +29,22 @@ describe('formatAmount', () => {
 
   it('원 단위는 반올림한다', () => {
     expect(formatAmount(1234.5)).toBe('1,235원')
+  })
+
+  it('소수는 십진 표기 기준으로 반올림한다 (toFixed의 1.005 → 1.00 오차 없음)', () => {
+    expect(formatAmount(1.005, { unit: '%', fractionDigits: 2 })).toBe('1.01%')
+    expect(formatAmount(-1.005, { unit: '%', fractionDigits: 2 })).toBe('-1.01%')
+  })
+})
+
+describe('amountSign', () => {
+  it('표시 자릿수로 반올림한 값의 부호를 돌려준다', () => {
+    expect(amountSign(5800)).toBe(1)
+    expect(amountSign(-5800)).toBe(-1)
+    expect(amountSign(0)).toBe(0)
+    expect(amountSign(-0.4)).toBe(0)
+    expect(amountSign(-0.004, 2)).toBe(0)
+    expect(amountSign(0.005, 2)).toBe(1)
   })
 })
 

@@ -138,7 +138,7 @@ import 'finance-design-system/styles'
 
 ```tsx
 import { Button, Select } from 'finance-design-system'
-import { cn } from 'finance-design-system/utils' // 서버 컴포넌트에서도 사용 가능
+import { cn, formatAmount } from 'finance-design-system/utils' // 서버 컴포넌트에서도 사용 가능
 
 export default function Page() {
   return (
