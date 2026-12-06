@@ -32,6 +32,10 @@ export const changelog: ChangeEntry[] = [
     version: '0.1.3',
     date: null,
     changes: [
+      { type: 'new', content: '상승·하락 글자 토큰 --fds-color-text-rise / -fall (한국 관례: 상승 빨강, 하락 파랑. 오류 색과 분리)' },
+      { type: 'new', content: '고정폭 숫자 토큰 --fds-font-numeric (tabular-nums)' },
+      { type: 'new', content: 'Amount 컴포넌트: 천 단위 쉼표, 증감 색·부호, 소수 자릿수, 잔액 숨기기. 문자열 포맷 함수 formatAmount()는 서버 컴포넌트에서도 쓸 수 있도록 finance-design-system/utils에서 내보낸다' },
+      { type: 'new', content: 'List·ListRow 컴포넌트: 거래 내역·계좌 목록·설정 메뉴 행 (일반·버튼·링크)' },
       { type: 'breaking', content: 'Button: type 기본값을 "button"으로 변경 (폼 안에서 의도치 않게 제출되던 문제). 제출 버튼은 type="submit"을 명시해야 합니다' },
       { type: 'new', content: 'Modal·BottomSheet aria-label prop: title 없이 쓸 때(메뉴 시트 등) dialog에 이름을 붙인다' },
       { type: 'update', content: 'Modal·BottomSheet·Tooltip·Toaster 등장 애니메이션이 동작 줄이기(prefers-reduced-motion) 설정을 따른다' },

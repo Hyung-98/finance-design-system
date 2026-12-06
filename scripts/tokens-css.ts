@@ -30,6 +30,7 @@ export function buildTokensCss(): string {
     block('Typography', [
       ...Object.values(typographyTokens.scale).map((t): Decl => [t.variable, t.fontSize]),
       ...Object.values(typographyTokens.weight).map((t): Decl => [t.variable, t.value]),
+      [typographyTokens.numeric.variable, typographyTokens.numeric.value],
     ]),
     block('Border Radius', Object.values(radiusTokens).map((t): Decl => [t.variable, t.value])),
     block('Shadow', Object.values(shadowTokens).map((t): Decl => [t.variable, t.value])),

@@ -40,6 +40,8 @@ export const navigation: NavItem[] = [
       { title: 'Chip', href: '/components/chip' },
       { title: 'Badge', href: '/components/badge' },
       { title: 'Avatar', href: '/components/avatar' },
+      { title: 'Amount', href: '/components/amount' },
+      { title: 'ListRow', href: '/components/list-row' },
       { title: 'Card', href: '/components/card' },
       { title: 'Tabs', href: '/components/tabs' },
       { title: 'Accordion', href: '/components/accordion' },

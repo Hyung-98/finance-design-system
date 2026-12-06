@@ -1,6 +1,9 @@
 export { Accordion } from './Accordion'
 export type { AccordionItem, AccordionProps } from './Accordion'
 
+export { Amount } from './Amount'
+export type { AmountProps } from './Amount'
+
 export { Avatar, AvatarGroup } from './Avatar'
 export type { AvatarProps, AvatarGroupProps } from './Avatar'
 
@@ -27,6 +30,9 @@ export type { DividerProps } from './Divider'
 
 export { Input } from './Input'
 export type { InputProps } from './Input'
+
+export { List, ListRow } from './ListRow'
+export type { ListProps, ListRowProps } from './ListRow'
 
 export { Modal } from './Modal'
 export type { ModalProps } from './Modal'
