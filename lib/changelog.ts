@@ -30,7 +30,7 @@ export const changeTypeLabels: Record<ChangeType, string> = {
 export const changelog: ChangeEntry[] = [
   {
     version: '0.1.3',
-    date: null,
+    date: '2026-12-06',
     changes: [
       { type: 'new', content: '상승·하락 글자 토큰 --fds-color-text-rise / -fall (한국 관례: 상승 빨강, 하락 파랑. 오류 색과 분리)' },
       { type: 'new', content: '고정폭 숫자 토큰 --fds-font-numeric (tabular-nums)' },
