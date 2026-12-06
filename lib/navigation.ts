@@ -32,6 +32,9 @@ export const navigation: NavItem[] = [
     children: [
       { title: 'Button', href: '/components/button' },
       { title: 'Input', href: '/components/input' },
+      { title: 'AmountInput', href: '/components/amount-input' },
+      { title: 'PinInput', href: '/components/pin-input' },
+      { title: 'NumberPad', href: '/components/number-pad' },
       { title: 'Textarea', href: '/components/textarea' },
       { title: 'Select', href: '/components/select' },
       { title: 'Radio', href: '/components/radio' },
@@ -52,6 +55,7 @@ export const navigation: NavItem[] = [
       { title: 'Tooltip', href: '/components/tooltip' },
       { title: 'Modal', href: '/components/modal' },
       { title: 'BottomSheet', href: '/components/bottomsheet' },
+      { title: 'Alert', href: '/components/alert' },
       { title: 'Toast', href: '/components/toast' },
     ],
   },

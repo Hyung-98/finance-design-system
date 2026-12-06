@@ -38,3 +38,32 @@ export function amountSign(value: number, fractionDigits = 0): 1 | -1 | 0 {
   if (parts.some((p) => p.type === 'minusSign')) return -1
   return 0
 }
+
+const KOREAN_UNITS = [
+  { unit: '조', size: 1_0000_0000_0000 },
+  { unit: '억', size: 1_0000_0000 },
+  { unit: '만', size: 1_0000 },
+] as const
+
+/**
+ * 금액을 "만·억·조" 단위로 읽기 쉽게 쓴다. 금액 입력 아래 보조 문구, 큰 금액 요약에 쓴다.
+ * 정수 원 단위만 다루며, 소수는 반올림한다.
+ *
+ *   formatKoreanAmount(12000)         // "1만 2,000원"
+ *   formatKoreanAmount(1_2345_6789)   // "1억 2,345만 6,789원"
+ *   formatKoreanAmount(50000, { unit: '' }) // "5만"
+ */
+export function formatKoreanAmount(value: number, { unit = '원' }: { unit?: string } = {}) {
+  const rounded = Math.round(Math.abs(value))
+  const sign = value < 0 && rounded > 0 ? '-' : ''
+  const group = new Intl.NumberFormat('ko-KR')
+  const parts: string[] = []
+  let rest = rounded
+  for (const { unit: name, size } of KOREAN_UNITS) {
+    const count = Math.floor(rest / size)
+    if (count > 0) parts.push(`${group.format(count)}${name}`)
+    rest %= size
+  }
+  if (rest > 0 || parts.length === 0) parts.push(group.format(rest))
+  return `${sign}${parts.join(' ')}${unit}`
+}

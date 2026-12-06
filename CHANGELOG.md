@@ -16,6 +16,11 @@ npm 패키지는 0.1.0부터 배포됩니다. 0.0.x는 패키지 배포 전 문�
 - 고정폭 숫자 토큰 --fds-font-numeric (tabular-nums)
 - Amount 컴포넌트: 천 단위 쉼표, 증감 색·부호, 소수 자릿수, 잔액 숨기기. 문자열 포맷 함수 formatAmount()는 서버 컴포넌트에서도 쓸 수 있도록 finance-design-system/utils에서 내보낸다
 - List·ListRow 컴포넌트: 거래 내역·계좌 목록·설정 메뉴 행 (일반·버튼·링크)
+- AmountInput 컴포넌트: 입력 중 천 단위 쉼표, "1만 2,000원" 보조 문구, 최대 금액 오류, 빠른 입력 버튼
+- formatKoreanAmount(): 금액을 만·억·조 단위로 표기 (finance-design-system/utils)
+- Alert 컴포넌트: 화면에 머무르는 안내·경고 배너 (info·success·warning·danger, 동작·닫기 버튼)
+- NumberPad 컴포넌트: 금액·비밀번호용 화면 숫자 키패드 (00·전체 삭제 키, 숫자 섞기)
+- PinInput 컴포넌트: 간편 비밀번호 입력 (점 표시, 진행 상황 안내, 하드웨어 키보드 지원)
 - Modal·BottomSheet aria-label prop: title 없이 쓸 때(메뉴 시트 등) dialog에 이름을 붙인다
 
 ### 업데이트
