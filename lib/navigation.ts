@@ -48,6 +48,7 @@ export const navigation: NavItem[] = [
       { title: 'Card', href: '/components/card' },
       { title: 'Tabs', href: '/components/tabs' },
       { title: 'SegmentedControl', href: '/components/segmented-control' },
+      { title: 'Calendar', href: '/components/calendar' },
       { title: 'Accordion', href: '/components/accordion' },
       { title: 'Divider', href: '/components/divider' },
       { title: 'Progress', href: '/components/progress' },
