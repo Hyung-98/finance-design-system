@@ -85,6 +85,16 @@ describe('AmountInput', () => {
     expect(screen.getByLabelText('금액')).not.toHaveAttribute('name')
   })
 
+  it('disabled면 폼 제출에서 빠진다', () => {
+    const { container } = render(
+      <form>
+        <AmountInput label="금액" name="amount" defaultValue={1500} disabled />
+      </form>
+    )
+    const form = container.querySelector('form') as HTMLFormElement
+    expect(new FormData(form).has('amount')).toBe(false)
+  })
+
   it('controlled로 쓸 수 있다', () => {
     const { rerender } = render(<AmountInput label="금액" value={3000} onValueChange={() => {}} />)
     expect(screen.getByLabelText('금액')).toHaveValue('3,000')

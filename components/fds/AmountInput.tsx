@@ -128,7 +128,8 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(
           className={cn('[font-variant-numeric:var(--fds-font-numeric)]', className)}
           {...props}
         />
-        {name && <input type="hidden" name={name} value={value ?? ''} />}
+        {/* 비활성화된 입력은 폼 제출에서 빠지므로 숨은 입력도 같이 비활성화한다. */}
+        {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
         {quickAmounts && quickAmounts.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {quickAmounts.map((amount) => (
