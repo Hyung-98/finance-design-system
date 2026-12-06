@@ -105,6 +105,8 @@ const SCENARIOS: Scenario[] = [
       const sheet = page.getByRole('dialog')
       await sheet.waitFor({ state: 'visible' })
       // 시작일·종료일을 골라 기간 띠와 선택 상태까지 검사한다.
+      // 이번 달은 오늘까지만 고를 수 있어 1~3일에는 칸이 모자라므로, 전체를 고를 수 있는 지난달로 옮긴다.
+      await sheet.getByRole('button', { name: '이전 달' }).click()
       const days = sheet.locator('[data-date]:not([aria-disabled])')
       await days.nth(0).click()
       await days.nth(3).click()
