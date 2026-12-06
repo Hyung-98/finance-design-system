@@ -1,8 +1,14 @@
 export { Accordion } from './Accordion'
 export type { AccordionItem, AccordionProps } from './Accordion'
 
+export { Alert } from './Alert'
+export type { AlertProps } from './Alert'
+
 export { Amount } from './Amount'
 export type { AmountProps } from './Amount'
+
+export { AmountInput } from './AmountInput'
+export type { AmountInputProps } from './AmountInput'
 
 export { Avatar, AvatarGroup } from './Avatar'
 export type { AvatarProps, AvatarGroupProps } from './Avatar'
@@ -36,6 +42,12 @@ export type { ListProps, ListRowProps } from './ListRow'
 
 export { Modal } from './Modal'
 export type { ModalProps } from './Modal'
+
+export { NumberPad } from './NumberPad'
+export type { NumberPadProps } from './NumberPad'
+
+export { PinInput } from './PinInput'
+export type { PinInputProps } from './PinInput'
 
 export { Progress, StepProgress } from './Progress'
 export type { ProgressProps, StepProgressProps } from './Progress'

@@ -118,4 +118,17 @@ describe('디자인 토큰', () => {
       }
     }
   })
+
+  describe.each(['light', 'dark'] as const)('%s 모드 Alert 본문 대비 (WCAG AA 4.5:1)', (mode) => {
+    // Alert는 상태별 subtle 배경 위에 textPrimary·textSecondary 글자를 놓는다.
+    for (const text of ['textPrimary', 'textSecondary'] as const) {
+      for (const bg of ['primarySubtle', 'successSubtle', 'warningSubtle', 'dangerSubtle'] as const) {
+        it(`${text} on ${bg}`, () => {
+          const background = flatten(color(bg, mode), color('bgBase', mode))
+          const ratio = contrast(color(text, mode), background)
+          expect(ratio, `${color(text, mode)} on ${background} = ${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5)
+        })
+      }
+    }
+  })
 })

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Amount } from '@/components/fds/Amount'
-import { amountSign, formatAmount } from '@/lib/format'
+import { amountSign, formatAmount, formatKoreanAmount } from '@/lib/format'
 import { axeViolations } from './axe'
 
 describe('formatAmount', () => {
@@ -34,6 +34,24 @@ describe('formatAmount', () => {
   it('소수는 십진 표기 기준으로 반올림한다 (toFixed의 1.005 → 1.00 오차 없음)', () => {
     expect(formatAmount(1.005, { unit: '%', fractionDigits: 2 })).toBe('1.01%')
     expect(formatAmount(-1.005, { unit: '%', fractionDigits: 2 })).toBe('-1.01%')
+  })
+})
+
+describe('formatKoreanAmount', () => {
+  it('만·억·조 단위로 나눠 쓴다', () => {
+    expect(formatKoreanAmount(0)).toBe('0원')
+    expect(formatKoreanAmount(5000)).toBe('5,000원')
+    expect(formatKoreanAmount(12000)).toBe('1만 2,000원')
+    expect(formatKoreanAmount(10000)).toBe('1만원')
+    expect(formatKoreanAmount(1_2345_6789)).toBe('1억 2,345만 6,789원')
+    expect(formatKoreanAmount(1_0000_0000)).toBe('1억원')
+    expect(formatKoreanAmount(1_2300_0000_0000)).toBe('1조 2,300억원')
+  })
+
+  it('단위를 바꾸거나 뺄 수 있고, 음수는 "-"를 붙인다', () => {
+    expect(formatKoreanAmount(50000, { unit: '' })).toBe('5만')
+    expect(formatKoreanAmount(-12000)).toBe('-1만 2,000원')
+    expect(formatKoreanAmount(-0.4)).toBe('0원')
   })
 })
 
